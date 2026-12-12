@@ -22,7 +22,7 @@ En local sans serveur, on peut aussi double-cliquer sur `index.html` (pas de bib
    puis `node outils/valider.js banques/*/*.json` (JSON, LaTeX KaTeX).
 4. Publier (git push). Sur le téléphone, l'app récupère la nouvelle matière au lancement suivant.
 
-Systèmes électroniques est généré par `python3 outils/construire_se.py` (sources `outils/se/q*.py`, schémas circuitikz compilés en SVG avec `latex` + `dvisvgm`).
+Systèmes électroniques et Ingénierie hyperfréquences sont générés par `python3 outils/construire_se.py` et `python3 outils/construire_hf.py` (sources `outils/se/q*.py`, `outils/hf/q*.py`, schémas circuitikz compilés en SVG avec `latex` + `dvisvgm`).
 
 ## Utilisation
 
@@ -49,7 +49,7 @@ Clavier pendant la session : `1`–`9` pour cocher, `←` / `→` pour naviguer.
 - `lib/katex/` — rendu des formules LaTeX (KaTeX 0.19.1, licence MIT), inclus pour fonctionner hors ligne.
 - `FORMAT.md` — **spécification du format des fichiers QCM**.
 - `exemples/` — fichiers d'exemple (`exemple_nouveautes.json` montre schémas, réponses numériques, notions, pages de fiche).
-- `banques/` — bibliothèque intégrée : `catalogue.json`, `se/` (Systèmes électroniques, 250 q, 93 schémas, `Fiches_SE.pdf`), `modelisation/` (251 q).
+- `banques/` — bibliothèque intégrée : `catalogue.json`, `se/` (Systèmes électroniques, 250 q, 93 schémas, `Fiches_SE.pdf`), `hf/` (Ingénierie hyperfréquences, 118 q, 32 schémas, `Fiches_HF.pdf`), `modelisation/` (251 q).
 - `manifest.webmanifest`, `sw.js`, `icones/` — installation et hors-ligne.
 - `outils/` — scripts de génération et de validation.
 

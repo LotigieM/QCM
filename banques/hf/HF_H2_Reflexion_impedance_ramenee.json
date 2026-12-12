@@ -1,0 +1,483 @@
+{
+ "format": "qcm-v1",
+ "matiere": "Ingénierie hyperfréquences",
+ "titre": "H2 — Réflexion, impédance ramenée et TOS",
+ "fiche": "banques/hf/Fiches_HF.pdf",
+ "chapitres": [
+  {
+   "id": "h2-cours",
+   "titre": "2.0 Questions de cours",
+   "questions": [
+    {
+     "id": "h2-c1",
+     "enonce": "Ligne d'impédance caractéristique $Z_c$ fermée sur $Z_L$. Associer correctement le coefficient de réflexion $\\Gamma_L=\\dfrac{Z_L-Z_c}{Z_L+Z_c}$ à chaque charge.",
+     "notions": [
+      "Coefficient de réflexion"
+     ],
+     "page": 3,
+     "choix": [
+      "Court-circuit : $\\Gamma_L=-1$ ; circuit ouvert : $\\Gamma_L=+1$ ; charge adaptée : $\\Gamma_L=0$",
+      "Court-circuit : $\\Gamma_L=+1$ ; circuit ouvert : $\\Gamma_L=-1$ ; charge adaptée : $\\Gamma_L=0$",
+      "Court-circuit : $\\Gamma_L=0$ ; circuit ouvert : $\\Gamma_L=1$ ; charge adaptée : $\\Gamma_L=-1$",
+      "Court-circuit et circuit ouvert : $\\Gamma_L=0$ car ils ne consomment pas de puissance"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "- Court-circuit, $Z_L=0$ : $\\Gamma_L=\\frac{-Z_c}{Z_c}=-1$. La tension totale est nulle à la charge : l'onde réfléchie est l'opposée de l'onde incidente.\n- Circuit ouvert, $Z_L\\to\\infty$ : $\\Gamma_L\\to+1$. Le courant total est nul : comme $I\\propto V^+-V^-$, il faut $V^-=V^+$.\n- Charge adaptée, $Z_L=Z_c$ : $\\Gamma_L=0$, aucune onde réfléchie.\nc.c. et c.o. ne consomment rien : **toute** la puissance est réfléchie, $|\\Gamma|=1$."
+    },
+    {
+     "id": "h2-c2",
+     "enonce": "Sur une ligne **sans pertes**, comment évolue le coefficient de réflexion $\\Gamma(x)=V^-(x)/V^+(x)$ quand on s'éloigne de la charge d'une longueur $\\ell$ ?",
+     "notions": [
+      "Coefficient de réflexion",
+      "Périodicité λg/2"
+     ],
+     "page": 3,
+     "choix": [
+      "$\\Gamma=\\Gamma_Le^{-j2\\beta\\ell}$ : module constant, phase qui tourne, période $\\lambda_g/2$",
+      "$\\Gamma=\\Gamma_Le^{-j\\beta\\ell}$ : module constant, période $\\lambda_g$",
+      "$\\Gamma=\\Gamma_Le^{-2\\beta\\ell}$ : le module décroît",
+      "$\\Gamma$ est le même en tout point de la ligne"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$V^+\\propto e^{-j\\beta x}$ et $V^-\\propto e^{+j\\beta x}$, donc $\\Gamma(x)\\propto e^{+j2\\beta x}$. À la distance $\\ell$ en amont de la charge ($x=-\\ell$) : $\\Gamma=\\Gamma_Le^{-j2\\beta\\ell}$.\nLe **facteur 2** vient de l'aller-retour : l'onde réfléchie a parcouru $\\ell$ à l'aller et $\\ell$ au retour. Un tour complet ($2\\beta\\ell=2\\pi$) correspond à $\\ell=\\lambda_g/2$, alors que $V$ et $I$ ont une période $\\lambda_g$.\nSans pertes, le module ne change pas : la ligne ne fait que déphaser."
+    },
+    {
+     "id": "h2-c3",
+     "enonce": "Quelle est l'impédance $Z_i$ vue à l'entrée d'une ligne sans pertes ($Z_c$, $k$) de longueur $\\ell$ fermée sur $Z_L$ (schéma) ?",
+     "image": "banques/hf/img/h2-c3.svg",
+     "notions": [
+      "Impédance ramenée"
+     ],
+     "page": 2,
+     "choix": [
+      "$Z_i=Z_c\\dfrac{Z_L+jZ_c\\tan k\\ell}{Z_c+jZ_L\\tan k\\ell}$",
+      "$Z_i=Z_c\\dfrac{Z_c+jZ_L\\tan k\\ell}{Z_L+jZ_c\\tan k\\ell}$",
+      "$Z_i=Z_L+jZ_c\\tan k\\ell$",
+      "$Z_i=Z_L$ quelle que soit $\\ell$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "C'est la formule de l'impédance ramenée. Contrôles rapides qui éliminent la proposition B :\n- $\\ell=0$ : $Z_i=Z_c\\frac{Z_L}{Z_c}=Z_L$ (on voit la charge) ;\n- $Z_L=Z_c$ : $Z_i=Z_c$ pour toute longueur (ligne adaptée) ;\n- $Z_L=0$ : $Z_i=jZ_c\\tan k\\ell$ (stub en court-circuit).\nLa proposition C ajoute la ligne « en série » comme un composant localisé, ce qui est faux : la ligne transforme l'impédance de façon non linéaire."
+    },
+    {
+     "id": "h2-c4",
+     "enonce": "Quelles affirmations sur les tronçons de ligne sans pertes sont vraies ?",
+     "notions": [
+      "Impédance ramenée",
+      "Transformateur λ/4"
+     ],
+     "page": 3,
+     "choix": [
+      "Un tronçon $\\lambda_g/4$ transforme $Z_L$ en $Z_c^2/Z_L$ (inverseur d'impédance)",
+      "Un tronçon $\\lambda_g/2$ est transparent : $Z_i=Z_L$",
+      "Un tronçon $\\lambda_g/4$ en court-circuit se comporte comme un circuit ouvert",
+      "Un tronçon $\\lambda_g/4$ en circuit ouvert se comporte comme un circuit ouvert",
+      "Un tronçon $\\lambda_g/2$ transforme un court-circuit en circuit ouvert"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "type": "multiple",
+     "explication": "- $\\lambda_g/4$ : $k\\ell=\\pi/2$, $\\tan k\\ell\\to\\infty$, $Z_i=Z_c\\frac{jZ_c}{jZ_L}=\\frac{Z_c^2}{Z_L}$. Un c.c. ($Z_L=0$) devient un c.o., un c.o. devient un c.c. (D faux).\n- $\\lambda_g/2$ : $\\tan k\\ell=0$, $Z_i=Z_L$ : on retrouve la charge (E faux : un c.c. reste un c.c.).\nSur l'abaque de Smith : $\\lambda_g/4$ est un demi-tour (point diamétralement opposé), $\\lambda_g/2$ un tour complet."
+    },
+    {
+     "id": "h2-c5",
+     "enonce": "Un tronçon de ligne sans pertes de longueur $s<\\lambda_g/4$ terminé par un **court-circuit** se comporte, à son entrée, comme…",
+     "notions": [
+      "Stub"
+     ],
+     "page": 3,
+     "choix": [
+      "une inductance ($Z=jZ_c\\tan\\beta s$, réactance positive)",
+      "une capacité (réactance négative)",
+      "une résistance $Z_c$",
+      "un court-circuit, quelle que soit $s$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$Z_i=jZ_c\\tan\\beta s$ avec $0<\\beta s<\\pi/2$ : $\\tan\\beta s>0$, réactance **positive**, donc inductive.\nIntuition : pour $s$ très petit, c'est une boucle de courant, donc une petite inductance $L's$ (en effet $Z_c\\beta s=\\omega\\sqrt{L'/C'}\\sqrt{L'C'}s=j\\omega L's$).\nEntre $\\lambda_g/4$ et $\\lambda_g/2$, $\\tan$ est négative et le stub devient capacitif. Un stub en c.o. court est au contraire capacitif ($-jZ_c/\\tan\\beta s$)."
+    },
+    {
+     "id": "h2-c6",
+     "enonce": "Une ligne transporte une onde incidente de puissance $P^+$ vers une charge de coefficient de réflexion $\\Gamma$. Quelle puissance est absorbée par la charge (ligne sans pertes) ?",
+     "notions": [
+      "Puissance",
+      "Coefficient de réflexion"
+     ],
+     "page": 3,
+     "choix": [
+      "$P=P^+(1-|\\Gamma|^2)$",
+      "$P=P^+(1-|\\Gamma|)$",
+      "$P=P^+|\\Gamma|^2$",
+      "$P=P^+(1+|\\Gamma|)^2$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Les puissances se calculent avec des **modules au carré** : l'onde réfléchie emporte $|\\Gamma|^2P^+$, il reste $P^+(1-|\\Gamma|^2)$ pour la charge.\n$P^+$ est fixée par la source et la ligne, pas par la charge. Exemple : $|\\Gamma|=1/3$ ne fait perdre que $1/9\\approx11\\,\\%$ de la puissance ; la formule en $1-|\\Gamma|$ donnerait 33 %, ce qui surestime beaucoup la perte."
+    },
+    {
+     "id": "h2-c7",
+     "enonce": "Quelles relations sur le **taux d'onde stationnaire** (TOS) $S=V_{\\max}/V_{\\min}$ sont vraies ?",
+     "notions": [
+      "TOS",
+      "Coefficient de réflexion"
+     ],
+     "page": 3,
+     "choix": [
+      "$S=\\dfrac{1+|\\Gamma|}{1-|\\Gamma|}$",
+      "$S\\le2\\iff|\\Gamma|\\le1/3$",
+      "Le courant a le même TOS que la tension",
+      "$S$ est compris entre 0 et 1",
+      "$S=\\infty$ pour une charge adaptée"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "type": "multiple",
+     "explication": "$|V|=|V^+|\\,|1+\\Gamma(x)|$ varie entre $|V^+|(1+|\\Gamma|)$ et $|V^+|(1-|\\Gamma|)$, d'où $S=\\frac{1+|\\Gamma|}{1-|\\Gamma|}\\in[1,\\infty[$.\n- Adapté : $|\\Gamma|=0$, $S=1$ (pas d'onde stationnaire) ; c.c. ou c.o. : $S=\\infty$.\n- $S=2\\iff|\\Gamma|=\\frac{2-1}{2+1}=\\frac13$, environ $-10$ dB : critère pratique d'adaptation.\n- $|I|\\propto|1-\\Gamma(x)|$ a les mêmes extremums, mais **décalés** de $\\lambda_g/4$ : le courant est maximal là où la tension est minimale."
+    },
+    {
+     "id": "h2-c8",
+     "enonce": "Deux lignes $Z_1$ et $Z_2$ sont raccordées au plan $P$. Quelle affirmation sur ce plan de référence est correcte ?",
+     "notions": [
+      "Plan de référence",
+      "Coefficient de réflexion"
+     ],
+     "page": 3,
+     "choix": [
+      "L'impédance est continue en $P$, mais le coefficient de réflexion vu de gauche est l'opposé de celui vu de droite",
+      "L'impédance et le coefficient de réflexion sont tous deux continus en $P$",
+      "Le coefficient de réflexion est continu en $P$, mais pas l'impédance",
+      "Ni l'impédance ni le coefficient de réflexion n'ont de sens en $P$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$V$ et $I$ sont continus au raccord (pas d'élément localisé) : $Z=V/I$ l'est aussi.\n$\\Gamma$, lui, se définit **par rapport à une impédance de référence** : vu de la ligne 1 vers la 2, $\\Gamma=\\frac{Z_2-Z_1}{Z_2+Z_1}$ ; vu de la ligne 2 vers la 1, $\\Gamma=\\frac{Z_1-Z_2}{Z_1+Z_2}$, l'opposé.\nD'où la règle : toujours préciser la ligne de référence et le sens d'incidence."
+    },
+    {
+     "id": "h2-c9",
+     "enonce": "Une ligne **avec pertes** ($\\alpha\\neq0$) est fermée sur une charge très désadaptée. Comment évolue $|\\Gamma|$ quand on remonte vers le générateur ?",
+     "notions": [
+      "Ligne avec pertes",
+      "Coefficient de réflexion"
+     ],
+     "page": 3,
+     "choix": [
+      "$|\\Gamma|$ décroît en $e^{-2\\alpha\\ell}$ : l'entrée paraît mieux adaptée, mais la puissance est dissipée dans la ligne",
+      "$|\\Gamma|$ reste constant comme sans pertes",
+      "$|\\Gamma|$ augmente car les pertes réfléchissent l'onde",
+      "$|\\Gamma|$ décroît en $e^{-\\alpha\\ell}$ et la puissance est mieux transmise à la charge"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$\\Gamma(-\\ell)=\\Gamma_Le^{-2\\alpha\\ell}e^{-j2\\beta\\ell}$ : l'onde réfléchie a été atténuée à l'aller **et** au retour, d'où le facteur $e^{-2\\alpha\\ell}$ sur le module.\nC'est une **fausse adaptation** : le TOS mesuré à l'entrée est bon, mais la puissance n'arrive pas à la charge, elle chauffe le câble. Un câble long et dissipatif ressemble à une charge 50 Ω quel que soit ce qu'il y a au bout."
+    },
+    {
+     "id": "h2-c10",
+     "enonce": "Abaque de Smith (schéma). Quels points correspondent respectivement au **court-circuit**, au **circuit ouvert** et à la **charge adaptée** ?",
+     "image": "banques/hf/img/h2-c10.svg",
+     "notions": [
+      "Abaque de Smith"
+     ],
+     "page": 7,
+     "choix": [
+      "B, C, A",
+      "C, B, A",
+      "A, B, C",
+      "B, F, A"
+     ],
+     "reponses": [
+      0
+     ],
+     "melanger": false,
+     "explication": "L'abaque représente le plan complexe de $\\Gamma=\\frac{z-1}{z+1}$ ($z=Z/Z_c$) :\n- centre A : $\\Gamma=0$, $z=1$, adapté ;\n- extrémité gauche B : $\\Gamma=-1$, $z=0$, court-circuit ;\n- extrémité droite C : $\\Gamma=+1$, $z\\to\\infty$, circuit ouvert ;\n- F (en haut du bord) : $\\Gamma=j$, $z=j$, réactance pure inductive.\nLe demi-plan supérieur est inductif, l'inférieur capacitif."
+    },
+    {
+     "id": "h2-c11",
+     "enonce": "Sur l'abaque de Smith, que fait-on lorsqu'on se déplace sur une ligne sans pertes de la charge **vers le générateur** ?",
+     "notions": [
+      "Abaque de Smith",
+      "Périodicité λg/2"
+     ],
+     "page": 7,
+     "choix": [
+      "On tourne autour du centre dans le sens horaire ; un tour complet correspond à $\\lambda_g/2$",
+      "On tourne dans le sens trigonométrique ; un tour correspond à $\\lambda_g$",
+      "On se déplace en ligne droite vers le centre",
+      "On reste sur le même point"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$\\Gamma_i=\\Gamma_Le^{-j2\\beta\\ell}$ : même module (cercle centré), phase qui **diminue** quand $\\ell$ augmente, donc rotation dans le sens **horaire**. Un tour vaut $2\\beta\\ell=2\\pi$, soit $\\ell=\\lambda_g/2$ (les graduations du bord de l'abaque vont de 0 à 0,5 λ).\nAvec des pertes, on suit une spirale qui se resserre vers le centre ($e^{-2\\alpha\\ell}$)."
+    },
+    {
+     "id": "h2-c12",
+     "enonce": "Sur l'abaque de Smith, quel point (schéma) représente l'impédance réduite $z=1-j$ ?",
+     "image": "banques/hf/img/h2-c12.svg",
+     "notions": [
+      "Abaque de Smith"
+     ],
+     "page": 7,
+     "choix": [
+      "E",
+      "D",
+      "F",
+      "A"
+     ],
+     "reponses": [
+      0
+     ],
+     "melanger": false,
+     "explication": "$\\Gamma=\\frac{z-1}{z+1}=\\frac{-j}{2-j}=\\frac{-j(2+j)}{5}=0{,}2-0{,}4j$ : partie imaginaire négative, donc **demi-plan inférieur** (capacitif), sur le cercle $r=1$ (qui passe par le centre et par C). C'est E.\nD est son symétrique, $z=1+j$ (inductif). F ($z=j$) est sur le bord : réactance pure, $r=0$."
+    }
+   ]
+  },
+  {
+   "id": "h2-exos",
+   "titre": "2.1 Exercices",
+   "questions": [
+    {
+     "id": "h2-e1",
+     "enonce": "Une ligne $Z_c=50\\ \\Omega$ alimente une charge $Z_L=75\\ \\Omega$. Calculer $\\Gamma_L$.",
+     "notions": [
+      "Coefficient de réflexion"
+     ],
+     "page": 3,
+     "type": "numerique",
+     "reponse": 0.2,
+     "tolerance": 0.005,
+     "explication": "$$\\Gamma_L=\\frac{Z_L-Z_c}{Z_L+Z_c}=\\frac{75-50}{75+50}=\\frac{25}{125}=0{,}2.$$\n$\\Gamma_L>0$ car $Z_L>Z_c$ (le cas « vers le c.o. »). Puissance réfléchie : $0{,}2^2=4\\,\\%$, TOS $=1{,}2/0{,}8=1{,}5$."
+    },
+    {
+     "id": "h2-e2",
+     "enonce": "Ligne $Z_c=50\\ \\Omega$ fermée sur $Z_L=50+50j\\ \\Omega$. Que vaut $\\Gamma_L$ ?",
+     "notions": [
+      "Coefficient de réflexion"
+     ],
+     "page": 3,
+     "choix": [
+      "$0{,}2+0{,}4j$, $|\\Gamma_L|\\simeq0{,}45$",
+      "$0{,}5j$, $|\\Gamma_L|=0{,}5$",
+      "$0{,}2-0{,}4j$, $|\\Gamma_L|\\simeq0{,}45$",
+      "$0$, car la partie réelle vaut 50 Ω"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$z_L=1+j$, donc\n$$\\Gamma_L=\\frac{z_L-1}{z_L+1}=\\frac{j}{2+j}=\\frac{j(2-j)}{(2+j)(2-j)}=\\frac{1+2j}{5}=0{,}2+0{,}4j.$$\n$|\\Gamma_L|=\\sqrt{0{,}04+0{,}16}=0{,}447$. Une partie réelle égale à $Z_c$ ne suffit pas : la réactance réfléchit aussi. La partie imaginaire positive (inductif) place le point dans la moitié haute de l'abaque."
+    },
+    {
+     "id": "h2-e3",
+     "enonce": "Une charge $Z_L=25\\ \\Omega$ est placée au bout d'une ligne $50\\ \\Omega$ sans pertes. Quel est le taux d'onde stationnaire $S$ ?",
+     "notions": [
+      "TOS"
+     ],
+     "page": 3,
+     "type": "numerique",
+     "reponse": 2,
+     "tolerance_rel": 0.01,
+     "explication": "$\\Gamma_L=\\frac{25-50}{25+50}=-\\frac13$, $|\\Gamma_L|=\\frac13$, donc\n$$S=\\frac{1+1/3}{1-1/3}=\\frac{4/3}{2/3}=2.$$\nRaccourci pour une charge **réelle** $R$ : $S=\\max(R/Z_c,\\ Z_c/R)=50/25=2$."
+    },
+    {
+     "id": "h2-e4",
+     "enonce": "Une antenne d'impédance $Z_L=150\\ \\Omega$ est alimentée par une ligne $50\\ \\Omega$ sans pertes. Quel pourcentage de la puissance incidente $P^+$ est rayonné (absorbé par l'antenne) ?",
+     "notions": [
+      "Puissance"
+     ],
+     "page": 3,
+     "type": "numerique",
+     "reponse": 75,
+     "tolerance": 0.5,
+     "unite": "%",
+     "explication": "$\\Gamma_L=\\frac{150-50}{150+50}=0{,}5$, puissance réfléchie $|\\Gamma_L|^2=25\\,\\%$, puissance absorbée :\n$$\\frac{P}{P^+}=1-|\\Gamma_L|^2=0{,}75=75\\,\\%.$$\nLe TOS vaut 3. En dB, la perte par désadaptation est $-10\\log_{10}(0{,}75)=1{,}25$ dB."
+    },
+    {
+     "id": "h2-e5",
+     "enonce": "Un tronçon $\\lambda_g/4$ d'une ligne $Z_c=50\\ \\Omega$ est fermé sur $Z_L=25\\ \\Omega$. Quelle impédance voit-on à son entrée ?",
+     "notions": [
+      "Transformateur λ/4",
+      "Impédance ramenée"
+     ],
+     "page": 3,
+     "type": "numerique",
+     "reponse": 100,
+     "tolerance_rel": 0.01,
+     "unite": "Ω",
+     "explication": "Transformateur quart d'onde : $Z_i=\\dfrac{Z_c^2}{Z_L}=\\dfrac{2500}{25}=100\\ \\Omega$.\nUne charge plus petite que $Z_c$ est vue plus grande, et inversement (« inverseur »). Vérification avec $\\Gamma$ : $\\Gamma_L=-1/3$ ; un quart d'onde fait un demi-tour, $\\Gamma_i=+1/3$, et $z_i=\\frac{1+1/3}{1-1/3}=2$, soit 100 Ω."
+    },
+    {
+     "id": "h2-e6",
+     "enonce": "Ligne $Z_c=50\\ \\Omega$ de longueur $\\lambda_g/8$ fermée sur un **court-circuit**. Quelle est l'impédance d'entrée ?",
+     "notions": [
+      "Stub",
+      "Impédance ramenée"
+     ],
+     "page": 3,
+     "choix": [
+      "$+j50\\ \\Omega$ (inductance)",
+      "$-j50\\ \\Omega$ (capacité)",
+      "$0\\ \\Omega$",
+      "$50\\ \\Omega$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$\\beta\\ell=\\frac{2\\pi}{\\lambda_g}\\cdot\\frac{\\lambda_g}{8}=\\frac\\pi4$, $\\tan\\frac\\pi4=1$ :\n$$Z_i=jZ_c\\tan\\beta\\ell=+j50\\ \\Omega.$$\nLe stub court ($<\\lambda_g/4$) en c.c. est inductif. Sur l'abaque : on part de B ($z=0$) et on tourne d'un quart de tour (un huitième de λ = 1/4 de tour) dans le sens horaire, jusqu'au point $z=+j$ en haut."
+    },
+    {
+     "id": "h2-e7",
+     "enonce": "Une ligne $Z_c=50\\ \\Omega$ de longueur $\\lambda_g/8$ est fermée sur $Z_L=25\\ \\Omega$. Que vaut l'impédance d'entrée $Z_i$ ?",
+     "notions": [
+      "Impédance ramenée"
+     ],
+     "page": 3,
+     "choix": [
+      "$40+30j\\ \\Omega$",
+      "$40-30j\\ \\Omega$",
+      "$25+50j\\ \\Omega$",
+      "$100\\ \\Omega$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$z_L=0{,}5$ et $\\tan\\beta\\ell=\\tan\\frac\\pi4=1$ :\n$$z_i=\\frac{z_L+j}{1+jz_L}=\\frac{0{,}5+j}{1+0{,}5j}=\\frac{(0{,}5+j)(1-0{,}5j)}{1{,}25}=\\frac{1+0{,}75j}{1{,}25}=0{,}8+0{,}6j.$$\nDonc $Z_i=40+30j\\ \\Omega$. Contrôle avec $\\Gamma$ : $\\Gamma_L=-1/3$, $\\Gamma_i=-\\frac13e^{-j\\pi/2}=\\frac{j}{3}$ (demi-plan supérieur : inductif), $|\\Gamma_i|=1/3$ et on vérifie $\\frac{0{,}8+0{,}6j-1}{0{,}8+0{,}6j+1}=\\frac{-0{,}2+0{,}6j}{1{,}8+0{,}6j}=\\frac{j}{3}$.\n100 Ω serait le résultat pour $\\lambda_g/4$."
+    },
+    {
+     "id": "h2-e8",
+     "enonce": "On veut réaliser une réactance $+j100\\ \\Omega$ avec un stub en **court-circuit** d'impédance $Z_c=50\\ \\Omega$. Quelle est la longueur minimale du stub, en fraction de $\\lambda_g$ ?",
+     "notions": [
+      "Stub"
+     ],
+     "page": 3,
+     "type": "numerique",
+     "reponse": 0.176,
+     "tolerance": 0.003,
+     "unite": "λg",
+     "explication": "$jZ_c\\tan\\beta s=j100\\Rightarrow\\tan\\beta s=2\\Rightarrow\\beta s=\\arctan2=1{,}107$ rad.\n$$\\frac{s}{\\lambda_g}=\\frac{\\beta s}{2\\pi}=\\frac{1{,}107}{6{,}283}\\simeq0{,}176.$$\nOn a bien $s<\\lambda_g/4=0{,}25\\lambda_g$ (inductif). Les autres solutions sont $0{,}176+n\\times0{,}5$."
+    },
+    {
+     "id": "h2-e9",
+     "enonce": "Un stub en **circuit ouvert** de $\\lambda_g/8$, d'impédance $Z_c=50\\ \\Omega$, est utilisé à 1 GHz. À quelle capacité localisée est-il équivalent ? Réponse en pF.",
+     "notions": [
+      "Stub"
+     ],
+     "page": 3,
+     "type": "numerique",
+     "reponse": 3.18,
+     "tolerance_rel": 0.02,
+     "unite": "pF",
+     "explication": "$Z_i=-\\dfrac{jZ_c}{\\tan\\beta s}=-\\dfrac{j50}{\\tan(\\pi/4)}=-j50\\ \\Omega$.\nUne capacité $C$ a pour impédance $\\frac{1}{jC\\omega}=-\\frac{j}{C\\omega}$, donc\n$$C=\\frac{1}{\\omega\\times50}=\\frac{1}{2\\pi\\times10^9\\times50}\\simeq3{,}18\\cdot10^{-12}\\ \\text{F}.$$\nAttention : l'équivalence n'est exacte **qu'à 1 GHz** ; la réactance du stub ne varie pas en $1/\\omega$ comme celle d'une capacité."
+    },
+    {
+     "id": "h2-e10",
+     "enonce": "On relève l'amplitude de la tension le long d'une ligne $Z_c=50\\ \\Omega$ sans pertes fermée sur une charge **réelle** (schéma : $|V|$ varie entre 0,5 et 1,5 V, minimum sur la charge). Que vaut $Z_L$ ?",
+     "image": "banques/hf/img/h2-e10.svg",
+     "notions": [
+      "TOS",
+      "Coefficient de réflexion"
+     ],
+     "page": 2,
+     "choix": [
+      "$Z_L\\simeq16{,}7\\ \\Omega$",
+      "$Z_L=150\\ \\Omega$",
+      "$Z_L=25\\ \\Omega$",
+      "$Z_L=100\\ \\Omega$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$S=V_{\\max}/V_{\\min}=1{,}5/0{,}5=3$, donc $|\\Gamma_L|=\\frac{S-1}{S+1}=0{,}5$.\nLa tension est **minimale** sur la charge : $V^+$ et $V^-$ y sont en opposition, $\\Gamma_L=-0{,}5$ (charge réelle plus petite que $Z_c$). Alors\n$$Z_L=Z_c\\frac{1+\\Gamma_L}{1-\\Gamma_L}=50\\times\\frac{0{,}5}{1{,}5}=16{,}7\\ \\Omega=\\frac{Z_c}{S}.$$\n150 Ω ($=Z_cS$) donnerait le même TOS mais un **maximum** de tension sur la charge. On note aussi que les minimums sont espacés de $\\lambda_g/2$."
+    },
+    {
+     "id": "h2-e11",
+     "enonce": "Deux lignes $Z_1=50\\ \\Omega$ et $Z_2=100\\ \\Omega$ sont raccordées au plan $P$ (schéma). La ligne 2 est infinie (ou adaptée). Quels coefficients de réflexion voient l'onde (1) venant de gauche et l'onde (2) venant de droite (si la ligne 1 est adaptée) ?",
+     "image": "banques/hf/img/h2-e11.svg",
+     "notions": [
+      "Plan de référence",
+      "Coefficient de réflexion"
+     ],
+     "page": 3,
+     "choix": [
+      "Onde (1) : $+1/3$ ; onde (2) : $-1/3$",
+      "Onde (1) : $-1/3$ ; onde (2) : $+1/3$",
+      "$+1/3$ pour les deux",
+      "$0$ pour les deux, car l'impédance est continue en $P$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Onde (1), référence $Z_1$, charge vue $Z_2$ : $\\Gamma=\\frac{100-50}{100+50}=+\\frac13$.\nOnde (2), référence $Z_2$, charge vue $Z_1$ : $\\Gamma=\\frac{50-100}{50+100}=-\\frac13$.\nLes deux sont opposés : le signe de $\\Gamma$ dépend du **sens d'incidence**. La continuité de $Z$ (D) ne signifie pas qu'il n'y a pas de réflexion : il y a une **discontinuité d'impédance caractéristique**."
+    },
+    {
+     "id": "h2-e12",
+     "enonce": "Ligne $Z_c=50\\ \\Omega$ de longueur $3\\lambda_g/8$ fermée sur $Z_L=100\\ \\Omega$. Que vaut $Z_i$ ?",
+     "notions": [
+      "Impédance ramenée",
+      "Coefficient de réflexion"
+     ],
+     "page": 3,
+     "choix": [
+      "$40+30j\\ \\Omega$",
+      "$40-30j\\ \\Omega$",
+      "$25\\ \\Omega$",
+      "$100\\ \\Omega$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Méthode par $\\Gamma$ : $\\Gamma_L=\\frac{100-50}{150}=\\frac13$. Avec $2\\beta\\ell=2\\cdot\\frac{2\\pi}{\\lambda_g}\\cdot\\frac{3\\lambda_g}{8}=\\frac{3\\pi}{2}$ :\n$$\\Gamma_i=\\tfrac13e^{-j3\\pi/2}=\\tfrac{j}{3},\\qquad z_i=\\frac{1+j/3}{1-j/3}=\\frac{(1+j/3)^2}{1+1/9}=\\frac{8/9+2j/3}{10/9}=0{,}8+0{,}6j.$$\n$Z_i=40+30j\\ \\Omega$. Pour $\\lambda_g/8$ on aurait trouvé $40-30j$ (rotation de $\\pi/2$ seulement, $\\Gamma_i=-j/3$). 25 Ω serait le résultat d'un $\\lambda_g/4$."
+    },
+    {
+     "id": "h2-e13",
+     "enonce": "Un câble de 10 m atténue de 0,5 dB/m. Il est ouvert à son extrémité (schéma). Quel module de coefficient de réflexion $|\\Gamma_i|$ mesure-t-on à l'entrée ?",
+     "image": "banques/hf/img/h2-e13.svg",
+     "notions": [
+      "Ligne avec pertes",
+      "Coefficient de réflexion"
+     ],
+     "page": 3,
+     "type": "numerique",
+     "reponse": 0.316,
+     "tolerance": 0.01,
+     "explication": "L'onde fait un aller-retour de 20 m : atténuation $20\\times0{,}5=10$ dB **en amplitude** (les dB de câble s'appliquent identiquement à la tension et à la puissance).\n$$|\\Gamma_i|=|\\Gamma_L|\\,10^{-10/20}=1\\times0{,}316.$$\nLe TOS à l'entrée vaut $\\frac{1{,}316}{0{,}684}\\approx1{,}9$ : on croirait la ligne presque adaptée, alors que la charge est un circuit ouvert ! C'est la fausse adaptation par les pertes. Se tromper en n'appliquant que l'aller (5 dB) donne 0,56."
+    },
+    {
+     "id": "h2-e14",
+     "enonce": "Ligne $50\\ \\Omega$ sans pertes. L'onde incidente a une amplitude $|V^+|=10$ V. Quelles affirmations sont vraies ?",
+     "notions": [
+      "TOS"
+     ],
+     "page": 3,
+     "choix": [
+      "Avec une charge en circuit ouvert, l'amplitude atteint 20 V à certains endroits de la ligne",
+      "Avec une charge adaptée, l'amplitude vaut 10 V partout",
+      "Avec un court-circuit, la tension est nulle tous les $\\lambda_g/2$ à partir de la charge",
+      "Avec un court-circuit, la tension est nulle partout sur la ligne",
+      "Avec $|\\Gamma|=0{,}5$, l'amplitude maximale vaut 12,5 V"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "type": "multiple",
+     "explication": "$|V(x)|=|V^+|\\,|1+\\Gamma(x)|$ varie entre $|V^+|(1-|\\Gamma|)$ et $|V^+|(1+|\\Gamma|)$.\n- c.o. : $|\\Gamma|=1$, maximum $2|V^+|=20$ V (**surtension** qui peut claquer un composant) ;\n- adapté : $|V|=10$ V partout ;\n- c.c. : nœuds de tension sur la charge puis tous les $\\lambda_g/2$, mais des ventres de 20 V entre eux (D faux) ;\n- $|\\Gamma|=0{,}5$ : maximum $10\\times1{,}5=15$ V, pas 12,5 V."
+    }
+   ]
+  }
+ ]
+}

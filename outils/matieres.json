@@ -6,6 +6,12 @@
     "fiche": "banques/se/Fiches_SE.pdf"
   },
   {
+    "nom": "Ingénierie hyperfréquences",
+    "dossier": "hf",
+    "description": "Lignes de transmission, réflexion et TOS, abaque de Smith, adaptation d'impédance, matrice S et multiports, guides d'ondes.",
+    "fiche": "banques/hf/Fiches_HF.pdf"
+  },
+  {
     "nom": "Modélisation",
     "dossier": "modelisation",
     "description": "Représentation d'état, Laplace, Bode, temps discret, réseaux de Petri et automates."

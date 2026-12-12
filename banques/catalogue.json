@@ -203,6 +203,83 @@
    "fiche": "banques/se/Fiches_SE.pdf"
   },
   {
+   "nom": "Ingénierie hyperfréquences",
+   "description": "Lignes de transmission, réflexion et TOS, abaque de Smith, adaptation d'impédance, matrice S et multiports, guides d'ondes.",
+   "fichiers": [
+    {
+     "fichier": "HF_H1_Lignes_propagation.json",
+     "chemin": "banques/hf/HF_H1_Lignes_propagation.json",
+     "titre": "H1 — Lignes de transmission : modèle et propagation",
+     "questions": 24,
+     "version": "7402d3167e"
+    },
+    {
+     "fichier": "HF_H2_Reflexion_impedance_ramenee.json",
+     "chemin": "banques/hf/HF_H2_Reflexion_impedance_ramenee.json",
+     "titre": "H2 — Réflexion, impédance ramenée et TOS",
+     "questions": 26,
+     "version": "c43166d79d"
+    },
+    {
+     "fichier": "HF_H3_Adaptation.json",
+     "chemin": "banques/hf/HF_H3_Adaptation.json",
+     "titre": "H3 — Adaptation d'impédance",
+     "questions": 24,
+     "version": "e1f87c9617"
+    },
+    {
+     "fichier": "HF_H4_Matrice_S_multiports.json",
+     "chemin": "banques/hf/HF_H4_Matrice_S_multiports.json",
+     "titre": "H4 — Matrice S et dispositifs multiports",
+     "questions": 23,
+     "version": "89e2d52d87"
+    },
+    {
+     "fichier": "HF_H5_Guides_ondes.json",
+     "chemin": "banques/hf/HF_H5_Guides_ondes.json",
+     "titre": "H5 — Guides d'ondes",
+     "questions": 21,
+     "version": "12b3badbaa"
+    }
+   ],
+   "ressources": [
+    "banques/hf/Fiches_HF.pdf",
+    "banques/hf/img/h1-c1.svg",
+    "banques/hf/img/h1-c3.svg",
+    "banques/hf/img/h1-c7.svg",
+    "banques/hf/img/h1-e10.svg",
+    "banques/hf/img/h2-c10.svg",
+    "banques/hf/img/h2-c12.svg",
+    "banques/hf/img/h2-c3.svg",
+    "banques/hf/img/h2-e10.svg",
+    "banques/hf/img/h2-e11.svg",
+    "banques/hf/img/h2-e13.svg",
+    "banques/hf/img/h3-c1.svg",
+    "banques/hf/img/h3-c2.svg",
+    "banques/hf/img/h3-c7.svg",
+    "banques/hf/img/h3-c9.svg",
+    "banques/hf/img/h3-e11.svg",
+    "banques/hf/img/h3-e7.svg",
+    "banques/hf/img/h3-e9.svg",
+    "banques/hf/img/h4-c1.svg",
+    "banques/hf/img/h4-c5.svg",
+    "banques/hf/img/h4-c7.svg",
+    "banques/hf/img/h4-c8.svg",
+    "banques/hf/img/h4-c9.svg",
+    "banques/hf/img/h4-e10.svg",
+    "banques/hf/img/h4-e11.svg",
+    "banques/hf/img/h4-e4.svg",
+    "banques/hf/img/h4-e5.svg",
+    "banques/hf/img/h4-e6.svg",
+    "banques/hf/img/h5-c1.svg",
+    "banques/hf/img/h5-c7.svg",
+    "banques/hf/img/h5-e11.svg",
+    "banques/hf/img/h5-e6.svg",
+    "banques/hf/img/h5-e8.svg"
+   ],
+   "fiche": "banques/hf/Fiches_HF.pdf"
+  },
+  {
    "nom": "Modélisation",
    "description": "Représentation d'état, Laplace, Bode, temps discret, réseaux de Petri et automates.",
    "fichiers": [

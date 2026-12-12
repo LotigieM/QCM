@@ -1,0 +1,374 @@
+{
+ "format": "qcm-v1",
+ "matiere": "Ingénierie hyperfréquences",
+ "titre": "H5 — Guides d'ondes",
+ "fiche": "banques/hf/Fiches_HF.pdf",
+ "chapitres": [
+  {
+   "id": "h5-cours",
+   "titre": "5.0 Questions de cours",
+   "questions": [
+    {
+     "id": "h5-c1",
+     "enonce": "Guide à plaques parallèles (schéma) : l'onde se propage par réflexions successives sous l'angle $\\alpha_m$. Quelle condition définit les modes ?",
+     "image": "banques/hf/img/h5-c1.svg",
+     "notions": [
+      "Modes guidés",
+      "Fréquence de coupure"
+     ],
+     "page": 11,
+     "choix": [
+      "$2h\\sin\\alpha_m=m\\lambda$ : après un aller-retour entre les plaques, l'onde doit se retrouver en phase avec elle-même",
+      "$h\\cos\\alpha_m=m\\lambda$",
+      "$2h=m\\lambda$ quel que soit l'angle",
+      "Tous les angles sont permis"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Une onde plane qui rebondit entre les plaques interfère avec elle-même : seules les directions pour lesquelles la différence de marche transverse (aller-retour, $2h\\sin\\alpha_m$) vaut un nombre entier de longueurs d'onde donnent une interférence constructive durable. Ce sont les **modes**.\nOn en déduit $\\sin\\alpha_m=\\frac{m\\lambda}{2h}=\\frac{f_{c,m}}{f}$, ce qui n'a de solution que si $f\\ge f_{c,m}=\\frac{mv}{2h}$."
+    },
+    {
+     "id": "h5-c2",
+     "enonce": "Que se passe-t-il pour un mode d'un guide à une fréquence **inférieure** à sa fréquence de coupure ?",
+     "notions": [
+      "Mode évanescent",
+      "Fréquence de coupure"
+     ],
+     "page": 11,
+     "choix": [
+      "$k_z$ devient imaginaire : le champ décroît exponentiellement ($e^{-\\alpha z}$) sans transporter de puissance active ; le mode est évanescent",
+      "Le mode se propage plus vite que la lumière",
+      "Le mode se propage avec de fortes pertes ohmiques",
+      "Le champ du mode est rigoureusement nul partout"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$k_z=\\sqrt{k^2-k_c^2}$ : pour $f<f_c$, $k<k_c$ et $k_z=-j\\alpha$ avec $\\alpha=\\sqrt{k_c^2-k^2}$. Le champ $e^{-jk_zz}=e^{-\\alpha z}$ décroît sans osciller.\nCette atténuation n'est **pas** due à des pertes : c'est une onde réactive (comme une ligne chargée par une réactance pure), qui ne transporte pas de puissance moyenne. Le mode n'est pas nul : il existe près des sources et des discontinuités, sur une distance de l'ordre de $1/\\alpha$."
+    },
+    {
+     "id": "h5-c3",
+     "enonce": "Quelles affirmations sur la classification des modes sont vraies ?",
+     "notions": [
+      "Classification des modes"
+     ],
+     "page": 11,
+     "choix": [
+      "Un mode TEM a $E_z=H_z=0$ et une fréquence de coupure nulle",
+      "Un mode TEM nécessite au moins deux conducteurs",
+      "Un mode TE a $E_z=0$ et $H_z\\neq0$",
+      "Un guide rectangulaire creux possède un mode TEM",
+      "La microstrip propage un mode TEM pur"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "type": "multiple",
+     "explication": "- TEM : champs entièrement transverses, $f_c=0$ ; il faut deux conducteurs pour porter une tension statique entre eux (coaxial, bifilaire, plaques parallèles).\n- TE (transverse électrique) : $E_z=0$, $H_z\\neq0$ ; TM : $H_z=0$, $E_z\\neq0$. Ils ont $f_c>0$.\n- Un guide creux n'a qu'**un** conducteur : pas de TEM, son mode fondamental (TE$_{10}$ en rectangulaire) a une coupure.\n- La microstrip mélange deux milieux (air et substrat) : son mode est **quasi-TEM** (petites composantes longitudinales), pas TEM pur."
+    },
+    {
+     "id": "h5-c4",
+     "enonce": "Pour un mode TE ou TM au-dessus de sa coupure, dans un guide rempli d'un milieu de vitesse $v$, quelles relations sont vraies ?",
+     "notions": [
+      "Vitesses de phase et de groupe"
+     ],
+     "page": 11,
+     "choix": [
+      "$v_\\varphi=\\dfrac{v}{\\sqrt{1-(f_c/f)^2}}>v$",
+      "$v_g=v\\sqrt{1-(f_c/f)^2}<v$",
+      "$v_\\varphi v_g=v^2$",
+      "$v_\\varphi>c$ viole la relativité",
+      "$v_g$ tend vers $v$ quand $f$ tend vers $f_c$"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "type": "multiple",
+     "explication": "$k_z=k\\sqrt{1-(f_c/f)^2}<k$, donc $v_\\varphi=\\omega/k_z>v$.\n$v_g=\\mathrm d\\omega/\\mathrm dk_z=v\\sqrt{1-(f_c/f)^2}$ : c'est la vitesse de l'**énergie**, elle reste inférieure à $v$. Le produit vaut $v^2$.\nImage du zigzag : l'onde avance à $v$ le long de son trajet en biais, l'énergie progresse en $z$ à $v\\cos\\alpha_m$ ; les fronts d'onde coupent l'axe à $v/\\cos\\alpha_m$ (comme le point de contact d'une vague oblique sur une digue). Près de la coupure, $\\alpha_m\\to90°$ : l'onde rebondit presque perpendiculairement, $v_g\\to0$ (E faux)."
+    },
+    {
+     "id": "h5-c5",
+     "enonce": "Pourquoi la propagation dans un guide (modes TE/TM) est-elle **dispersive** ?",
+     "notions": [
+      "Dispersion",
+      "Vitesses de phase et de groupe"
+     ],
+     "page": 11,
+     "choix": [
+      "Car $k_z=\\sqrt{k^2-k_c^2}$ n'est pas proportionnel à $\\omega$ : chaque fréquence a sa propre vitesse de phase et de groupe",
+      "Car les parois du guide sont résistives",
+      "Car le guide est rempli d'air",
+      "Elle ne l'est pas : seul le TEM est dispersif"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Dispersion : $v_\\varphi$ (et $v_g$) dépend de la fréquence. Ici $v_g=v\\sqrt{1-(f_c/f)^2}$ varie fortement près de la coupure : une impulsion large bande s'étale, les composantes basses arrivant en retard.\nLe TEM, avec $k=\\omega/v$ linéaire, n'est pas dispersif (dans un milieu non dispersif). La dispersion du guide est **géométrique** : elle existe même avec des parois parfaites et du vide. On travaille donc souvent assez loin au-dessus de $f_c$ (typiquement $1{,}25f_c$ à $1{,}9f_c$ en rectangulaire)."
+    },
+    {
+     "id": "h5-c6",
+     "enonce": "Que dit le formalisme de **Marcuvitz–Schwinger** ?",
+     "notions": [
+      "Marcuvitz–Schwinger"
+     ],
+     "page": 11,
+     "choix": [
+      "Chaque mode d'un guide se modélise comme une ligne de transmission équivalente, avec sa constante $k_{z,i}$ et son impédance modale $Z_i$",
+      "Un guide d'ondes ne peut pas se ramener à des lignes",
+      "Tous les modes d'un guide ont la même impédance",
+      "Seul le TEM peut être modélisé par une ligne"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Les champs transverses de chaque mode jouent le rôle de $V$ et $I$ ; ils vérifient des équations des télégraphistes avec $k_{z,i}$ et une impédance d'onde $Z_i$ (différente pour TE et TM, et dépendante de la fréquence).\nIntérêt : on réutilise **tous** les outils des lignes (impédance ramenée, $\\Gamma$, abaque de Smith, adaptation, matrice S) dans les guides. Un mode évanescent devient une ligne à $k_z$ imaginaire, d'impédance réactive."
+    },
+    {
+     "id": "h5-c7",
+     "enonce": "Un iris (obstacle métallique fin, schéma) est placé dans un guide monomode. Comment le modélise-t-on et pourquoi ?",
+     "image": "banques/hf/img/h5-c7.svg",
+     "notions": [
+      "Discontinuités",
+      "Mode évanescent"
+     ],
+     "page": 11,
+     "choix": [
+      "Par une réactance en parallèle sur la ligne équivalente : les modes évanescents excités localement stockent de l'énergie réactive",
+      "Par une résistance série : l'iris dissipe de la puissance",
+      "Il n'a aucun effet si le guide est monomode",
+      "Par une ligne $\\lambda_g/4$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Le seul mode fondamental ne peut pas satisfaire les nouvelles conditions aux limites imposées par l'obstacle : il faut ajouter des modes d'ordre supérieur. Ceux-ci sont **évanescents** (guide monomode) : ils restent confinés près de l'iris et stockent de l'énergie électrique ou magnétique, sans emporter de puissance.\nVu du mode fondamental, l'effet est celui d'une **réactance localisée** (capacitive ou inductive selon la forme de l'iris), qui crée une réflexion. Ces éléments servent à construire des filtres et des adaptateurs en guide."
+    },
+    {
+     "id": "h5-c8",
+     "enonce": "Qu'appelle-t-on la plage **monomode** d'un guide, et pourquoi la recherche-t-on ?",
+     "notions": [
+      "Classification des modes",
+      "Fréquence de coupure"
+     ],
+     "page": 11,
+     "choix": [
+      "La bande entre la coupure du mode fondamental et celle du mode suivant : un seul mode se propage, donc pas d'interférences entre modes de vitesses différentes",
+      "La bande où aucun mode ne se propage",
+      "La bande au-dessus de toutes les coupures",
+      "La bande où le TEM est le seul à être évanescent"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Si plusieurs modes se propagent, l'énergie se répartit entre eux selon l'excitation, chacun avec sa vitesse : la transmission devient imprévisible (dispersion intermodale, réflexions sur les discontinuités vers d'autres modes).\nEn monomode, toute discontinuité ne fait que réfléchir le mode fondamental et exciter des modes évanescents locaux : la modélisation par **une** ligne équivalente est exacte. Pour un guide rectangulaire $a=2b$, la plage va de $f_{c,10}$ à $2f_{c,10}$."
+    },
+    {
+     "id": "h5-c9",
+     "enonce": "Une ligne microstrip attaque un guide intégré au substrat (SIW). De quoi dépend l'efficacité de la transition ?",
+     "notions": [
+      "Discontinuités"
+     ],
+     "page": 11,
+     "choix": [
+      "Du recouvrement modal $\\int_A\\mathbf e_{MS}\\cdot\\mathbf e_{SIW}\\,\\mathrm dS$ : il faut que le champ de la microstrip ressemble à celui du mode fondamental du SIW",
+      "Uniquement de l'égalité des impédances caractéristiques",
+      "De la longueur de la microstrip",
+      "De rien : toute transition transmet 100 % de la puissance"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Une onde arrivant sur une transition se décompose sur les modes du nouveau guide ; la part transmise dans le mode fondamental est proportionnelle à l'**intégrale de recouvrement** des champs normalisés.\nSi la microstrip est désaxée, son champ ressemble davantage à un mode d'ordre supérieur (antisymétrique) : il est excité au détriment du fondamental (et réfléchi s'il est évanescent). D'où les transitions en « taper » (évasement progressif) qui transforment doucement un champ en l'autre."
+    }
+   ]
+  },
+  {
+   "id": "h5-exos",
+   "titre": "5.1 Exercices",
+   "questions": [
+    {
+     "id": "h5-e1",
+     "enonce": "Guide à plaques parallèles rempli d'air, d'écartement $h=5$ mm. Quelle est la fréquence de coupure du premier mode TE/TM ($m=1$), $f_{c,1}=\\dfrac{mv}{2h}$ ?",
+     "notions": [
+      "Fréquence de coupure"
+     ],
+     "page": 11,
+     "type": "numerique",
+     "reponse": 30,
+     "tolerance_rel": 0.01,
+     "unite": "GHz",
+     "explication": "$$f_{c,1}=\\frac{c}{2h}=\\frac{3\\cdot10^8}{2\\times5\\cdot10^{-3}}=3\\cdot10^{10}\\ \\text{Hz}=30\\ \\text{GHz}.$$\nÀ cette fréquence, $h=\\lambda/2$ : une demi-longueur d'onde « tient » entre les plaques. Le mode TEM ($m=0$) existe aussi dans ce guide (deux conducteurs) et se propage à toute fréquence."
+    },
+    {
+     "id": "h5-e2",
+     "enonce": "Guide à plaques parallèles d'écartement $h=1$ cm, rempli d'un diélectrique $\\varepsilon_r=4$. Quelle est la fréquence de coupure du mode $m=1$ ?",
+     "notions": [
+      "Fréquence de coupure"
+     ],
+     "page": 11,
+     "type": "numerique",
+     "reponse": 7.5,
+     "tolerance_rel": 0.01,
+     "unite": "GHz",
+     "explication": "$v=c/\\sqrt{\\varepsilon_r}=1{,}5\\cdot10^8$ m/s, donc\n$$f_{c,1}=\\frac{v}{2h}=\\frac{1{,}5\\cdot10^8}{0{,}02}=7{,}5\\ \\text{GHz}.$$\nLe diélectrique divise la coupure par $\\sqrt{\\varepsilon_r}$ : utile pour miniaturiser un guide (c'est le principe du SIW), au prix de pertes diélectriques."
+    },
+    {
+     "id": "h5-e3",
+     "enonce": "Un mode a une fréquence de coupure $f_c$. On travaille à $f=2f_c$. Que vaut le rapport $\\beta/k$ (constante de propagation guidée sur nombre d'onde du milieu) ?",
+     "notions": [
+      "Modes guidés"
+     ],
+     "page": 11,
+     "type": "numerique",
+     "reponse": 0.866,
+     "tolerance": 0.005,
+     "explication": "$$\\frac{\\beta}{k}=\\sqrt{1-\\Big(\\frac{f_c}{f}\\Big)^2}=\\sqrt{1-\\frac14}=\\frac{\\sqrt3}{2}\\simeq0{,}866.$$\nLa longueur d'onde guidée vaut donc $\\lambda_g=\\lambda/0{,}866=1{,}155\\lambda$ : elle est **plus grande** que dans le milieu libre."
+    },
+    {
+     "id": "h5-e4",
+     "enonce": "Guide rempli d'air, $f=1{,}25f_c$. Calculer la vitesse de groupe $v_g$, en $10^8$ m/s.",
+     "notions": [
+      "Vitesses de phase et de groupe"
+     ],
+     "page": 11,
+     "type": "numerique",
+     "reponse": 1.8,
+     "tolerance_rel": 0.01,
+     "unite": "×10⁸ m/s",
+     "explication": "$$v_g=c\\sqrt{1-\\Big(\\frac{f_c}{f}\\Big)^2}=3\\cdot10^8\\sqrt{1-0{,}64}=3\\cdot10^8\\times0{,}6=1{,}8\\cdot10^8\\ \\text{m/s}.$$\nLa vitesse de phase vaut $v_\\varphi=c/0{,}6=5\\cdot10^8$ m/s $>c$, et on vérifie $v_\\varphi v_g=9\\cdot10^{16}=c^2$."
+    },
+    {
+     "id": "h5-e5",
+     "enonce": "Guide à plaques parallèles, air, $f_{c,1}=15$ GHz. À $f=20$ GHz, quelle est la longueur d'onde guidée $\\lambda_g$ du mode 1, en mm ?",
+     "notions": [
+      "Modes guidés"
+     ],
+     "page": 11,
+     "type": "numerique",
+     "reponse": 22.7,
+     "tolerance_rel": 0.01,
+     "unite": "mm",
+     "explication": "$\\lambda=c/f=15$ mm et\n$$\\lambda_g=\\frac{\\lambda}{\\sqrt{1-(f_c/f)^2}}=\\frac{15}{\\sqrt{1-0{,}5625}}=\\frac{15}{0{,}661}\\simeq22{,}7\\ \\text{mm}.$$\nC'est cette longueur (et non $\\lambda$) qu'il faut utiliser pour dimensionner un tronçon $\\lambda_g/4$ dans le guide."
+    },
+    {
+     "id": "h5-e6",
+     "enonce": "Guide à plaques parallèles (air) dont le mode 1 a pour coupure $f_{c,1}=15$ GHz, utilisé à $f=20$ GHz. Sous quel angle $\\alpha_1$ (par rapport aux plaques, schéma) les ondes planes du mode 1 rebondissent-elles ? Réponse en degrés.",
+     "image": "banques/hf/img/h5-e6.svg",
+     "notions": [
+      "Modes guidés",
+      "Vitesses de phase et de groupe"
+     ],
+     "page": 11,
+     "type": "numerique",
+     "reponse": 48.6,
+     "tolerance_rel": 0.01,
+     "unite": "°",
+     "explication": "$\\sin\\alpha_1=\\dfrac{\\lambda}{2h}=\\dfrac{f_{c,1}}{f}=0{,}75$, donc $\\alpha_1=\\arcsin0{,}75\\simeq48{,}6°$.\nContrôle : $v_g=c\\cos\\alpha_1=3\\cdot10^8\\times0{,}661$, cohérent avec $\\sqrt{1-0{,}75^2}$. Quand $f\\to f_c$, $\\alpha_1\\to90°$ (l'onde rebondit sur place) ; quand $f\\to\\infty$, $\\alpha_1\\to0$ (l'onde file droit, comme un TEM)."
+    },
+    {
+     "id": "h5-e7",
+     "enonce": "Guide à plaques parallèles, air, $h=1$ cm. À $f=40$ GHz, quel est le plus grand indice $m$ de mode TE/TM qui se propage ?",
+     "notions": [
+      "Fréquence de coupure",
+      "Classification des modes"
+     ],
+     "page": 11,
+     "type": "numerique",
+     "reponse": 2,
+     "tolerance": 0,
+     "explication": "$f_{c,m}=m\\frac{c}{2h}=m\\times15$ GHz : $f_{c,1}=15$, $f_{c,2}=30$, $f_{c,3}=45$ GHz.\nÀ 40 GHz, les modes $m=1$ et $m=2$ se propagent (en TE et en TM), $m=3$ est évanescent. En ajoutant le TEM, le guide est fortement **multimode** : il faudrait $h<3{,}75$ mm pour ne garder que le TEM à 40 GHz."
+    },
+    {
+     "id": "h5-e8",
+     "enonce": "Diagramme de dispersion $\\beta(f)$ d'un guide à plaques parallèles (air) : trois courbes (a), (b), (c). Quelles affirmations sont vraies ?",
+     "image": "banques/hf/img/h5-e8.svg",
+     "notions": [
+      "Dispersion",
+      "Fréquence de coupure"
+     ],
+     "page": 11,
+     "choix": [
+      "(a) est le mode TEM, non dispersif",
+      "(b) est le mode $m=1$, de coupure 15 GHz",
+      "À 40 GHz, trois modes (a), (b), (c) se propagent",
+      "(c) a la vitesse de groupe la plus grande à 40 GHz",
+      "Sous 15 GHz, aucun mode ne se propage"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "type": "multiple",
+     "melanger": false,
+     "explication": "- (a) est une droite passant par l'origine : $\\beta=\\omega/c$, TEM, $f_c=0$, non dispersif.\n- (b) part de $f=15$ GHz, (c) de 30 GHz : modes $m=1$ et $m=2$. À 40 GHz (ligne pointillée), les trois existent.\n- La vitesse de groupe est la pente $\\mathrm d\\omega/\\mathrm d\\beta$ : (c), plus proche de sa coupure, a la courbe la plus raide en $\\beta(f)$, donc la **plus petite** $v_g$ (D faux).\n- Sous 15 GHz, le TEM se propage toujours (E faux)."
+    },
+    {
+     "id": "h5-e9",
+     "enonce": "Un mode est utilisé à $f=f_c/2$ dans un guide à plaques parallèles (air, $h=1$ cm, $k_c=\\pi/h$). Calculer son atténuation $\\alpha=\\sqrt{k_c^2-k^2}$, en dB/mm.",
+     "notions": [
+      "Mode évanescent"
+     ],
+     "page": 11,
+     "type": "numerique",
+     "reponse": 2.36,
+     "tolerance_rel": 0.02,
+     "unite": "dB/mm",
+     "explication": "$k_c=\\pi/h=314$ m$^{-1}$ et $k=k_c\\,f/f_c=k_c/2$, donc\n$$\\alpha=k_c\\sqrt{1-\\tfrac14}=314\\times0{,}866=272\\ \\text{Np/m}.$$\nEn dB : $8{,}686\\times272\\simeq2363$ dB/m, soit **2,36 dB/mm**. Après 1 cm, le champ est atténué de plus de 23 dB : un mode évanescent ne s'étend que sur quelques millimètres autour d'une discontinuité. C'est le principe des filtres et des atténuateurs « sous la coupure » (fenêtres grillagées des fours à micro-ondes)."
+    },
+    {
+     "id": "h5-e10",
+     "enonce": "Guide rectangulaire WR-90 (air, largeur $a=22{,}86$ mm). Le mode fondamental TE$_{10}$ a pour fréquence de coupure $f_c=\\dfrac{c}{2a}$. Calculer $f_c$ en GHz.",
+     "notions": [
+      "Fréquence de coupure"
+     ],
+     "page": 11,
+     "type": "numerique",
+     "reponse": 6.56,
+     "tolerance_rel": 0.01,
+     "unite": "GHz",
+     "explication": "$$f_c=\\frac{3\\cdot10^8}{2\\times22{,}86\\cdot10^{-3}}\\simeq6{,}56\\ \\text{GHz}.$$\nMême formule que pour les plaques parallèles : le TE$_{10}$ s'interprète comme des ondes planes qui rebondissent sur les petites parois distantes de $a$. Le mode suivant, TE$_{20}$ ($f_c=c/a$), coupe à 13,1 GHz : la bande monomode d'usage est 8,2–12,4 GHz (bande X)."
+    },
+    {
+     "id": "h5-e11",
+     "enonce": "Guide SIW (schéma) : deux rangées de vias de diamètre $d=1$ mm, au pas $s=2$ mm, espacées de $w=10$ mm (d'axe à axe), dans un substrat $\\varepsilon_r=2{,}2$. Avec $w_{SIW}\\simeq w-d^2/s$ et $f_c=\\dfrac{c}{2w_{SIW}\\sqrt{\\varepsilon_r}}$, calculer la fréquence de coupure du mode fondamental, en GHz.",
+     "image": "banques/hf/img/h5-e11.svg",
+     "notions": [
+      "Fréquence de coupure",
+      "SIW"
+     ],
+     "page": 11,
+     "type": "numerique",
+     "reponse": 10.65,
+     "tolerance_rel": 0.02,
+     "unite": "GHz",
+     "explication": "Largeur équivalente : $w_{SIW}=10-\\frac{1^2}{2}=9{,}5$ mm (les vias, non jointifs, laissent « déborder » un peu le champ : le guide équivalent est un peu plus étroit que l'entraxe).\n$$f_c=\\frac{3\\cdot10^8}{2\\times9{,}5\\cdot10^{-3}\\times\\sqrt{2{,}2}}=\\frac{3\\cdot10^8}{0{,}02818}\\simeq10{,}65\\ \\text{GHz}.$$\nLe SIW reprend le comportement du guide rectangulaire (TE$_{10}$, coupure, pas de TEM) dans un circuit imprimé, avec des pertes par rayonnement faibles si $s$ est petit devant $\\lambda_g$."
+    },
+    {
+     "id": "h5-e12",
+     "enonce": "On envoie une impulsion courte, de spectre centré à $1{,}1f_c$, dans un long guide (mode fondamental). Qu'observe-t-on à la sortie ?",
+     "notions": [
+      "Dispersion",
+      "Vitesses de phase et de groupe"
+     ],
+     "page": 11,
+     "choix": [
+      "Une impulsion étalée : les composantes proches de la coupure arrivent avec beaucoup de retard ($v_g\\to0$) ; certaines, sous $f_c$, ne passent pas",
+      "L'impulsion identique, simplement retardée de $\\ell/c$",
+      "L'impulsion identique, en avance car $v_\\varphi>c$",
+      "Rien, car le guide bloque toutes les impulsions"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "À $1{,}1f_c$, $v_g=c\\sqrt{1-1/1{,}21}=0{,}42c$, mais $v_g$ varie très vite avec $f$ : à $1{,}05f_c$ elle tombe à $0{,}30c$, à $1{,}2f_c$ elle monte à $0{,}55c$. Les différentes composantes arrivent à des instants très différents : **étalement** (dispersion).\nLes composantes sous $f_c$ sont évanescentes : elles ne traversent pas un long guide (filtrage passe-haut). L'énergie va à $v_g<c$ : aucune avance « supraluminique ». D'où la règle de travailler nettement au-dessus de la coupure."
+    }
+   ]
+  }
+ ]
+}
