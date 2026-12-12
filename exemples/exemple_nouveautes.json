@@ -1,0 +1,54 @@
+{
+  "format": "qcm-v1",
+  "matiere": "Exemple",
+  "titre": "Exemple — schémas, numérique, notions",
+  "fiche": "../Modélisation/Fiches_Modelisation.pdf",
+  "chapitres": [
+    {
+      "id": "demo",
+      "titre": "Démonstration des champs optionnels",
+      "questions": [
+        {
+          "id": "demo-num-1",
+          "type": "numerique",
+          "enonce": "Un premier ordre $H(p)=\\dfrac{K}{1+\\tau p}$ a $K=10$. Que vaut son gain statique en décibels ?",
+          "reponse": 20,
+          "tolerance": 0.5,
+          "unite": "dB",
+          "notions": ["Bode", "Gain statique"],
+          "page": 12,
+          "explication": "$20\\log_{10}(10) = 20$ dB."
+        },
+        {
+          "id": "demo-num-2",
+          "type": "numerique",
+          "enonce": "Constante de temps $\\tau$ (en s) d'un circuit RC avec $R = 10\\,\\mathrm{k\\Omega}$ et $C = 100\\,\\mathrm{nF}$ ?",
+          "reponse": 0.001,
+          "tolerance_rel": 0.02,
+          "unite": "s",
+          "notions": ["Premier ordre"],
+          "explication": "$\\tau = RC = 10^4 \\times 10^{-7} = 10^{-3}$ s. On accepte 1e-3, 0,001…"
+        },
+        {
+          "id": "demo-svg-1",
+          "enonce": "Dans le réseau de Petri ci-dessous, quelle transition est validée ?",
+          "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='300' height='110' viewBox='0 0 300 110' font-family='sans-serif' font-size='13'><circle cx='40' cy='55' r='18' fill='none' stroke='#000' stroke-width='2'/><circle cx='40' cy='55' r='4' fill='#000'/><text x='32' y='95'>P1</text><rect x='110' y='35' width='8' height='40' fill='#000'/><text x='104' y='95'>t1</text><circle cx='190' cy='55' r='18' fill='none' stroke='#000' stroke-width='2'/><text x='182' y='95'>P2</text><rect x='255' y='35' width='8' height='40' fill='#000'/><text x='250' y='95'>t2</text><path d='M58 55 H106' stroke='#000' stroke-width='2' marker-end='url(#f)'/><path d='M118 55 H168' stroke='#000' stroke-width='2' marker-end='url(#f)'/><path d='M208 55 H251' stroke='#000' stroke-width='2' marker-end='url(#f)'/><defs><marker id='f' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#000'/></marker></defs></svg>",
+          "legende": "Marquage initial : un jeton dans $P_1$.",
+          "choix": ["$t_1$", "$t_2$", "$t_1$ et $t_2$", "Aucune"],
+          "reponses": ["A"],
+          "melanger": false,
+          "notions": ["Réseaux de Petri", "Franchissement"],
+          "explication": "$t_1$ a pour seule place d'entrée $P_1$, qui contient un jeton : elle est validée. $P_2$ est vide, donc $t_2$ ne l'est pas."
+        },
+        {
+          "id": "demo-md-img",
+          "enonce": "Les images peuvent aussi être placées dans le texte avec la syntaxe Markdown, par ex. `![légende](images/schema.png)`. Cette question n'en contient pas : quelle syntaxe insère une image ?",
+          "choix": ["`![texte](chemin)`", "`[texte](chemin)`", "`<img>` directement"],
+          "reponses": [0],
+          "notions": ["Format des fichiers"],
+          "explication": "`[texte](chemin)` serait un lien ; le HTML n'est pas interprété dans les fichiers QCM."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+ "format": "qcm-v1",
+ "matiere": "Systèmes électroniques",
+ "titre": "N8 — Composants numériques : microcontrôleurs, FPGA, ASIC, processeurs",
+ "fiche": "banques/se/Fiches_SE.pdf",
+ "chapitres": [
+  {
+   "id": "n8-cours",
+   "titre": "Questions de cours",
+   "questions": [
+    {
+     "id": "n8-c1",
+     "enonce": "Qu'est-ce qui distingue un **microcontrôleur** d'un microprocesseur ?",
+     "notions": [
+      "Microcontrôleur"
+     ],
+     "page": 47,
+     "choix": [
+      "Il intègre sur une puce le CPU, les mémoires (Flash, RAM) et des périphériques (timers, PWM, CAN, UART, I2C, SPI)",
+      "Il n'a pas de CPU",
+      "Il est reprogrammable au niveau des portes logiques",
+      "Il exécute plusieurs instructions en vrai parallélisme matériel configurable"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Le microcontrôleur est un système complet sur une puce pour piloter un objet : on programme (en C) la **séquence** d'utilisation de ses unités, son architecture est figée. Être reconfigurable au niveau des portes et offrir un vrai parallélisme, c'est le propre du **FPGA**."
+    },
+    {
+     "id": "n8-c2",
+     "enonce": "Qu'est-ce qu'un **FPGA** ?",
+     "notions": [
+      "FPGA"
+     ],
+     "page": 47,
+     "choix": [
+      "Une matrice de blocs logiques (LUT + bascule D) et d'interconnexions configurables, décrite en VHDL",
+      "Un processeur généraliste à haute fréquence",
+      "Un circuit dessiné pour une seule application, non modifiable",
+      "Une mémoire Flash"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Chaque bloc contient une petite table de vérité programmable (LUT) et une bascule ; on configure aussi les liaisons. Avantages : vrai parallélisme, latence faible et **déterministe**, reprogrammable. Le circuit dessiné pour une seule application, c'est l'**ASIC**."
+    },
+    {
+     "id": "n8-c3",
+     "enonce": "Quand choisit-on un **ASIC** plutôt qu'un FPGA ?",
+     "notions": [
+      "ASIC",
+      "FPGA"
+     ],
+     "page": 47,
+     "choix": [
+      "Pour de très grands volumes : coût fixe (masques) énorme mais coût unitaire et consommation minimaux",
+      "Pour un prototype qu'on modifiera souvent",
+      "Pour une petite série de 100 pièces",
+      "Quand on veut pouvoir corriger le circuit après fabrication"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "L'ASIC est le plus performant et le moins cher **à l'unité**, mais son coût de conception et de fabrication des masques est très élevé et il est impossible de le modifier. Il n'est rentable qu'en grands volumes (téléphones, etc.). Pour un prototype ou une petite série, on prend un FPGA (ou un microcontrôleur)."
+    },
+    {
+     "id": "n8-c4",
+     "enonce": "Pourquoi la fréquence des processeurs plafonne-t-elle à quelques GHz depuis les années 2000 ?",
+     "notions": [
+      "Processeurs",
+      "Consommation"
+     ],
+     "page": 47,
+     "choix": [
+      "On ne sait plus évacuer la chaleur : la puissance dynamique $P\\approx CV^2f$ croît avec $f$",
+      "La loi de Moore s'est arrêtée en 2000",
+      "Les mémoires ne savent pas stocker plus vite",
+      "Les transistors ne peuvent pas commuter plus vite que 3 GHz"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "La densité de transistors a continué à augmenter (loi de Moore), mais la puissance dissipée par unité de surface est devenue ingérable. Plutôt que d'augmenter $f$, on multiplie les **cœurs**, dont le gain est limité par la loi d'Amdahl."
+    },
+    {
+     "id": "n8-c5",
+     "enonce": "Loi d'**Amdahl** : un programme a une fraction séquentielle $S$ (non parallélisable). Quel gain maximal avec une infinité de cœurs ?",
+     "notions": [
+      "Amdahl"
+     ],
+     "page": 47,
+     "choix": [
+      "$1/S$",
+      "Infini",
+      "$1/(1-S)$",
+      "$N_{\\text{cœurs}}$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$\\text{gain}=\\dfrac{1}{S+P/N}$ avec $S+P=1$. Quand $N\\to\\infty$, la partie parallèle devient instantanée et il reste la partie séquentielle : gain $\\to1/S$. Avec 10 % de séquentiel, jamais plus que 10, quel que soit le nombre de cœurs."
+    },
+    {
+     "id": "n8-c6",
+     "enonce": "Sur un Arduino, que produit `analogWrite(broche, val)` ?",
+     "image": "banques/se/img/n8-c6.svg",
+     "notions": [
+      "Arduino",
+      "PWM"
+     ],
+     "page": 47,
+     "choix": [
+      "Un signal carré (PWM) de rapport cyclique $\\alpha=\\text{val}/255$, dont la valeur moyenne vaut $\\alpha V_{cc}$",
+      "Une tension continue $\\text{val}/255\\times V_{cc}$",
+      "Une lecture du CAN 10 bits",
+      "Un signal sinusoïdal"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Ce n'est **pas** une tension continue : c'est une modulation de largeur d'impulsion. C'est l'inertie de la charge (moteur, œil devant une LED, filtre RC) qui moyenne. Elle n'existe que sur certaines broches (3, 5, 6, 9, 10, 11 sur un UNO). `analogRead`, lui, lit le CAN 10 bits."
+    },
+    {
+     "id": "n8-c7",
+     "enonce": "Processeur (programme) ou logique dédiée (FPGA/ASIC) : quels arguments favorisent la **logique dédiée** ?",
+     "notions": [
+      "FPGA",
+      "Processeurs"
+     ],
+     "page": 47,
+     "choix": [
+      "Rapidité et vrai parallélisme",
+      "Temps réel strict (latence déterministe)",
+      "Comportements complexes faciles à modifier",
+      "Facilité de programmation"
+     ],
+     "reponses": [
+      0,
+      1
+     ],
+     "type": "multiple",
+     "explication": "La logique dédiée exécute tout en parallèle à chaque cycle, avec une latence connue au cycle près, et consomme moins pour une tâche donnée. Le processeur est plus **souple** : facile à programmer, adapté aux comportements complexes et changeants. Les SoC combinent les deux."
+    }
+   ]
+  },
+  {
+   "id": "n8-exos",
+   "titre": "Exercices",
+   "questions": [
+    {
+     "id": "n8-e1",
+     "enonce": "Un programme a 10 % de partie séquentielle. Gain d'Amdahl sur 8 cœurs ?",
+     "notions": [
+      "Amdahl"
+     ],
+     "page": 48,
+     "type": "numerique",
+     "reponse": 4.71,
+     "tolerance": 0.05,
+     "explication": "$\\text{gain}=\\dfrac{1}{0{,}1+0{,}9/8}=\\dfrac{1}{0{,}1+0{,}1125}=\\dfrac{1}{0{,}2125}\\approx4{,}7$. Loin des 8 espérés : la partie séquentielle domine vite."
+    },
+    {
+     "id": "n8-e2",
+     "enonce": "Un programme a 25 % de partie séquentielle. Gain maximal, même avec une infinité de cœurs ?",
+     "notions": [
+      "Amdahl"
+     ],
+     "page": 48,
+     "type": "numerique",
+     "reponse": 4,
+     "tolerance": 0,
+     "explication": "$\\lim_{N\\to\\infty}\\frac{1}{S+P/N}=\\frac1S=\\frac{1}{0{,}25}=4$."
+    },
+    {
+     "id": "n8-e3",
+     "enonce": "Arduino alimenté en 5 V : `analogWrite(9, 64)`. Valeur moyenne de la tension de sortie (en V) ?",
+     "image": "banques/se/img/n8-e3.svg",
+     "notions": [
+      "PWM",
+      "Arduino"
+     ],
+     "page": 48,
+     "type": "numerique",
+     "reponse": 1.255,
+     "tolerance_rel": 0.02,
+     "unite": "V",
+     "explication": "$\\alpha=\\frac{64}{255}\\approx0{,}251$ et $\\langle v\\rangle=\\alpha V_{cc}\\approx1{,}25$ V. La sortie bascule en réalité entre 0 et 5 V (environ 490 Hz sur la broche 9) ; seule sa moyenne vaut 1,25 V."
+    },
+    {
+     "id": "n8-e4",
+     "enonce": "Arduino UNO, CAN 10 bits de référence 5 V : `analogRead(A0)` renvoie 512. Tension mesurée (en V) ?",
+     "notions": [
+      "Arduino",
+      "Quantification"
+     ],
+     "page": 48,
+     "type": "numerique",
+     "reponse": 2.5,
+     "tolerance": 0.01,
+     "unite": "V",
+     "explication": "10 bits : 1024 niveaux, pas $q=\\frac{5}{1024}\\approx4{,}9$ mV. $512\\times q=2{,}5$ V (exactement la moitié de la pleine échelle)."
+    },
+    {
+     "id": "n8-e5",
+     "enonce": "Dans la boucle `loop()` d'un Arduino, on doit faire clignoter une LED toutes les 500 ms **tout en** surveillant un bouton en permanence. Quelle approche est correcte ?",
+     "notions": [
+      "Arduino"
+     ],
+     "page": 48,
+     "choix": [
+      "Comparer `millis()` à l'instant du dernier changement, sans bloquer",
+      "Utiliser `delay(500)` entre chaque changement de la LED",
+      "Lire le bouton une fois dans `setup()`",
+      "Utiliser `analogWrite` sur le bouton"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "`delay()` est **bloquant** : pendant 500 ms, le programme ne fait rien d'autre, un appui bref serait manqué. Avec `millis()` (temps écoulé depuis le démarrage), on teste à chaque passage si 500 ms se sont écoulées, et on lit le bouton (`digitalRead`) à **chaque** tour de boucle."
+    },
+    {
+     "id": "n8-e6",
+     "enonce": "Sur un Arduino UNO, on écrit `analogWrite(13, 100)`. Que se passe-t-il ?",
+     "notions": [
+      "Arduino",
+      "PWM"
+     ],
+     "page": 48,
+     "choix": [
+      "La broche 13 n'a pas de PWM : la sortie vaut 0 ou 1 selon un seuil (ici 0, car 100 < 128)",
+      "On obtient une PWM de rapport cyclique 100/255",
+      "On obtient une tension continue de 1,96 V",
+      "La carte se bloque"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Sur un UNO, la PWM n'existe que sur les broches 3, 5, 6, 9, 10, 11. Sur une autre broche, `analogWrite` se comporte comme `digitalWrite` avec un seuil à 128. Piège présent dans les sujets 2019 et 2023 (le principe de l'exercice reste valable)."
+    },
+    {
+     "id": "n8-e7",
+     "enonce": "Un circuit CMOS consomme 2 W à 1,2 V. On baisse la tension à 0,9 V à fréquence et capacité égales. Nouvelle puissance dynamique (en W) ?",
+     "notions": [
+      "Consommation"
+     ],
+     "page": 48,
+     "type": "numerique",
+     "reponse": 1.125,
+     "tolerance_rel": 0.01,
+     "unite": "W",
+     "explication": "$P\\propto V^2$ : $P'=2\\times\\big(\\frac{0{,}9}{1{,}2}\\big)^2=2\\times0{,}5625=1{,}125$ W. Baisser la tension est le levier le plus efficace (mais il ralentit les transistors, donc impose souvent de baisser aussi $f$)."
+    },
+    {
+     "id": "n8-e8",
+     "enonce": "Projet : traiter en temps réel 16 voies d'ultrasons à 500 kéch/s chacune (filtrage et détection simultanés), en petite série. Quel composant choisir pour le traitement ?",
+     "notions": [
+      "FPGA"
+     ],
+     "page": 48,
+     "choix": [
+      "Un FPGA",
+      "Un microcontrôleur 8 bits seul",
+      "Un ASIC",
+      "Un microprocesseur de bureau sous système d'exploitation"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Il faut un **vrai parallélisme** (16 voies à traiter en même temps, $8\\cdot10^6$ échantillons/s) avec une latence déterministe : logique dédiée. En petite série, l'ASIC n'est pas rentable (masques) : **FPGA**. Un petit microcontrôleur n'a pas la puissance, un PC n'offre pas de temps réel strict."
+    }
+   ]
+  }
+ ]
+}

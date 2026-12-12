@@ -1,0 +1,342 @@
+{
+ "format": "qcm-v1",
+ "matiere": "Systèmes électroniques",
+ "titre": "N2 — Algèbre de Boole, portes logiques et synthèse combinatoire",
+ "fiche": "banques/se/Fiches_SE.pdf",
+ "chapitres": [
+  {
+   "id": "n2-cours",
+   "titre": "Questions de cours",
+   "questions": [
+    {
+     "id": "n2-c1",
+     "enonce": "Identifier les portes ci-dessous, de (1) à (5).",
+     "image": "banques/se/img/n2-c1.svg",
+     "notions": [
+      "Portes logiques"
+     ],
+     "page": 26,
+     "choix": [
+      "ET, OU, NAND, NOR, OU exclusif",
+      "OU, ET, NOR, NAND, OU exclusif",
+      "ET, OU, NOR, NAND, XNOR",
+      "NAND, NOR, ET, OU, OU exclusif"
+     ],
+     "reponses": [
+      0
+     ],
+     "melanger": false,
+     "explication": "Forme « en D » : ET ; forme courbe pointue : OU ; un **rond** en sortie signifie une complémentation (NAND = ET suivi de NON, NOR = OU suivi de NON) ; double arc à l'entrée : OU exclusif (XOR). Une XNOR aurait en plus un rond en sortie."
+    },
+    {
+     "id": "n2-c2",
+     "enonce": "Quelles égalités booléennes sont **vraies** ?",
+     "notions": [
+      "De Morgan",
+      "Algèbre de Boole"
+     ],
+     "page": 26,
+     "choix": [
+      "$\\overline{a+b}=\\bar a\\,\\bar b$",
+      "$\\overline{ab}=\\bar a+\\bar b$",
+      "$\\overline{ab}=\\bar a\\,\\bar b$",
+      "$a+bc=(a+b)(a+c)$",
+      "$1+1=0$"
+     ],
+     "reponses": [
+      0,
+      1,
+      3
+     ],
+     "type": "multiple",
+     "explication": "Les lois de **De Morgan** : on complémente chaque variable **et** on échange ET et OU. $\\overline{ab}=\\bar a\\,\\bar b$ est l'erreur classique (on ne « distribue » pas la barre sans changer l'opérateur).\n$a+bc=(a+b)(a+c)$ est la distributivité de $+$ sur $\\cdot$, vraie en algèbre de Boole (développez : $a+ac+ab+bc=a+bc$). En booléen, $1+1=1$."
+    },
+    {
+     "id": "n2-c3",
+     "enonce": "À quoi se simplifie $a+\\bar a\\,b$ ?",
+     "notions": [
+      "Algèbre de Boole",
+      "Simplification"
+     ],
+     "page": 26,
+     "choix": [
+      "$a+b$",
+      "$a$",
+      "$b$",
+      "$a\\,b$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$a+\\bar ab=(a+\\bar a)(a+b)=1\\cdot(a+b)=a+b$ (distributivité de + sur ·). Intuition : si $a=1$ le résultat vaut 1 ; si $a=0$, il vaut $b$. C'est bien $a+b$. À ne pas confondre avec l'absorption $a+ab=a$."
+    },
+    {
+     "id": "n2-c4",
+     "enonce": "Pourquoi dit-on que la NAND est une porte **universelle** ?",
+     "notions": [
+      "Portes logiques"
+     ],
+     "page": 26,
+     "choix": [
+      "On peut réaliser n'importe quelle fonction logique avec uniquement des NAND",
+      "Elle est la seule porte réalisable en CMOS",
+      "Elle a un temps de propagation nul",
+      "Elle peut avoir un nombre quelconque d'entrées"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Avec des NAND seules on obtient l'inverseur ($\\overline{a\\cdot a}=\\bar a$, entrées reliées), le ET (NAND + inverseur) et le OU ($\\overline{\\bar a\\,\\bar b}=a+b$). Comme {ET, OU, NON} permet tout, la NAND aussi. La NOR est également universelle."
+    },
+    {
+     "id": "n2-c5",
+     "enonce": "Une fonction est écrite en **somme de produits** (par exemple $ab+cd$). Comment la réaliser avec uniquement des NAND ?",
+     "image": "banques/se/img/n2-c5.svg",
+     "notions": [
+      "Synthèse",
+      "NAND-NAND"
+     ],
+     "page": 26,
+     "choix": [
+      "Deux couches de NAND : $ab+cd=\\overline{\\overline{ab}\\cdot\\overline{cd}}$",
+      "Une NAND par variable puis une NOR",
+      "Une seule NAND à 4 entrées",
+      "Des NAND puis un inverseur final obligatoire"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "De Morgan : $\\overline{\\overline{ab}\\cdot\\overline{cd}}=\\overline{\\overline{ab}}+\\overline{\\overline{cd}}=ab+cd$. On remplace chaque porte de la réalisation ET/OU par une NAND : les doubles barres s'éliminent, **sans inverseur final**. De même, un produit de sommes se réalise en NOR–NOR."
+    },
+    {
+     "id": "n2-c6",
+     "enonce": "D'où vient principalement la consommation d'un circuit CMOS ?",
+     "notions": [
+      "CMOS",
+      "Consommation"
+     ],
+     "page": 26,
+     "choix": [
+      "Des commutations : charge et décharge des capacités, $P\\approx CV^2f$",
+      "D'un courant permanent entre $V_{DD}$ et la masse au repos",
+      "Du courant de grille des transistors",
+      "Elle est indépendante de la fréquence d'horloge"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Au repos, un seul des deux réseaux (PMOS ou NMOS) conduit : pas de chemin entre $V_{DD}$ et la masse, consommation statique quasi nulle (et $I_G=0$). À chaque commutation, on charge puis décharge les capacités : **consommation dynamique** $P\\approx CV^2f$, proportionnelle à la fréquence et au carré de la tension. C'est pour cela qu'on baisse la tension d'alimentation et qu'on plafonne la fréquence."
+    },
+    {
+     "id": "n2-c7",
+     "enonce": "Expression du OU exclusif $a\\oplus b$ ?",
+     "notions": [
+      "Portes logiques"
+     ],
+     "page": 26,
+     "choix": [
+      "$\\bar a\\,b+a\\,\\bar b$",
+      "$a\\,b+\\bar a\\,\\bar b$",
+      "$a+b$",
+      "$\\overline{a\\,b}$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$a\\oplus b=1$ quand les deux entrées sont **différentes** : lignes $01$ et $10$, d'où $\\bar ab+a\\bar b$. La proposition B est le XNOR (égalité, noté $a\\odot b$). $a+b$ diffère du XOR pour $a=b=1$."
+    },
+    {
+     "id": "n2-c8",
+     "enonce": "En CMOS, comment construit-on le réseau PMOS d'une porte à partir de son réseau NMOS ?",
+     "notions": [
+      "CMOS"
+     ],
+     "page": 26,
+     "choix": [
+      "On prend le réseau **dual** : NMOS en série ↔ PMOS en parallèle, et inversement",
+      "On recopie le même réseau avec des PMOS",
+      "On met tous les PMOS en série",
+      "On n'en met pas : une résistance suffit"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Le réseau NMOS (vers la masse) conduit quand la sortie doit valoir 0 ; le réseau PMOS (vers $V_{DD}$) doit conduire exactement dans les cas complémentaires. Par De Morgan, cela revient à échanger série et parallèle. Si les deux réseaux pouvaient conduire ensemble : court-circuit ; si aucun ne conduisait : sortie flottante."
+    }
+   ]
+  },
+  {
+   "id": "n2-exos",
+   "titre": "Exercices",
+   "questions": [
+    {
+     "id": "n2-e1",
+     "enonce": "Simplifier $f=\\bar a\\,\\bar b\\,c+\\bar a\\,b\\,c+a\\,b\\,c$.",
+     "notions": [
+      "Simplification"
+     ],
+     "page": 27,
+     "choix": [
+      "$c\\,(\\bar a+b)$",
+      "$\\bar a\\,c$",
+      "$b\\,c$",
+      "$c$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$\\bar a\\bar bc+\\bar abc=\\bar ac(\\bar b+b)=\\bar ac$. Donc $f=\\bar ac+abc=c(\\bar a+ab)=c(\\bar a+b)$ (avec $\\bar a+ab=\\bar a+b$).\nVérification sur la table : $f=1$ pour $abc=001,011,111$, c'est-à-dire $c=1$ et ($a=0$ ou $b=1$)."
+    },
+    {
+     "id": "n2-e2",
+     "enonce": "Fonction **majorité** de trois bits $a,b,c$ (vaut 1 si au moins deux entrées valent 1). Expression simplifiée ?",
+     "notions": [
+      "Synthèse"
+     ],
+     "page": 27,
+     "choix": [
+      "$ab+bc+ac$",
+      "$abc$",
+      "$a+b+c$",
+      "$a\\oplus b\\oplus c$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Mintermes : $\\bar abc,\\ a\\bar bc,\\ ab\\bar c,\\ abc$. On regroupe chacun des trois premiers avec $abc$ (qui peut servir plusieurs fois, $x+x=x$) : $\\bar abc+abc=bc$, $a\\bar bc+abc=ac$, $ab\\bar c+abc=ab$. D'où $S=ab+bc+ac$. C'est aussi la retenue d'un additionneur complet."
+    },
+    {
+     "id": "n2-e3",
+     "enonce": "Chariot de manutention : il n'avance que si l'opérateur appuie sur $P$ et s'il est vide, ou s'il porte une pièce d'environ 40 kg. Capteurs de poids : $A=1$ dès 3 kg, $B=1$ dès 35 kg, $C=1$ dès 45 kg. Expression de $S$ ?",
+     "notions": [
+      "Synthèse"
+     ],
+     "page": 27,
+     "choix": [
+      "$S=\\bar C\\,P\\,(\\bar A\\bar B+AB)$",
+      "$S=P\\,(\\bar A+B)$",
+      "$S=P\\,\\bar A\\,\\bar B\\,\\bar C$",
+      "$S=P\\,(A\\oplus B)\\,\\bar C$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Vide : $A=B=C=0$. Pièce de 40 kg : $A=B=1$, $C=0$. Donc $S=P\\bar A\\bar B\\bar C+PAB\\bar C=\\bar CP(\\bar A\\bar B+AB)=\\bar CP\\,\\overline{A\\oplus B}$.\nLa proposition C oublie le cas chargé ; la D est l'inverse ($A\\oplus B$ correspond à une charge entre 3 et 35 kg). En NAND : $S=\\overline{\\overline{\\bar A\\bar B\\bar CP}\\cdot\\overline{AB\\bar CP}}$."
+    },
+    {
+     "id": "n2-e4",
+     "enonce": "Trois unités calculent le même bit $D_0,D_1,D_2$. On veut $E=1$ dès qu'une unité est en désaccord avec les autres. Expression de $E$ ?",
+     "notions": [
+      "Synthèse"
+     ],
+     "page": 27,
+     "choix": [
+      "$E=\\overline{D_0D_1D_2+\\bar D_0\\bar D_1\\bar D_2}$",
+      "$E=D_0\\oplus D_1$",
+      "$E=D_0D_1+D_1D_2+D_0D_2$",
+      "$E=\\overline{D_0+D_1+D_2}$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Il n'y a pas d'erreur seulement si les trois bits sont égals : $000$ ou $111$. Donc $E=\\overline{D_0D_1D_2+\\bar D_0\\bar D_1\\bar D_2}$, qu'on peut réécrire $\\overline{D_0D_1D_2+\\overline{D_0+D_1+D_2}}$ : une NOR de [ET à 3 entrées] et [NOR à 3 entrées]. La proposition C est le résultat majoritaire $S$, pas l'indicateur d'erreur."
+    },
+    {
+     "id": "n2-e5",
+     "enonce": "Que réalise le circuit ci-dessous (4 NAND à deux entrées) ?",
+     "image": "banques/se/img/n2-e5.svg",
+     "notions": [
+      "NAND-NAND",
+      "Portes logiques"
+     ],
+     "page": 27,
+     "choix": [
+      "$S=a\\oplus b$ (OU exclusif)",
+      "$S=ab$",
+      "$S=\\overline{a\\oplus b}$",
+      "$S=a+b$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Soit $m=\\overline{ab}$. Les deux NAND du milieu donnent $\\overline{a\\,m}$ et $\\overline{b\\,m}$, et la dernière : $S=\\overline{\\overline{am}\\cdot\\overline{bm}}=am+bm=(a+b)\\overline{ab}=(a+b)(\\bar a+\\bar b)=a\\bar b+\\bar ab$.\nC'est la réalisation classique du XOR avec 4 NAND (la NAND est universelle)."
+    },
+    {
+     "id": "n2-e6",
+     "enonce": "Réseau NMOS d'une porte CMOS (schéma) : $a$ en série avec ($b$ en parallèle avec $c$). Quelle est la fonction de sortie $Y$, et le réseau PMOS associé ?",
+     "image": "banques/se/img/n2-e6.svg",
+     "notions": [
+      "CMOS"
+     ],
+     "page": 27,
+     "choix": [
+      "$Y=\\overline{a\\,(b+c)}$ ; PMOS : $a$ en parallèle avec ($b$ en série avec $c$)",
+      "$Y=a\\,(b+c)$ ; PMOS identique",
+      "$Y=\\overline{a+bc}$ ; PMOS : $a$ en série avec ($b$ parallèle $c$)",
+      "$Y=\\overline{a\\,(b+c)}$ ; PMOS : $a$ en série avec ($b$ parallèle $c$)"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Le réseau NMOS tire la sortie à 0 quand il conduit : série = ET, parallèle = OU, donc il conduit quand $a(b+c)=1$, et $Y=\\overline{a(b+c)}$.\nLe réseau PMOS est le **dual** : la série devient parallèle et inversement, soit $a$ en parallèle avec ($b$ série $c$). Il conduit quand $\\bar a+\\bar b\\bar c=\\overline{a(b+c)}$ : exactement le complément."
+    },
+    {
+     "id": "n2-e7",
+     "enonce": "Un bloc CMOS présente une capacité commutée équivalente $C=10\\ \\mathrm{pF}$, alimenté sous 3,3 V et commutant à 100 MHz. Puissance dynamique $P\\approx CV^2f$ (en mW) ?",
+     "notions": [
+      "Consommation"
+     ],
+     "page": 27,
+     "type": "numerique",
+     "reponse": 10.89,
+     "tolerance_rel": 0.02,
+     "unite": "mW",
+     "explication": "$P=10^{-11}\\times3{,}3^2\\times10^8=10^{-3}\\times10{,}89\\approx10{,}9$ mW. Passer à 1,8 V diviserait cette puissance par $(3{,}3/1{,}8)^2\\approx3{,}4$."
+    },
+    {
+     "id": "n2-e8",
+     "enonce": "Combien de fonctions booléennes **différentes** de deux variables existe-t-il ?",
+     "notions": [
+      "Algèbre de Boole"
+     ],
+     "page": 27,
+     "type": "numerique",
+     "reponse": 16,
+     "tolerance": 0,
+     "explication": "La table de vérité a $2^2=4$ lignes, et chaque ligne peut valoir 0 ou 1 : $2^4=16$ fonctions (dont les constantes 0 et 1, $a$, $b$, $\\bar a$, $\\bar b$, ET, OU, NAND, NOR, XOR, XNOR, et les implications). Pour $n$ variables : $2^{2^n}$."
+    },
+    {
+     "id": "n2-e9",
+     "enonce": "Simplifier $(a+b)(a+\\bar b)$.",
+     "notions": [
+      "Simplification"
+     ],
+     "page": 27,
+     "choix": [
+      "$a$",
+      "$a+b$",
+      "$1$",
+      "$ab$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Distributivité de + sur · : $(a+b)(a+\\bar b)=a+b\\bar b=a+0=a$. Ou en développant : $a+a\\bar b+ab+b\\bar b=a(1+\\bar b+b)=a$."
+    },
+    {
+     "id": "n2-e10",
+     "enonce": "Combien de portes NAND à deux entrées faut-il au minimum pour réaliser un **ET** à deux entrées ?",
+     "notions": [
+      "Portes logiques",
+      "NAND-NAND"
+     ],
+     "page": 27,
+     "type": "numerique",
+     "reponse": 2,
+     "tolerance": 0,
+     "explication": "$ab=\\overline{\\overline{ab}}$ : une NAND donne $\\overline{ab}$, une seconde NAND dont les deux entrées sont reliées sert d'inverseur. Total : **2**. (OU : 3 NAND ; XOR : 4 NAND.)"
+    }
+   ]
+  }
+ ]
+}

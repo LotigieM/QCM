@@ -1,0 +1,815 @@
+{
+ "format": "qcm-v1",
+ "matiere": "Modélisation",
+ "titre": "Modélisation — 4. Temps discret et transformée en z",
+ "chapitres": [
+  {
+   "id": "z-0",
+   "titre": "4.0 — Questions de cours : critères et théorèmes",
+   "page": 6,
+   "notions": [
+    "Temps discret"
+   ],
+   "questions": [
+    {
+     "id": "z-0-q1",
+     "enonce": "Critère de Jury pour $D(z)=a_2z^2+a_1z+a_0$ avec $a_2>0$. Les racines sont dans le disque unité ouvert si et seulement si :",
+     "choix": [
+      "$D(1)>0$, $D(-1)>0$ et $|a_0|<a_2$",
+      "$a_2,a_1,a_0$ de même signe",
+      "$a_1a_2>a_0$",
+      "$|a_1|<1$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Les deux premières conditions empêchent une racine réelle de traverser le cercle en $z=1$ ou $z=-1$ ; la troisième (produit des racines $\\frac{a_0}{a_2}$ de module $<1$) empêche une paire complexe de sortir.\n« Même signe » est le critère de **Routh** en degré 2 (continu) : à ne pas transposer.",
+     "notions": [
+      "Critère de Jury"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-0-q2",
+     "enonce": "Stabilité d'un système discret $x(k+1)=Fx(k)$. Cochez les énoncés corrects.",
+     "choix": [
+      "Asymptotiquement stable $\\Leftrightarrow$ toutes les valeurs propres de $F$ vérifient $|\\lambda|<1$",
+      "Stable au sens de Lyapunov si $|\\lambda|\\le1$ et que les valeurs propres de module 1 ont multiplicités algébrique et géométrique égales",
+      "Stable $\\Leftrightarrow$ toutes les valeurs propres ont une partie réelle négative",
+      "Une valeur propre nulle rend le système instable"
+     ],
+     "reponses": [
+      0,
+      1
+     ],
+     "explication": "Même structure qu'en continu, avec le **cercle unité** à la place de l'axe imaginaire. Une valeur propre nulle est au centre du disque : c'est la plus « stable » possible (mode $0^k$ éteint après un pas).",
+     "type": "multiple",
+     "notions": [
+      "Stabilité discrète"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-0-q3",
+     "enonce": "Théorème de la valeur finale en discret :",
+     "choix": [
+      "$\\lim_{k\\to\\infty}y(k)=\\lim_{z\\to1}(1-z^{-1})Y(z)$, à condition que $y$ converge",
+      "$\\lim_{k\\to\\infty}y(k)=\\lim_{z\\to0}Y(z)$",
+      "$\\lim_{k\\to\\infty}y(k)=\\lim_{z\\to\\infty}Y(z)$",
+      "$\\lim_{k\\to\\infty}y(k)=Y(1)$ toujours"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$z=1$ joue le rôle de $p=0$. Pour une réponse indicielle d'un système stable, on obtient $H(1)$, le gain statique discret.\n$\\lim_{z\\to\\infty}X(z)=x(0)$ est le théorème de la valeur **initiale**.",
+     "notions": [
+      "Valeur finale discrète",
+      "Équations de récurrence"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-0-q4",
+     "enonce": "Propriétés de la transformée en z (signaux causaux). Cochez les égalités **vraies**.",
+     "choix": [
+      "$\\mathcal Z[x(k-k_0)]=z^{-k_0}X(z)$",
+      "$\\mathcal Z[a^kx(k)]=X(z/a)$",
+      "$\\mathcal Z[x(k+1)]=zX(z)$",
+      "$x(0)=\\lim_{|z|\\to\\infty}X(z)$"
+     ],
+     "reponses": [
+      0,
+      1,
+      3
+     ],
+     "explication": "L'avance d'un pas fait sortir l'échantillon $x(0)$ : $\\mathcal Z[x(k+1)]=zX(z)-zx(0)$ (équivalent discret de $pX-x(0)$). L'égalité simple n'est vraie que si $x(0)=0$.",
+     "type": "multiple",
+     "notions": [
+      "Transformée en z"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-0-q5",
+     "enonce": "Pourquoi la discrétisation avec bloqueur d'ordre 0 s'écrit-elle $H(z)=(1-z^{-1})\\,\\mathcal Z\\big[y_{\\text{ind}}(kT_e)\\big]$ ?",
+     "choix": [
+      "Parce qu'une impulsion discrète, une fois bloquée, devient un créneau de durée $T_e$ = échelon moins échelon retardé de $T_e$ ; par linéarité et invariance, la sortie échantillonnée est $y_{\\text{ind}}[k]-y_{\\text{ind}}[k-1]$",
+      "Parce que $1-z^{-1}$ est la dérivée discrète de $H(p)$",
+      "Parce que le bloqueur est un intégrateur",
+      "C'est une approximation valable seulement pour $T_e$ petit"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Ce n'est **pas** une approximation : le modèle discret obtenu est exact aux instants d'échantillonnage, tant que l'entrée est réellement constante entre deux instants (ce que garantit le bloqueur).",
+     "notions": [
+      "Échantillonnage",
+      "Discrétisation (BOZ)",
+      "État discret avec retard",
+      "Transformée en z"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-0-q6",
+     "enonce": "Correspondance des pôles par échantillonnage avec bloqueur. Un pôle continu $p_i$ devient le pôle discret :",
+     "choix": [
+      "$z_i=e^{p_iT_e}$",
+      "$z_i=1+p_i$",
+      "$z_i=p_iT_e$",
+      "$z_i=\\frac{1}{1-p_iT_e}$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Le mode $e^{p_it}$ échantillonné vaut $\\big(e^{p_iT_e}\\big)^k$. Conséquence : $\\Re(p_i)<0\\Leftrightarrow|z_i|<1$, la stabilité est conservée. Les zéros, eux, ne se transforment pas aussi simplement.\n$1+p_iT_e$ est l'approximation d'Euler, valable seulement pour $|p_iT_e|\\ll1$.",
+     "notions": [
+      "Échantillonnage",
+      "Discrétisation (BOZ)",
+      "Stabilité discrète"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-0-q7",
+     "enonce": "Théorème d'échantillonnage (Shannon). Pour reconstruire un signal dont le spectre est limité à $f_{\\max}$, il faut :",
+     "choix": [
+      "$f_e>2f_{\\max}$",
+      "$f_e>f_{\\max}$",
+      "$f_e>\\frac{f_{\\max}}{2}$",
+      "$f_e=f_{\\max}$ exactement"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Sinon il y a **repliement** : deux fréquences distantes d'un multiple de $f_e$ donnent les mêmes échantillons ($e^{p T_e}$ ne change pas si $p\\to p+\\frac{2\\pi j}{T_e}$). La fréquence $\\frac{f_e}{2}$ correspond à $\\nu=\\frac12$.",
+     "notions": [
+      "Échantillonnage"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-0-q8",
+     "enonce": "Solution de $x(k+1)=Fx(k)+Gu(k)$ à partir de $x(0)$ :",
+     "choix": [
+      "$x(k)=F^kx(0)+\\sum_{i=0}^{k-1}F^{k-1-i}G\\,u(i)$",
+      "$x(k)=e^{Fk}x(0)$",
+      "$x(k)=F^kx(0)+\\sum_{i=0}^{k}F^{k-i}G\\,u(i)$",
+      "$x(k)=F^k\\big(x(0)+G\\,u(k)\\big)$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Analogue discret de « régime libre + convolution » : $F^k$ joue le rôle de $e^{At}$. On le retrouve en déroulant : $x(1)=Fx(0)+Gu(0)$, $x(2)=F^2x(0)+FGu(0)+Gu(1)$… L'entrée $u(k)$ n'agit qu'à partir de $x(k+1)$, d'où la somme jusqu'à $k-1$.",
+     "notions": [
+      "Temps discret"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "z-a",
+   "titre": "4.A — Transformée en z et récurrences",
+   "page": 6,
+   "notions": [
+    "Transformée en z"
+   ],
+   "questions": [
+    {
+     "id": "z-a-q1",
+     "enonce": "Récurrence $y(k)=0{,}5\\,y(k-1)+u(k-1)$. Fonction de transfert ?",
+     "choix": [
+      "$H(z)=\\dfrac{z^{-1}}{1-0{,}5z^{-1}}=\\dfrac{1}{z-0{,}5}$",
+      "$H(z)=\\dfrac{1}{1-0{,}5z^{-1}}$",
+      "$H(z)=\\dfrac{z}{z-0{,}5}$",
+      "$H(z)=\\dfrac{z^{-1}}{1+0{,}5z^{-1}}$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Un retard d'un pas $\\leftrightarrow z^{-1}$ : $Y=0{,}5z^{-1}Y+z^{-1}U$, donc $Y(1-0{,}5z^{-1})=z^{-1}U$.\nEn multipliant haut et bas par $z$ : $\\frac{1}{z-0{,}5}$. Les deux formes sont **identiques** ; les pôles se lisent sur la forme en puissances positives : $z=0{,}5$.",
+     "notions": [
+      "Équations de récurrence"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-a-q2",
+     "enonce": "Cochez les transformées en z correctes.",
+     "choix": [
+      "$\\mathcal Z[a^k]=\\dfrac{1}{1-az^{-1}}$",
+      "$\\mathcal Z[\\Gamma(k)]=\\dfrac{1}{1-z^{-1}}$ (échelon)",
+      "$\\mathcal Z[k]=\\dfrac{z^{-1}}{(1-z^{-1})^2}$",
+      "$\\mathcal Z[\\delta(k)]=z^{-1}$",
+      "$\\mathcal Z[x(k-2)]=z^{2}X(z)$"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "explication": "$\\mathcal Z[\\delta]=1$ (l'impulsion est en $k=0$, pas de retard).\nRetard de $k_0$ pas : $z^{-k_0}X(z)$, donc $z^{-2}X$, pas $z^2X$.\n$\\mathcal Z[a^k]=\\sum a^kz^{-k}$ : série géométrique de raison $az^{-1}$.",
+     "type": "multiple",
+     "notions": [
+      "Transformée en z"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-a-q3",
+     "enonce": "Original de $X(z)=\\dfrac{z^{-1}}{1-0{,}5z^{-1}}$ :",
+     "choix": [
+      "$x(0)=0$ et $x(k)=0{,}5^{k-1}$ pour $k\\ge1$",
+      "$x(k)=0{,}5^{k}$ pour $k\\ge0$",
+      "$x(k)=0{,}5^{k+1}$",
+      "$x(k)=k\\,0{,}5^k$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$\\frac{1}{1-0{,}5z^{-1}}\\leftrightarrow0{,}5^k$, et le facteur $z^{-1}$ **retarde d'un pas**.\nContrôle : $x(0)=\\lim_{|z|\\to\\infty}X(z)=0$ ✓.",
+     "notions": [
+      "Transformée en z"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-a-q4",
+     "enonce": "Réponse impulsionnelle de $H(z)=\\dfrac{1}{(1-0{,}5z^{-1})(1-0{,}25z^{-1})}$ :",
+     "choix": [
+      "$h(k)=2\\cdot0{,}5^k-0{,}25^k$",
+      "$h(k)=0{,}5^k+0{,}25^k$",
+      "$h(k)=0{,}5^k\\cdot0{,}25^k$",
+      "$h(k)=2\\cdot0{,}5^k+0{,}25^k$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Éléments simples en $z^{-1}$ : $\\frac{\\alpha}{1-0{,}5z^{-1}}+\\frac{\\beta}{1-0{,}25z^{-1}}$ avec $\\alpha=\\frac{1}{1-0{,}25/0{,}5}=2$ et $\\beta=\\frac{1}{1-0{,}5/0{,}25}=-1$.\nContrôles : $h(0)=2-1=1$ ✓ ; par la récurrence $y(k)=0{,}75y(k-1)-0{,}125y(k-2)+u(k)$, $h(1)=0{,}75$ et $2\\cdot0{,}5-0{,}25=0{,}75$ ✓.",
+     "svg_explication": "<svg xmlns='http://www.w3.org/2000/svg' width='440' height='250' viewBox='0 0 440 250' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a22' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><line x1='68.9' y1='14' x2='68.9' y2='212' stroke='#ddd'/><line x1='102.7' y1='14' x2='102.7' y2='212' stroke='#ddd'/><line x1='136.5' y1='14' x2='136.5' y2='212' stroke='#ddd'/><line x1='170.4' y1='14' x2='170.4' y2='212' stroke='#ddd'/><line x1='204.2' y1='14' x2='204.2' y2='212' stroke='#ddd'/><line x1='238.0' y1='14' x2='238.0' y2='212' stroke='#ddd'/><line x1='271.8' y1='14' x2='271.8' y2='212' stroke='#ddd'/><line x1='305.6' y1='14' x2='305.6' y2='212' stroke='#ddd'/><line x1='339.5' y1='14' x2='339.5' y2='212' stroke='#ddd'/><line x1='373.3' y1='14' x2='373.3' y2='212' stroke='#ddd'/><line x1='407.1' y1='14' x2='407.1' y2='212' stroke='#ddd'/><line x1='52' y1='195.5' x2='424' y2='195.5' stroke='#ddd'/><line x1='52' y1='154.2' x2='424' y2='154.2' stroke='#ddd'/><line x1='52' y1='113.0' x2='424' y2='113.0' stroke='#ddd'/><line x1='52' y1='71.8' x2='424' y2='71.8' stroke='#ddd'/><line x1='52' y1='30.5' x2='424' y2='30.5' stroke='#ddd'/><rect x='52' y='14' width='372' height='198' fill='none' stroke='#000'/><text x='68.9' y='227.0' text-anchor='middle' font-size='11'>0</text><text x='102.7' y='227.0' text-anchor='middle' font-size='11'>1</text><text x='136.5' y='227.0' text-anchor='middle' font-size='11'>2</text><text x='170.4' y='227.0' text-anchor='middle' font-size='11'>3</text><text x='204.2' y='227.0' text-anchor='middle' font-size='11'>4</text><text x='238.0' y='227.0' text-anchor='middle' font-size='11'>5</text><text x='271.8' y='227.0' text-anchor='middle' font-size='11'>6</text><text x='305.6' y='227.0' text-anchor='middle' font-size='11'>7</text><text x='339.5' y='227.0' text-anchor='middle' font-size='11'>8</text><text x='373.3' y='227.0' text-anchor='middle' font-size='11'>9</text><text x='407.1' y='227.0' text-anchor='middle' font-size='11'>10</text><text x='47.0' y='199.5' text-anchor='end' font-size='11'>0</text><text x='47.0' y='158.2' text-anchor='end' font-size='11'>0,25</text><text x='47.0' y='117.0' text-anchor='end' font-size='11'>0,5</text><text x='47.0' y='75.8' text-anchor='end' font-size='11'>0,75</text><text x='47.0' y='34.5' text-anchor='end' font-size='11'>1</text><text x='238.0' y='245.0' text-anchor='middle' font-size='12'>k</text><text x='14.0' y='113.0' text-anchor='middle' font-size='12' transform='rotate(-90 14 113.0)'>h(k)</text><line x1='52' y1='195.5' x2='424' y2='195.5' stroke='#555' stroke-dasharray=''/><clipPath id='c23'><rect x='52' y='14' width='372' height='198'/></clipPath><g clip-path='url(#c23)'></g><line x1='68.9' y1='195.5' x2='68.9' y2='30.5' stroke='#000' stroke-width='1.5'/><circle cx='68.9' cy='30.5' r='3.2' fill='#000'/><line x1='102.7' y1='195.5' x2='102.7' y2='71.8' stroke='#000' stroke-width='1.5'/><circle cx='102.7' cy='71.8' r='3.2' fill='#000'/><line x1='136.5' y1='195.5' x2='136.5' y2='123.3' stroke='#000' stroke-width='1.5'/><circle cx='136.5' cy='123.3' r='3.2' fill='#000'/><line x1='170.4' y1='195.5' x2='170.4' y2='156.8' stroke='#000' stroke-width='1.5'/><circle cx='170.4' cy='156.8' r='3.2' fill='#000'/><line x1='204.2' y1='195.5' x2='204.2' y2='175.5' stroke='#000' stroke-width='1.5'/><circle cx='204.2' cy='175.5' r='3.2' fill='#000'/><line x1='238.0' y1='195.5' x2='238.0' y2='185.3' stroke='#000' stroke-width='1.5'/><circle cx='238.0' cy='185.3' r='3.2' fill='#000'/><line x1='271.8' y1='195.5' x2='271.8' y2='190.4' stroke='#000' stroke-width='1.5'/><circle cx='271.8' cy='190.4' r='3.2' fill='#000'/><line x1='305.6' y1='195.5' x2='305.6' y2='192.9' stroke='#000' stroke-width='1.5'/><circle cx='305.6' cy='192.9' r='3.2' fill='#000'/><line x1='339.5' y1='195.5' x2='339.5' y2='194.2' stroke='#000' stroke-width='1.5'/><circle cx='339.5' cy='194.2' r='3.2' fill='#000'/><line x1='373.3' y1='195.5' x2='373.3' y2='194.9' stroke='#000' stroke-width='1.5'/><circle cx='373.3' cy='194.9' r='3.2' fill='#000'/><line x1='407.1' y1='195.5' x2='407.1' y2='195.2' stroke='#000' stroke-width='1.5'/><circle cx='407.1' cy='195.2' r='3.2' fill='#000'/></svg>",
+     "notions": [
+      "Transformée en z"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-a-q5",
+     "enonce": "Valeur initiale de $x$ si $X(z)=\\dfrac{3-z^{-1}}{1-0{,}5z^{-1}}$ :",
+     "choix": [
+      "$3$",
+      "$-1$",
+      "$6$",
+      "$0$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$x(0)=\\lim_{|z|\\to\\infty}X(z)$ : tous les $z^{-1}$ s'annulent, il reste $\\frac31=3$.",
+     "notions": [
+      "Transformée en z"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-a-q6",
+     "enonce": "Que vaut $\\mathcal Z\\big[k\\,a^k\\big]$ ?",
+     "choix": [
+      "$\\dfrac{az^{-1}}{(1-az^{-1})^2}$",
+      "$\\dfrac{z^{-1}}{(1-az^{-1})^2}$",
+      "$\\dfrac{ka}{1-az^{-1}}$",
+      "$\\dfrac{1}{(1-az^{-1})^2}$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Avec $\\mathcal Z[k]=\\frac{z^{-1}}{(1-z^{-1})^2}$ et $\\mathcal Z[a^kx(k)]=X(z/a)$ : on remplace $z^{-1}$ par $az^{-1}$.\nComme en continu, un **pôle double** signale un terme « $k\\times$ exponentielle ».",
+     "notions": [
+      "Transformée en z"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-a-svg1",
+     "enonce": "Le graphe ci-dessous représente la réponse impulsionnelle $h(k)$ d'un système discret. Quel est son transfert ?",
+     "choix": [
+      "$\\dfrac{1}{1+0{,}8z^{-1}}$",
+      "$\\dfrac{1}{1-0{,}8z^{-1}}$",
+      "$\\dfrac{z^{-1}}{1+0{,}8z^{-1}}$",
+      "$\\dfrac{1}{1+1{,}25z^{-1}}$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "On lit $h(0)=1$, puis $h(k)=(-0{,}8)^k$ : le signe alterne et le module décroît d'un facteur 0,8 à chaque pas.\n$\\frac{1}{1-az^{-1}}\\leftrightarrow a^k$ avec $a=-0{,}8$. Le 2e donnerait $0{,}8^k$ (sans alternance) ; le 3e est retardé d'un pas ($h(0)=0$) ; le 4e diverge ($|{-1{,}25}|>1$).\nUn pôle réel négatif : oscillation de période 2 échantillons, propre au discret.",
+     "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='440' height='250' viewBox='0 0 440 250' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a26' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><line x1='68.9' y1='14' x2='68.9' y2='212' stroke='#ddd'/><line x1='102.7' y1='14' x2='102.7' y2='212' stroke='#ddd'/><line x1='136.5' y1='14' x2='136.5' y2='212' stroke='#ddd'/><line x1='170.4' y1='14' x2='170.4' y2='212' stroke='#ddd'/><line x1='204.2' y1='14' x2='204.2' y2='212' stroke='#ddd'/><line x1='238.0' y1='14' x2='238.0' y2='212' stroke='#ddd'/><line x1='271.8' y1='14' x2='271.8' y2='212' stroke='#ddd'/><line x1='305.6' y1='14' x2='305.6' y2='212' stroke='#ddd'/><line x1='339.5' y1='14' x2='339.5' y2='212' stroke='#ddd'/><line x1='373.3' y1='14' x2='373.3' y2='212' stroke='#ddd'/><line x1='407.1' y1='14' x2='407.1' y2='212' stroke='#ddd'/><line x1='52' y1='203.0' x2='424' y2='203.0' stroke='#ddd'/><line x1='52' y1='158.0' x2='424' y2='158.0' stroke='#ddd'/><line x1='52' y1='113.0' x2='424' y2='113.0' stroke='#ddd'/><line x1='52' y1='68.0' x2='424' y2='68.0' stroke='#ddd'/><line x1='52' y1='23.0' x2='424' y2='23.0' stroke='#ddd'/><rect x='52' y='14' width='372' height='198' fill='none' stroke='#000'/><text x='68.9' y='227.0' text-anchor='middle' font-size='11'>0</text><text x='102.7' y='227.0' text-anchor='middle' font-size='11'>1</text><text x='136.5' y='227.0' text-anchor='middle' font-size='11'>2</text><text x='170.4' y='227.0' text-anchor='middle' font-size='11'>3</text><text x='204.2' y='227.0' text-anchor='middle' font-size='11'>4</text><text x='238.0' y='227.0' text-anchor='middle' font-size='11'>5</text><text x='271.8' y='227.0' text-anchor='middle' font-size='11'>6</text><text x='305.6' y='227.0' text-anchor='middle' font-size='11'>7</text><text x='339.5' y='227.0' text-anchor='middle' font-size='11'>8</text><text x='373.3' y='227.0' text-anchor='middle' font-size='11'>9</text><text x='407.1' y='227.0' text-anchor='middle' font-size='11'>10</text><text x='47.0' y='207.0' text-anchor='end' font-size='11'>−1</text><text x='47.0' y='162.0' text-anchor='end' font-size='11'>−0,5</text><text x='47.0' y='117.0' text-anchor='end' font-size='11'>0</text><text x='47.0' y='72.0' text-anchor='end' font-size='11'>0,5</text><text x='47.0' y='27.0' text-anchor='end' font-size='11'>1</text><text x='238.0' y='245.0' text-anchor='middle' font-size='12'>k</text><text x='14.0' y='113.0' text-anchor='middle' font-size='12' transform='rotate(-90 14 113.0)'>h(k)</text><line x1='52' y1='113.0' x2='424' y2='113.0' stroke='#555' stroke-dasharray=''/><clipPath id='c27'><rect x='52' y='14' width='372' height='198'/></clipPath><g clip-path='url(#c27)'></g><line x1='68.9' y1='113.0' x2='68.9' y2='23.0' stroke='#000' stroke-width='1.5'/><circle cx='68.9' cy='23.0' r='3.2' fill='#000'/><line x1='102.7' y1='113.0' x2='102.7' y2='185.0' stroke='#000' stroke-width='1.5'/><circle cx='102.7' cy='185.0' r='3.2' fill='#000'/><line x1='136.5' y1='113.0' x2='136.5' y2='55.4' stroke='#000' stroke-width='1.5'/><circle cx='136.5' cy='55.4' r='3.2' fill='#000'/><line x1='170.4' y1='113.0' x2='170.4' y2='159.1' stroke='#000' stroke-width='1.5'/><circle cx='170.4' cy='159.1' r='3.2' fill='#000'/><line x1='204.2' y1='113.0' x2='204.2' y2='76.1' stroke='#000' stroke-width='1.5'/><circle cx='204.2' cy='76.1' r='3.2' fill='#000'/><line x1='238.0' y1='113.0' x2='238.0' y2='142.5' stroke='#000' stroke-width='1.5'/><circle cx='238.0' cy='142.5' r='3.2' fill='#000'/><line x1='271.8' y1='113.0' x2='271.8' y2='89.4' stroke='#000' stroke-width='1.5'/><circle cx='271.8' cy='89.4' r='3.2' fill='#000'/><line x1='305.6' y1='113.0' x2='305.6' y2='131.9' stroke='#000' stroke-width='1.5'/><circle cx='305.6' cy='131.9' r='3.2' fill='#000'/><line x1='339.5' y1='113.0' x2='339.5' y2='97.9' stroke='#000' stroke-width='1.5'/><circle cx='339.5' cy='97.9' r='3.2' fill='#000'/><line x1='373.3' y1='113.0' x2='373.3' y2='125.1' stroke='#000' stroke-width='1.5'/><circle cx='373.3' cy='125.1' r='3.2' fill='#000'/><line x1='407.1' y1='113.0' x2='407.1' y2='103.3' stroke='#000' stroke-width='1.5'/><circle cx='407.1' cy='103.3' r='3.2' fill='#000'/></svg>",
+     "notions": [
+      "Transformée en z",
+      "Stabilité discrète"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-a-num1",
+     "type": "numerique",
+     "enonce": "Réponse impulsionnelle de $H(z)=\\dfrac{1}{(1-0{,}5z^{-1})(1-0{,}25z^{-1})}$ : que vaut $h(2)$ ?",
+     "reponse": 0.4375,
+     "explication": "Récurrence : $y(k)=0{,}75y(k-1)-0{,}125y(k-2)+u(k)$, avec $u=\\delta$ : $h(0)=1$, $h(1)=0{,}75$, $h(2)=0{,}75\\cdot0{,}75-0{,}125\\cdot1=0{,}4375$.\nPar éléments simples : $h(k)=2\\cdot0{,}5^k-0{,}25^k$, $h(2)=0{,}5-0{,}0625=0{,}4375$ ✓.",
+     "tolerance": 0.001,
+     "notions": [
+      "Transformée en z",
+      "Équations de récurrence"
+     ],
+     "page": 6
+    }
+   ]
+  },
+  {
+   "id": "z-b",
+   "titre": "4.B — Stabilité (Jury), valeur finale, état discret",
+   "page": 6,
+   "notions": [
+    "Stabilité discrète"
+   ],
+   "questions": [
+    {
+     "id": "z-b-q1",
+     "enonce": "Critère de stabilité d'un système discret linéaire :",
+     "choix": [
+      "Tous les pôles de $H(z)$ (ou valeurs propres de $F$) de module strictement inférieur à 1",
+      "Tous les pôles à partie réelle strictement négative",
+      "Tous les pôles de module strictement supérieur à 1",
+      "Tous les pôles réels"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Le mode associé au pôle $z_i$ est $z_i^k$ : il tend vers 0 si $|z_i|<1$. Le demi-plan gauche du continu devient le **disque unité** (via $z=e^{pT_e}$).",
+     "notions": [
+      "Stabilité discrète"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-b-q2",
+     "enonce": "Un système discret a un pôle simple en $z=-0{,}9$. Son mode associé :",
+     "choix": [
+      "est stable et alterne de signe à chaque pas (oscillation de période 2 échantillons)",
+      "est instable car le pôle est négatif",
+      "est une exponentielle décroissante sans oscillation",
+      "est un intégrateur"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$(-0{,}9)^k$ : module $0{,}9^k\\to0$, signe alterné. Un pôle réel **négatif** n'a pas d'équivalent en continu : c'est l'oscillation la plus rapide possible, à $\\nu=\\frac12$.\nCe n'est pas le signe du pôle qui compte en discret, c'est son module.",
+     "notions": [
+      "Stabilité discrète"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-b-q3",
+     "enonce": "Cochez les affirmations vraies sur les pôles en $z=1$.",
+     "choix": [
+      "Un pôle simple en $z=1$ est un intégrateur (accumulateur) : stable au sens de Lyapunov, pas EBSB",
+      "Un pôle double en $z=1$ donne une réponse libre en $k$ : instable",
+      "Un pôle en $z=1$ correspond au pôle continu $p=0$",
+      "Un pôle en $z=1$ est asymptotiquement stable"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "explication": "$z=e^{pT_e}$ : $p=0\\mapsto z=1$. Mode $1^k=1$ : constant (accumulateur, stock).\nPôle double : modes $1$ et $k$, non bornés. Comme en continu, une valeur propre sur la **frontière** n'est acceptable (Lyapunov) que si elle est simple (multiplicités égales).",
+     "type": "multiple",
+     "notions": [
+      "Stabilité discrète"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-b-q4",
+     "enonce": "Jury : $D(z)=z^2-1{,}2z+0{,}5$. Le système est-il stable ?",
+     "choix": [
+      "Oui : $D(1)=0{,}3>0$, $D(-1)=2{,}7>0$, $|0{,}5|<1$",
+      "Non : $D(1)<1$",
+      "Non : un coefficient est négatif",
+      "On ne peut pas conclure sans calculer les racines"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Degré 2 avec $a_2>0$ : stable $\\Leftrightarrow D(1)>0$, $D(-1)>0$, $|a_0|<a_2$. Les trois sont vérifiées.\nVérification : discriminant $1{,}44-2<0$, pôles complexes de module $\\sqrt{a_0}=\\sqrt{0{,}5}\\approx0{,}71<1$ ✓.\nEn discret, des coefficients de signes différents n'impliquent **pas** l'instabilité (contrairement à Routh).",
+     "notions": [
+      "Critère de Jury",
+      "Stabilité discrète"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-b-q5",
+     "enonce": "$D(z)=z^2-2{,}5z+1$. Conclusion de Jury ?",
+     "choix": [
+      "Instable : $D(1)=-0{,}5<0$",
+      "Stable : $|a_0|=1$",
+      "Stable : $D(-1)>0$",
+      "Limite de stabilité"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$D(1)=1-2{,}5+1=-0{,}5<0$ : une condition échoue, instable. En effet $D=(z-2)(z-0{,}5)$ : pôle en 2.\nRemarque : $|a_0|=1=a_2$ viole aussi la condition **stricte** $|a_0|<a_2$ (produit des racines de module 1 : elles ne peuvent pas être toutes dans le disque ouvert).",
+     "notions": [
+      "Critère de Jury",
+      "Stabilité discrète"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-b-q6",
+     "enonce": "Une chaîne de production suit $x(k+1)=x(k)+2u(k-1)$ (stock $x$, commande $u$ appliquée avec un pas de retard). On boucle par $u(k)=c\\,(x_{\\text{ref}}(k)-x(k))$, ce qui donne $\\dfrac{X}{X_{\\text{ref}}}=\\dfrac{2c}{z^2-z+2c}$. Pour quelles valeurs de $c$ la boucle est-elle stable ?",
+     "choix": [
+      "$0<c<\\frac12$",
+      "$c>0$",
+      "$0<c<1$",
+      "$-1<c<\\frac12$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Jury degré 2 sur $D(z)=z^2-z+2c$ : $D(1)=2c>0$ ; $D(-1)=2+2c>0$ ; $|2c|<1$. L'intersection donne $0<c<\\frac12$.\nLe gain du procédé (2) divise par deux le gain de correction admissible par rapport à un procédé de gain 1 : c'est le **gain de boucle** $2c$ qui compte.",
+     "notions": [
+      "Critère de Jury",
+      "État discret avec retard",
+      "Stabilité discrète"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-b-q7",
+     "enonce": "Boucle fermée discrète $\\dfrac{2c}{z^2-z+2c}$ (procédé $x(k+1)=x(k)+2u(k-1)$ corrigé par un gain $c$). Cochez les affirmations vraies.",
+     "choix": [
+      "Pour $c=\\frac18$, pôle double en $0{,}5$ : réponse sans oscillation",
+      "Pour $c=\\frac12$, pôles $e^{\\pm j\\pi/3}$ sur le cercle unité : oscillation entretenue de période 6 pas",
+      "Pour $\\frac18<c<\\frac12$, pôles complexes de module $\\sqrt{2c}$",
+      "Le gain statique de la boucle fermée vaut 1 pour tout $c$ stabilisant"
+     ],
+     "reponses": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "explication": "$z^2-z+2c$ : discriminant $1-8c$. $c=\\frac18$ : $(z-\\frac12)^2$. $c>\\frac18$ : pôles complexes, module $\\sqrt{2c}$ (produit des racines). $c=\\frac12$ : $z=\\frac{1\\pm j\\sqrt3}{2}=e^{\\pm j\\pi/3}$, période $\\frac{2\\pi}{\\pi/3}=6$ pas.\n$H(1)=\\frac{2c}{1-1+2c}=1$ : l'intégrateur du procédé (le stock) annule l'erreur statique.",
+     "type": "multiple",
+     "notions": [
+      "Critère de Jury",
+      "Stabilité discrète"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-b-q8",
+     "enonce": "Une chaîne de production suit $x(k+1)=x(k)+u(k-2)$ (**deux** pas de retard), bouclée par $u=c\\,(x_{\\text{ref}}-x)$. La boucle fermée vaut $\\dfrac{c}{z^3-z^2+c}$. Pour quelles valeurs de $c$ est-elle stable ?",
+     "choix": [
+      "$0<c<\\frac{\\sqrt5-1}{2}\\approx0{,}62$",
+      "$0<c<1$",
+      "$0<c<2$",
+      "$c>0$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Jury degré 3, $D=z^3+a_2z^2+a_1z+a_0$ avec $a_2=-1$, $a_1=0$, $a_0=c$ :\n• $D(1)=c>0$ ; $-D(-1)=2-c>0$ ; $|c|<1$ ;\n• $|a_0^2-1|>|a_0a_2-a_1|$ : $1-c^2>c$, soit $c^2+c-1<0$, $c<\\frac{\\sqrt5-1}{2}$.\nAvec un seul pas de retard (procédé de gain 1), on aurait $0<c<1$ : **plus de retard, moins de gain admissible**.",
+     "notions": [
+      "Critère de Jury",
+      "État discret avec retard",
+      "Stabilité discrète"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-b-q9",
+     "type": "numerique",
+     "enonce": "Valeur finale de la réponse indicielle unitaire de $H(z)=\\dfrac{z^{-1}}{1-0{,}5z^{-1}}$ ?",
+     "reponse": 2,
+     "explication": "$y(\\infty)=\\lim_{z\\to1}(1-z^{-1})H(z)\\frac{1}{1-z^{-1}}=H(1)=\\frac{1}{1-0{,}5}=2$.\nPour un système stable (pôle $0{,}5$), le gain statique discret est $H(1)$, comme $H(0)$ en continu.",
+     "tolerance": 0.01,
+     "notions": [
+      "Stabilité discrète"
+     ]
+    },
+    {
+     "id": "z-b-q10",
+     "enonce": "Gestion d'un stock : $S(n)=0{,}8\\,S(n-1)+R(n-1)$ et réapprovisionnement $R(n)=u(n)-0{,}5\\,S(n-1)$. Cochez les affirmations vraies.",
+     "choix": [
+      "$H(z)=\\dfrac{S}{U}=\\dfrac{z}{z^2-0{,}8z+0{,}5}$",
+      "Les pôles sont complexes de module $\\sqrt{0{,}5}\\approx0{,}71$ : stable",
+      "Pour $u=\\beta\\,\\Gamma$, $S(\\infty)=\\frac{\\beta}{0{,}7}$, donc $\\beta=0{,}7$ pour viser $S(\\infty)=1$",
+      "La réponse indicielle ne peut pas dépasser sa valeur finale"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "explication": "$R(n-1)=u(n-1)-0{,}5S(n-2)$ donc $S(n)-0{,}8S(n-1)+0{,}5S(n-2)=u(n-1)$, $H=\\frac{z^{-1}}{1-0{,}8z^{-1}+0{,}5z^{-2}}=\\frac{z}{z^2-0{,}8z+0{,}5}$.\nDiscriminant $0{,}64-2<0$ : pôles complexes, module $\\sqrt{a_0}$.\n$S(\\infty)=H(1)\\beta=\\frac{\\beta}{1-0{,}8+0{,}5}$.\nPôles complexes $\\Rightarrow$ dépassement possible (ici oui) : valeur finale correcte ne veut pas dire stratégie validée, il faut prévoir où stocker le surplus temporaire.",
+     "type": "multiple",
+     "svg_explication": "<svg xmlns='http://www.w3.org/2000/svg' width='440' height='250' viewBox='0 0 440 250' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a24' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><line x1='60.9' y1='14' x2='60.9' y2='212' stroke='#ddd'/><line x1='96.3' y1='14' x2='96.3' y2='212' stroke='#ddd'/><line x1='131.7' y1='14' x2='131.7' y2='212' stroke='#ddd'/><line x1='167.1' y1='14' x2='167.1' y2='212' stroke='#ddd'/><line x1='202.6' y1='14' x2='202.6' y2='212' stroke='#ddd'/><line x1='238.0' y1='14' x2='238.0' y2='212' stroke='#ddd'/><line x1='273.4' y1='14' x2='273.4' y2='212' stroke='#ddd'/><line x1='308.9' y1='14' x2='308.9' y2='212' stroke='#ddd'/><line x1='344.3' y1='14' x2='344.3' y2='212' stroke='#ddd'/><line x1='379.7' y1='14' x2='379.7' y2='212' stroke='#ddd'/><line x1='415.1' y1='14' x2='415.1' y2='212' stroke='#ddd'/><line x1='52' y1='212.0' x2='424' y2='212.0' stroke='#ddd'/><line x1='52' y1='183.7' x2='424' y2='183.7' stroke='#ddd'/><line x1='52' y1='155.4' x2='424' y2='155.4' stroke='#ddd'/><line x1='52' y1='127.1' x2='424' y2='127.1' stroke='#ddd'/><line x1='52' y1='98.9' x2='424' y2='98.9' stroke='#ddd'/><line x1='52' y1='70.6' x2='424' y2='70.6' stroke='#ddd'/><line x1='52' y1='42.3' x2='424' y2='42.3' stroke='#ddd'/><line x1='52' y1='14.0' x2='424' y2='14.0' stroke='#ddd'/><rect x='52' y='14' width='372' height='198' fill='none' stroke='#000'/><text x='60.9' y='227.0' text-anchor='middle' font-size='11'>0</text><text x='96.3' y='227.0' text-anchor='middle' font-size='11'>2</text><text x='131.7' y='227.0' text-anchor='middle' font-size='11'>4</text><text x='167.1' y='227.0' text-anchor='middle' font-size='11'>6</text><text x='202.6' y='227.0' text-anchor='middle' font-size='11'>8</text><text x='238.0' y='227.0' text-anchor='middle' font-size='11'>10</text><text x='273.4' y='227.0' text-anchor='middle' font-size='11'>12</text><text x='308.9' y='227.0' text-anchor='middle' font-size='11'>14</text><text x='344.3' y='227.0' text-anchor='middle' font-size='11'>16</text><text x='379.7' y='227.0' text-anchor='middle' font-size='11'>18</text><text x='415.1' y='227.0' text-anchor='middle' font-size='11'>20</text><text x='47.0' y='216.0' text-anchor='end' font-size='11'>0</text><text x='47.0' y='187.7' text-anchor='end' font-size='11'>0,2</text><text x='47.0' y='159.4' text-anchor='end' font-size='11'>0,4</text><text x='47.0' y='131.1' text-anchor='end' font-size='11'>0,6</text><text x='47.0' y='102.9' text-anchor='end' font-size='11'>0,8</text><text x='47.0' y='74.6' text-anchor='end' font-size='11'>1</text><text x='47.0' y='46.3' text-anchor='end' font-size='11'>1,2</text><text x='47.0' y='18.0' text-anchor='end' font-size='11'>1,4</text><text x='238.0' y='245.0' text-anchor='middle' font-size='12'>n</text><text x='14.0' y='113.0' text-anchor='middle' font-size='12' transform='rotate(-90 14 113.0)'>S(n)</text><line x1='52' y1='70.6' x2='424' y2='70.6' stroke='#555' stroke-dasharray='6,4'/><clipPath id='c25'><rect x='52' y='14' width='372' height='198'/></clipPath><g clip-path='url(#c25)'></g><line x1='60.9' y1='212.0' x2='60.9' y2='212.0' stroke='#000' stroke-width='1.5'/><circle cx='60.9' cy='212.0' r='3.2' fill='#000'/><line x1='78.6' y1='212.0' x2='78.6' y2='113.0' stroke='#000' stroke-width='1.5'/><circle cx='78.6' cy='113.0' r='3.2' fill='#000'/><line x1='96.3' y1='212.0' x2='96.3' y2='33.8' stroke='#000' stroke-width='1.5'/><circle cx='96.3' cy='33.8' r='3.2' fill='#000'/><line x1='114.0' y1='212.0' x2='114.0' y2='19.9' stroke='#000' stroke-width='1.5'/><circle cx='114.0' cy='19.9' r='3.2' fill='#000'/><line x1='131.7' y1='212.0' x2='131.7' y2='48.5' stroke='#000' stroke-width='1.5'/><circle cx='131.7' cy='48.5' r='3.2' fill='#000'/><line x1='149.4' y1='212.0' x2='149.4' y2='78.2' stroke='#000' stroke-width='1.5'/><circle cx='149.4' cy='78.2' r='3.2' fill='#000'/><line x1='167.1' y1='212.0' x2='167.1' y2='87.7' stroke='#000' stroke-width='1.5'/><circle cx='167.1' cy='87.7' r='3.2' fill='#000'/><line x1='184.9' y1='212.0' x2='184.9' y2='80.5' stroke='#000' stroke-width='1.5'/><circle cx='184.9' cy='80.5' r='3.2' fill='#000'/><line x1='202.6' y1='212.0' x2='202.6' y2='69.9' stroke='#000' stroke-width='1.5'/><circle cx='202.6' cy='69.9' r='3.2' fill='#000'/><line x1='220.3' y1='212.0' x2='220.3' y2='65.1' stroke='#000' stroke-width='1.5'/><circle cx='220.3' cy='65.1' r='3.2' fill='#000'/><line x1='238.0' y1='212.0' x2='238.0' y2='66.5' stroke='#000' stroke-width='1.5'/><circle cx='238.0' cy='66.5' r='3.2' fill='#000'/><line x1='255.7' y1='212.0' x2='255.7' y2='70.1' stroke='#000' stroke-width='1.5'/><circle cx='255.7' cy='70.1' r='3.2' fill='#000'/><line x1='273.4' y1='212.0' x2='273.4' y2='72.2' stroke='#000' stroke-width='1.5'/><circle cx='273.4' cy='72.2' r='3.2' fill='#000'/><line x1='291.1' y1='212.0' x2='291.1' y2='72.1' stroke='#000' stroke-width='1.5'/><circle cx='291.1' cy='72.1' r='3.2' fill='#000'/><line x1='308.9' y1='212.0' x2='308.9' y2='71.0' stroke='#000' stroke-width='1.5'/><circle cx='308.9' cy='71.0' r='3.2' fill='#000'/><line x1='326.6' y1='212.0' x2='326.6' y2='70.1' stroke='#000' stroke-width='1.5'/><circle cx='326.6' cy='70.1' r='3.2' fill='#000'/><line x1='344.3' y1='212.0' x2='344.3' y2='70.0' stroke='#000' stroke-width='1.5'/><circle cx='344.3' cy='70.0' r='3.2' fill='#000'/><line x1='362.0' y1='212.0' x2='362.0' y2='70.3' stroke='#000' stroke-width='1.5'/><circle cx='362.0' cy='70.3' r='3.2' fill='#000'/><line x1='379.7' y1='212.0' x2='379.7' y2='70.7' stroke='#000' stroke-width='1.5'/><circle cx='379.7' cy='70.7' r='3.2' fill='#000'/><line x1='397.4' y1='212.0' x2='397.4' y2='70.8' stroke='#000' stroke-width='1.5'/><circle cx='397.4' cy='70.8' r='3.2' fill='#000'/><line x1='415.1' y1='212.0' x2='415.1' y2='70.7' stroke='#000' stroke-width='1.5'/><circle cx='415.1' cy='70.7' r='3.2' fill='#000'/></svg>",
+     "notions": [
+      "Critère de Jury",
+      "Valeur finale discrète",
+      "Stabilité discrète",
+      "Équations de récurrence"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-b-q11",
+     "enonce": "Un élève calcule la valeur finale de $Y(z)=\\dfrac{1}{1-2z^{-1}}\\cdot\\dfrac{1}{1-z^{-1}}$ par $\\lim_{z\\to1}(1-z^{-1})Y(z)$ et trouve $-1$. Commentaire ?",
+     "choix": [
+      "Résultat dénué de sens : le pôle $z=2$ fait diverger $y$, le théorème ne s'applique pas",
+      "Correct",
+      "Il fallait prendre $\\lim_{z\\to\\infty}$",
+      "Correct en valeur absolue"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Comme en continu, la valeur finale suppose que $y$ converge : $(1-z^{-1})Y$ doit avoir ses pôles **dans** le disque unité. Ici $y(k)$ croît comme $2^{k+1}$.",
+     "notions": [
+      "Valeur finale discrète",
+      "Stabilité discrète"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-b-q12",
+     "enonce": "Représentation d'état discrète $x(k+1)=Fx(k)$ avec $F=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$. Quelles affirmations sont vraies ?",
+     "choix": [
+      "$x(2)=0$ quel que soit $x(0)$ : l'état s'annule en un temps fini",
+      "Le système est asymptotiquement stable (valeur propre 0 double, de module $<1$)",
+      "Le système est instable car $F$ n'est pas diagonalisable",
+      "Aucun système continu $\\dot x=Ax$ ne peut ramener l'état exactement à 0 en temps fini"
+     ],
+     "reponses": [
+      0,
+      1,
+      3
+     ],
+     "explication": "$F^2=0$ : réponse « pile » (deadbeat). En discret, une valeur propre nulle est **dans** le disque : stable ; la non-diagonalisabilité n'est gênante que sur le cercle unité.\nEn continu, $e^{At}$ est toujours inversible : impossible de revenir exactement à 0 en temps fini. Une particularité du discret.",
+     "type": "multiple",
+     "notions": [
+      "Stabilité discrète"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-b-svg1",
+     "enonce": "Les pôles d'un système discret sont représentés ci-dessous (cercle unité en pointillés) : $0{,}6\\pm0{,}6j$, $-0{,}9$ et $1{,}1$. Cochez les affirmations vraies.",
+     "choix": [
+      "Le système est instable",
+      "Le mode associé à $-0{,}9$ alterne de signe à chaque pas en décroissant",
+      "La paire $0{,}6\\pm0{,}6j$ donne une oscillation amortie (module $\\approx0{,}85$)",
+      "Le système est stable car tous les pôles sauf un ont une partie réelle positive"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "explication": "$1{,}1$ est hors du disque unité : le mode $1{,}1^k$ diverge, le système est instable.\n$|0{,}6+0{,}6j|=0{,}6\\sqrt2\\approx0{,}85<1$ : oscillation amortie (argument $\\frac\\pi4$, période 8 pas). $(-0{,}9)^k$ alterne et décroît.\nEn discret, le signe de la partie réelle ne veut rien dire : seul le **module** compte.",
+     "type": "multiple",
+     "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='300' height='280' viewBox='0 0 300 280' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a28' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><line x1='10' y1='140.0' x2='290' y2='140.0' stroke='#000' marker-end='url(#a28)'/><line x1='150.0' y1='272' x2='150.0' y2='8' stroke='#000' marker-end='url(#a28)'/><text x='286.0' y='134.0' text-anchor='end' font-size='12'>Re</text><text x='156.0' y='18.0' text-anchor='start' font-size='12'>Im</text><circle cx='150.0' cy='140.0' r='90.8' fill='none' stroke='#555' stroke-dasharray='5,4'/><line x1='59.2' y1='137.0' x2='59.2' y2='143.0' stroke='#000'/><text x='59.2' y='155.0' text-anchor='middle' font-size='10'>−1</text><line x1='147.0' y1='230.8' x2='153.0' y2='230.8' stroke='#000'/><text x='144.0' y='234.8' text-anchor='end' font-size='10'>−1</text><line x1='240.8' y1='137.0' x2='240.8' y2='143.0' stroke='#000'/><text x='240.8' y='155.0' text-anchor='middle' font-size='10'>1</text><line x1='147.0' y1='49.2' x2='153.0' y2='49.2' stroke='#000'/><text x='144.0' y='53.2' text-anchor='end' font-size='10'>1</text><path d='M198.5,79.5 L210.5,91.5 M198.5,91.5 L210.5,79.5' stroke='#000' stroke-width='2.2'/><text x='213.5' y='78.5' text-anchor='start' font-size='11'>0,6+0,6j</text><path d='M198.5,188.5 L210.5,200.5 M198.5,200.5 L210.5,188.5' stroke='#000' stroke-width='2.2'/><path d='M62.3,134.0 L74.3,146.0 M62.3,146.0 L74.3,134.0' stroke='#000' stroke-width='2.2'/><text x='77.3' y='133.0' text-anchor='start' font-size='11'>−0,9</text><path d='M243.8,134.0 L255.8,146.0 M243.8,146.0 L255.8,134.0' stroke='#000' stroke-width='2.2'/><text x='249.8' y='167.6' text-anchor='middle' font-size='11'>1,1</text></svg>",
+     "notions": [
+      "Stabilité discrète"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-b-num1",
+     "type": "numerique",
+     "enonce": "Une chaîne suit $x(k+1)=x(k)+3u(k-1)$ ; on la boucle par $u=c\\,(x_{\\text{ref}}-x)$, ce qui donne $\\dfrac{3c}{z^2-z+3c}$. Valeur maximale de $c$ pour la stabilité ?",
+     "reponse": 0.333,
+     "explication": "Jury degré 2 sur $z^2-z+3c$ : $D(1)=3c>0$, $D(-1)=2+3c>0$, $|3c|<1$. D'où $0<c<\\frac13$.\nPlus le procédé a de gain, plus le correcteur doit être doux : c'est le gain de boucle $3c$ qui est limité à 1.",
+     "tolerance": 0.005,
+     "notions": [
+      "Critère de Jury",
+      "État discret avec retard"
+     ],
+     "page": 6
+    }
+   ]
+  },
+  {
+   "id": "z-c",
+   "titre": "4.C — Discrétisation, retards, échantillonnage",
+   "page": 6,
+   "notions": [
+    "Discrétisation (BOZ)"
+   ],
+   "questions": [
+    {
+     "id": "z-c-q1",
+     "enonce": "Discrétisation avec bloqueur d'ordre 0 (période $T_e$) : quelle formule donne $H(z)$ ?",
+     "choix": [
+      "$H(z)=(1-z^{-1})\\,\\mathcal Z\\big[y_{\\text{ind}}(kT_e)\\big]$, où $y_{\\text{ind}}$ est la réponse indicielle continue",
+      "$H(z)=\\mathcal Z\\big[h(kT_e)\\big]$",
+      "$H(z)=H(p)$ avec $p=z$",
+      "$H(z)=\\frac{1}{1-z^{-1}}\\,\\mathcal Z\\big[y_{\\text{ind}}(kT_e)\\big]$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Une impulsion discrète, après le bloqueur, devient un créneau $\\Gamma(t)-\\Gamma(t-T_e)$ : échelon moins échelon retardé. Par linéarité et invariance, $y[k]=y_{\\text{ind}}[k]-y_{\\text{ind}}[k-1]$, d'où le facteur $1-z^{-1}$.\nÉchantillonner $h$ directement suppose une entrée en impulsions de Dirac, pas un bloqueur.",
+     "notions": [
+      "Discrétisation (BOZ)",
+      "Transformée en z"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-c-q2",
+     "enonce": "Discrétisation BOZ de $H(p)=\\dfrac{1}{p+2}$ avec $T_e=0{,}5$ s :",
+     "choix": [
+      "$H(z)=\\dfrac12\\cdot\\dfrac{(1-e^{-1})z^{-1}}{1-e^{-1}z^{-1}}$, pôle $e^{-1}\\approx0{,}37$",
+      "$H(z)=\\dfrac{1}{1-e^{-2}z^{-1}}$",
+      "$H(z)=\\dfrac{(1-e^{-1})z^{-1}}{1-e^{-1}z^{-1}}$",
+      "$H(z)=\\dfrac{1}{z+2}$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$y_{\\text{ind}}=\\frac12(1-e^{-2t})$, échantillonnée : $\\frac12(1-e^{-k})$ car $2T_e=1$.\n$\\mathcal Z=\\frac12\\big(\\frac{1}{1-z^{-1}}-\\frac{1}{1-e^{-1}z^{-1}}\\big)$, puis $\\times(1-z^{-1})$ : $\\frac12\\frac{(1-e^{-1})z^{-1}}{1-e^{-1}z^{-1}}$.\nContrôle : gain statique $H(1)=\\frac12=H_{\\text{continu}}(0)$ ✓ ; pôle $e^{-2\\cdot0{,}5}$ ✓.",
+     "notions": [
+      "Discrétisation (BOZ)",
+      "Stabilité discrète"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-c-q3",
+     "enonce": "Discrétisation BOZ de l'intégrateur $\\frac1p$ :",
+     "choix": [
+      "$H(z)=\\dfrac{T_ez^{-1}}{1-z^{-1}}$, c'est-à-dire $y(k)=y(k-1)+T_eu(k-1)$",
+      "$H(z)=\\dfrac{1}{1-z^{-1}}$",
+      "$H(z)=\\dfrac{T_e}{1-z^{-1}}$, soit $y(k)=y(k-1)+T_eu(k)$",
+      "$H(z)=T_ez^{-1}$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$y_{\\text{ind}}=t$, échantillonnée $kT_e$, $\\mathcal Z=\\frac{T_ez^{-1}}{(1-z^{-1})^2}$ ; $\\times(1-z^{-1})$.\nC'est la méthode des rectangles « à gauche » : on intègre l'entrée constante sur $[k-1,k]$, d'où le $u(k-1)$. Le pôle $p=0$ devient $z=e^0=1$.",
+     "notions": [
+      "Discrétisation (BOZ)",
+      "Équations de récurrence"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-c-q4",
+     "enonce": "Un médicament est perfusé avec un débit $e(t)$ bloqué sur des périodes $T_e=2$ h ; la quantité dans le sang suit $\\dot Q=k_1e-k_2Q$. Échantillonné, le modèle devient $H(z)=\\dfrac{bz^{-1}}{1-az^{-1}}$ avec $a=e^{-k_2T_e}$ et $b=\\frac{k_1}{k_2}(1-a)$. On identifie $a=0{,}6$ et $b=0{,}8$. Que valent $k_2$ et $k_1$ ?",
+     "choix": [
+      "$k_2=-\\frac{\\ln0{,}6}{2}\\approx0{,}26$ h$^{-1}$, $k_1=k_2\\frac{b}{1-a}\\approx0{,}51$ h$^{-1}$",
+      "$k_2=0{,}6$, $k_1=0{,}8$",
+      "$k_2=-\\ln0{,}6\\approx0{,}51$, $k_1\\approx1{,}02$",
+      "$k_2=0{,}26$, $k_1=0{,}8$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$k_2=-\\frac{\\ln a}{T_e}=\\frac{0{,}511}{2}=0{,}255$ (ne pas oublier de diviser par $T_e$ : c'est le piège de la 3e proposition).\n$\\frac{b}{1-a}=\\frac{0{,}8}{0{,}4}=2=\\frac{k_1}{k_2}$, donc $k_1=0{,}51$.\nIntérêt : identifier un modèle discret linéaire en paramètres (moindres carrés sur $a,b$) puis remonter aux paramètres physiques.",
+     "notions": [
+      "Discrétisation (BOZ)"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-c-q5",
+     "enonce": "Correspondance des pôles par échantillonnage, $z=e^{pT_e}$. Cochez les affirmations vraies.",
+     "choix": [
+      "Le demi-plan $\\Re(p)<0$ est envoyé dans le disque unité ouvert",
+      "Le pôle $p=-k$ devient $z=e^{-kT_e}$",
+      "Les pôles $p=\\pm j\\frac{2\\pi}{T_e}$ sont envoyés en $z=1$, comme $p=0$ (repliement)",
+      "Plus $T_e$ est petit, plus les pôles discrets s'éloignent de 1"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "explication": "$|e^{pT_e}|=e^{\\Re(p)T_e}<1\\Leftrightarrow\\Re(p)<0$.\n$e^{\\pm j2\\pi}=1$ : deux pôles continus séparés de $\\frac{2\\pi j}{T_e}$ donnent le même $z$ : c'est le **repliement** (Shannon), d'où la nécessité d'échantillonner assez vite.\nQuand $T_e\\to0$, $e^{pT_e}\\to1$ : les pôles se **rapprochent** de 1.",
+     "type": "multiple",
+     "notions": [
+      "Échantillonnage",
+      "Discrétisation (BOZ)",
+      "Stabilité discrète"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-c-q6",
+     "enonce": "Chaîne de production : $x(k+1)=x(k)+Ku(k-\\theta)-d(k)$. Combien de variables d'état faut-il pour un retard $\\theta=3$ ?",
+     "choix": [
+      "4 : $x(k)$, $u(k-1)$, $u(k-2)$, $u(k-3)$",
+      "1 : $x(k)$",
+      "3",
+      "Une infinité"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Un retard de $\\theta$ pas se traite en **augmentant l'état** avec les entrées passées : $\\theta$ états de plus. Chaque bloc $z^{-1}$ porte un état.\n(En continu, un retard pur $e^{-\\tau p}$ exigerait une infinité d'états : avantage du discret.)",
+     "notions": [
+      "État discret avec retard"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-c-q7",
+     "enonce": "Chaîne $x(k+1)=x(k)+K\\,u(k-2)-d(k)$ (retard de 2 pas). On prend l'état étendu $\\tilde x(k)=\\big(x(k),\\ u(k-1),\\ u(k-2)\\big)^{\\mathsf T}$ et les entrées $(u(k),d(k))$. Quelle matrice $F$ convient ?",
+     "choix": [
+      "$F=\\begin{pmatrix}1&0&K\\\\0&0&0\\\\0&1&0\\end{pmatrix}$",
+      "$F=\\begin{pmatrix}1&K&0\\\\0&0&0\\\\0&1&0\\end{pmatrix}$",
+      "$F=\\begin{pmatrix}1&0&K\\\\0&0&1\\\\0&0&0\\end{pmatrix}$",
+      "$F=\\begin{pmatrix}1&0&K\\\\1&0&0\\\\0&1&0\\end{pmatrix}$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Ligne 1 : $x(k+1)=x(k)+K\\,u(k-2)-d(k)$ : coefficient $K$ sur la **3e** composante.\nLigne 2 : $\\tilde x_2(k+1)=u(k)$ : ne dépend pas de l'état (ligne nulle), vient de $G$.\nLigne 3 : $\\tilde x_3(k+1)=u(k-1)=\\tilde x_2(k)$ : un 1 en colonne 2 (registre à décalage).\n$G=\\begin{pmatrix}0&-1\\\\1&0\\\\0&0\\end{pmatrix}$. Valeurs propres de $F$ : 1 (stock) et 0 double (retard).",
+     "notions": [
+      "État discret avec retard"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-c-q8",
+     "enonce": "Système discret $x(k+1)=Fx(k)+Gu(k)$, $y=Cx$. Cochez les affirmations vraies.",
+     "choix": [
+      "$H(z)=C(zI-F)^{-1}G$",
+      "Il est stable si les valeurs propres de $F$ sont de module $<1$",
+      "$F=\\begin{pmatrix}0{,}5&1\\\\0&-1{,}2\\end{pmatrix}$ donne un système stable car la trace est négative",
+      "La solution libre est $x(k)=F^kx(0)$"
+     ],
+     "reponses": [
+      0,
+      1,
+      3
+     ],
+     "explication": "Même formule qu'en continu avec $z$ à la place de $p$. Solution : $x(k)=F^kx(0)+\\sum_{i=0}^{k-1}F^{k-1-i}Gu(i)$.\n$F$ triangulaire : valeurs propres $0{,}5$ et $-1{,}2$ ; $|-1{,}2|>1$ : **instable**. Le signe de la trace ne veut rien dire en discret.",
+     "type": "multiple",
+     "notions": [
+      "Stabilité discrète"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-c-q9",
+     "enonce": "Pourquoi ne trace-t-on la réponse fréquentielle $H(e^{2\\pi j\\nu})$ d'un système discret que pour $\\nu\\in[0,\\frac12]$ ?",
+     "choix": [
+      "Car elle est périodique de période 1 en $\\nu$ et $H(e^{-2\\pi j\\nu})=\\overline{H(e^{2\\pi j\\nu})}$ pour des coefficients réels",
+      "Car au-delà de $\\nu=\\frac12$ le système est instable",
+      "Car le gain est nul au-delà",
+      "Par convention, sans raison mathématique"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$e^{2\\pi j(\\nu+1)}=e^{2\\pi j\\nu}$ : périodicité. Et la symétrie hermitienne donne le même gain en $\\nu$ et $-\\nu$. $\\nu=\\frac12$ correspond à la moitié de la fréquence d'échantillonnage (fréquence de Nyquist).",
+     "notions": [
+      "Échantillonnage",
+      "Stabilité discrète"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-c-num1",
+     "type": "numerique",
+     "enonce": "Discrétisation avec bloqueur d'ordre 0 de $H(p)=\\dfrac{1}{p+5}$ avec $T_e=0{,}2$ s : valeur du pôle discret ?",
+     "reponse": 0.368,
+     "explication": "Pôle continu $-5\\mapsto z=e^{-5\\times0{,}2}=e^{-1}\\approx0{,}368$.\n$H(z)=\\frac15\\cdot\\frac{(1-e^{-1})z^{-1}}{1-e^{-1}z^{-1}}$ ; gain statique $H(1)=\\frac15=H(0)$ ✓.",
+     "tolerance": 0.005,
+     "notions": [
+      "Discrétisation (BOZ)"
+     ],
+     "page": 6
+    },
+    {
+     "id": "z-c-num2",
+     "type": "numerique",
+     "enonce": "Un modèle discret $Q(k+1)=aQ(k)+b\\,e(k)$ identifié avec $T_e=0{,}5$ h donne $a=0{,}9$. Sachant que $a=e^{-k_2T_e}$, que vaut $k_2$ (en h⁻¹) ?",
+     "reponse": 0.2107,
+     "explication": "$k_2=-\\frac{\\ln a}{T_e}=-\\frac{\\ln0{,}9}{0{,}5}=\\frac{0{,}1054}{0{,}5}\\approx0{,}211$ h$^{-1}$.\nNe pas oublier de diviser par $T_e$ : le pôle discret dépend de la période d'échantillonnage, le paramètre physique non.",
+     "tolerance_rel": 0.02,
+     "unite": "h⁻¹",
+     "notions": [
+      "Discrétisation (BOZ)"
+     ],
+     "page": 6
+    }
+   ]
+  }
+ ]
+}

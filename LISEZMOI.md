@@ -1,0 +1,57 @@
+# QCM — révisions par chapitre
+
+Web app installable (iPhone, Android, ordinateur), qui fonctionne **hors ligne** une fois ouverte.
+
+## Installer sur iPhone
+
+1. Ouvrir l'adresse du site dans **Safari**.
+2. Bouton **Partager** (carré avec flèche) → **Sur l'écran d'accueil** → Ajouter.
+3. L'icône « QCM » s'ouvre en plein écran, même sans réseau.
+
+Les matières de la **bibliothèque** (`banques/`) s'installent toutes seules au premier lancement,
+et se mettent à jour quand de nouvelles versions sont publiées (« Vérifier les mises à jour » dans la carte Bibliothèque).
+La progression est conservée (clé matière::fichier::id).
+
+En local sans serveur, on peut aussi double-cliquer sur `index.html` (pas de bibliothèque automatique ni de hors-ligne : importer les `.json` à la main).
+
+## Ajouter une matière à la bibliothèque
+
+1. Créer `banques/<dossier>/` et y mettre les fichiers QCM `.json` (format `qcm-v1`, voir `FORMAT.md`), plus la fiche PDF et les images éventuelles.
+2. Ajouter une entrée dans `outils/matieres.json` (`nom`, `dossier`, `description`, `fiche` facultative).
+3. Lancer `python3 outils/construire.py` (régénère `banques/catalogue.json` et la version du cache hors ligne `sw.js`),
+   puis `node outils/valider.js banques/*/*.json` (JSON, LaTeX KaTeX).
+4. Publier (git push). Sur le téléphone, l'app récupère la nouvelle matière au lancement suivant.
+
+Systèmes électroniques est généré par `python3 outils/construire_se.py` (sources `outils/se/q*.py`, schémas circuitikz compilés en SVG avec `latex` + `dvisvgm`).
+
+## Utilisation
+
+1. **Importer** un ou plusieurs fichiers `.json` (glisser-déposer ou clic), puis **choisir la matière**
+   (existante ou « ➕ Nouvelle matière… »). Réimporter un fichier du même nom le met à jour, sans perdre la progression.
+2. **Mes matières** : cliquez sur une matière, cochez les QCM et les chapitres à inclure.
+   - **Révision du jour** : les questions dues aujourd'hui (répétition espacée) et quelques nouvelles.
+   - Ou une session libre : nombre de questions, mélange, **confiance**, **mode examen** (chrono + points négatifs).
+3. **Session** : pas de correction avant la fin. Navigation par numéros, « à revoir », confiance Sûr / Hésitant / Deviné,
+   **⚐ Signaler un problème** sur une question douteuse. La session est sauvegardée en continu.
+4. **Correction** : bordure verte = à cocher, rouge = à ne pas cocher ; fond vert/rouge = ce que vous avez coché.
+   Réponses « justes par chance », erreurs « en étant sûr », lien vers la page de la fiche, « Refaire les questions ratées ».
+5. **Statistiques** : réussite par QCM, par chapitre et par notion, questions les plus ratées, historique.
+6. **Sauvegarde** : « Exporter ma progression » crée un fichier ; l'importer dans un autre navigateur restaure tout.
+7. **Questions signalées** : « Copier la liste » puis la coller à Claude pour faire corriger les fichiers.
+
+Thème clair / sombre / automatique : bouton en haut à droite. Toucher un schéma l'agrandit.
+
+Clavier pendant la session : `1`–`9` pour cocher, `←` / `→` pour naviguer.
+
+## Fichiers
+
+- `index.html`, `app.js`, `style.css` — le site.
+- `lib/katex/` — rendu des formules LaTeX (KaTeX 0.19.1, licence MIT), inclus pour fonctionner hors ligne.
+- `FORMAT.md` — **spécification du format des fichiers QCM**.
+- `exemples/` — fichiers d'exemple (`exemple_nouveautes.json` montre schémas, réponses numériques, notions, pages de fiche).
+- `banques/` — bibliothèque intégrée : `catalogue.json`, `se/` (Systèmes électroniques, 250 q, 93 schémas, `Fiches_SE.pdf`), `modelisation/` (251 q).
+- `manifest.webmanifest`, `sw.js`, `icones/` — installation et hors-ligne.
+- `outils/` — scripts de génération et de validation.
+
+Les données (matières, progression, historique, signalements) sont dans le stockage local du navigateur.
+Gardez vos `.json` comme source de vérité et exportez une sauvegarde de temps en temps.

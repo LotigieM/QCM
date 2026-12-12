@@ -1,0 +1,13 @@
+[
+  {
+    "nom": "Systèmes électroniques",
+    "dossier": "se",
+    "description": "AOP, filtres, diodes, MOSFET, numérisation, logique combinatoire et séquentielle, machines d'état, VHDL, composants.",
+    "fiche": "banques/se/Fiches_SE.pdf"
+  },
+  {
+    "nom": "Modélisation",
+    "dossier": "modelisation",
+    "description": "Représentation d'état, Laplace, Bode, temps discret, réseaux de Petri et automates."
+  }
+]

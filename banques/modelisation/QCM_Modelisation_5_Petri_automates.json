@@ -1,0 +1,1124 @@
+{
+ "format": "qcm-v1",
+ "matiere": "Modélisation",
+ "titre": "Modélisation — 5. Réseaux de Petri et automates",
+ "chapitres": [
+  {
+   "id": "petri-0",
+   "titre": "5.0 — Questions de cours : définitions et propriétés",
+   "page": 7,
+   "notions": [
+    "Réseaux de Petri",
+    "Automates"
+   ],
+   "questions": [
+    {
+     "id": "petri-0-q1",
+     "enonce": "Définition formelle d'un réseau de Petri marqué $R=(P,T,\\mathrm{Pre},\\mathrm{Post},m_0)$. Cochez les affirmations vraies.",
+     "choix": [
+      "$\\mathrm{Pre}(P_i,t_j)$ est le poids de l'arc de $P_i$ vers $t_j$ (0 s'il n'existe pas)",
+      "$\\mathrm{Post}(P_i,t_j)$ est le poids de l'arc de $t_j$ vers $P_i$",
+      "$t_j$ est validée par $m$ si $m\\ge\\mathrm{Pre}(\\cdot,t_j)$ composante par composante",
+      "Plusieurs transitions validées sont franchies simultanément"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "explication": "Le franchissement donne $m'=m-\\mathrm{Pre}(\\cdot,t_j)+\\mathrm{Post}(\\cdot,t_j)=m+W(\\cdot,t_j)$.\nDans le modèle du cours, les franchissements sont **séquentiels** : on choisit une transition parmi les validées, on la franchit, puis on recommence.",
+     "type": "multiple",
+     "notions": [
+      "Règles de franchissement"
+     ],
+     "page": 7
+    },
+    {
+     "id": "petri-0-q2",
+     "enonce": "P-invariants. Cochez les énoncés corrects.",
+     "choix": [
+      "$y$ est un P-invariant si $y^{\\mathsf T}W=0$ ; alors $y^{\\mathsf T}m$ reste égal à $y^{\\mathsf T}m_0$ pour tout marquage accessible",
+      "S'il existe un P-invariant à coefficients **strictement positifs** sur toutes les places, le réseau est borné",
+      "Un P-invariant dépend du marquage initial",
+      "Les P-invariants servent à prouver une exclusion mutuelle"
+     ],
+     "reponses": [
+      0,
+      1,
+      3
+     ],
+     "explication": "$y^{\\mathsf T}m=y^{\\mathsf T}m_0+y^{\\mathsf T}W\\sigma=y^{\\mathsf T}m_0$. Le vecteur $y$ ne dépend que de la **structure** ($W$) ; c'est la constante $y^{\\mathsf T}m_0$ qui dépend du marquage initial.\nSi $y>0$ partout, chaque $m(P_i)\\le\\frac{y^{\\mathsf T}m_0}{y_i}$ : borné (réseau conservatif).",
+     "type": "multiple",
+     "notions": [
+      "Invariants",
+      "Propriétés des réseaux de Petri",
+      "Automates"
+     ],
+     "page": 7
+    },
+    {
+     "id": "petri-0-q3",
+     "enonce": "Équation fondamentale $m=m_0+W\\sigma$. Quelle affirmation est **exacte** ?",
+     "choix": [
+      "Si $m$ est accessible, il existe $\\sigma\\ge0$ entier vérifiant l'équation ; la réciproque est fausse",
+      "Si l'équation a une solution $\\sigma\\ge0$, $m$ est accessible",
+      "Elle donne l'ordre de franchissement",
+      "Elle n'est valable que pour les réseaux saufs"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Condition nécessaire, pas suffisante : l'équation ignore l'ordre, et une séquence de même comptage peut être bloquée en route (une transition non validée au moment voulu).",
+     "notions": [
+      "Matrice d'incidence",
+      "Propriétés des réseaux de Petri",
+      "Automates",
+      "Règles de franchissement"
+     ],
+     "page": 7
+    },
+    {
+     "id": "petri-0-q4",
+     "enonce": "Un réseau de Petri est dit **persistant** si…",
+     "choix": [
+      "Il ne contient aucune situation de conflit : franchir une transition validée n'en invalide jamais une autre",
+      "Il est vivant et borné",
+      "Son marquage revient toujours au marquage initial",
+      "Il n'a pas de verrou"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Le conflit (une place partagée par plusieurs transitions validées, avec trop peu de jetons) est la source de non-déterminisme. Un réseau synchronisé peut lever les conflits avec des conditions complémentaires ($C$ / $\\bar C$).",
+     "notions": [
+      "Propriétés des réseaux de Petri",
+      "Règles de franchissement"
+     ],
+     "page": 8
+    },
+    {
+     "id": "petri-0-q5",
+     "enonce": "Langages d'un automate $A$ : langage généré $L(A)$ et langage marqué $L_m(A)$. Cochez les affirmations vraies.",
+     "choix": [
+      "$L_m(A)\\subseteq L(A)$",
+      "$L(A)$ est fermé par préfixe : $\\overline{L(A)}=L(A)$",
+      "$L_m(A)$ est toujours fermé par préfixe",
+      "$\\varepsilon\\in L(A)$"
+     ],
+     "reponses": [
+      0,
+      1,
+      3
+     ],
+     "explication": "Tout début d'une suite lisible est lisible, et le mot vide l'est trivialement. En revanche un mot marqué peut avoir des préfixes non marqués (digicode : « 101 » est un préfixe de « 1011 » mais n'ouvre pas).",
+     "type": "multiple",
+     "notions": [
+      "Langages",
+      "Automates"
+     ],
+     "page": 8
+    },
+    {
+     "id": "petri-0-q6",
+     "enonce": "Élagage d'un automate. Cochez les affirmations vraies.",
+     "choix": [
+      "On retire les états non accessibles et les états non co-accessibles",
+      "L'ordre des deux opérations (partie accessible, partie co-accessible) est indifférent",
+      "Retirer les états non accessibles ne change pas le langage généré",
+      "Un automate élagué ne peut pas avoir de blocage hors état marqué"
+     ],
+     "reponses": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "explication": "Les états non accessibles ne seront jamais atteints : les supprimer ne change rien au comportement. Les états non co-accessibles sont ceux d'où l'on ne peut plus atteindre un état marqué (deadlock ou livelock) : un automate élagué n'en a plus.\nToutes les propositions sont vraies : c'est voulu, pour vérifier qu'on ne coche pas au hasard.",
+     "type": "multiple",
+     "notions": [
+      "Langages",
+      "Propriétés des réseaux de Petri",
+      "Automates"
+     ],
+     "page": 8
+    },
+    {
+     "id": "petri-0-q7",
+     "enonce": "Composition de deux automates $A_1$ (alphabet $\\Sigma_1$) et $A_2$ (alphabet $\\Sigma_2$). Cochez les définitions correctes.",
+     "choix": [
+      "Produit synchrone $A_1\\times A_2$ : seuls les événements de $\\Sigma_1\\cap\\Sigma_2$ peuvent se produire, simultanément dans les deux",
+      "Composition parallèle $A_1\\|A_2$ : les événements communs sont synchronisés, les événements privés évoluent librement",
+      "Si $\\Sigma_1\\cap\\Sigma_2=\\varnothing$, la composition parallèle entrelace librement les deux automates",
+      "Dans les deux cas, on ne garde que la partie accessible depuis $(q_{0,1},q_{0,2})$"
+     ],
+     "reponses": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "explication": "Le produit modélise deux composants qui ne bougent qu'ensemble ; la composition parallèle, des composants indépendants qui se « serrent la main » sur leurs événements partagés.\nSans événement commun, $A_1\\|A_2$ est le pur entrelacement (états = toutes les paires accessibles), et $A_1\\times A_2$ est bloqué dès le départ.",
+     "type": "multiple",
+     "notions": [
+      "Composition d'automates",
+      "Automates",
+      "Modélisation par réseau de Petri"
+     ],
+     "page": 8
+    }
+   ]
+  },
+  {
+   "id": "petri-a",
+   "titre": "5.A — Règles de franchissement, matrice d'incidence, invariants",
+   "page": 7,
+   "notions": [
+    "Règles de franchissement",
+    "Matrice d'incidence"
+   ],
+   "questions": [
+    {
+     "id": "petri-a-q1",
+     "enonce": "Dans un réseau de Petri, quels arcs sont autorisés ?",
+     "choix": [
+      "Place $\\to$ transition",
+      "Transition $\\to$ place",
+      "Place $\\to$ place",
+      "Transition $\\to$ transition"
+     ],
+     "reponses": [
+      0,
+      1
+     ],
+     "explication": "Le graphe est **biparti** : un arc relie toujours deux nœuds de natures différentes. Relier deux places (ou deux transitions) est une erreur classique de modélisation (piège de la fiche).",
+     "type": "multiple",
+     "notions": [
+      "Règles de franchissement"
+     ],
+     "page": 7
+    },
+    {
+     "id": "petri-a-q2",
+     "enonce": "Une transition d'un réseau de Petri (non pondéré) est **validée** lorsque :",
+     "choix": [
+      "Chacune de ses places d'entrée contient au moins un jeton",
+      "Au moins une de ses places d'entrée contient un jeton",
+      "Ses places de sortie sont vides",
+      "Toutes les places du réseau sont marquées"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Validation : $m\\ge\\mathrm{Pre}(\\cdot,t)$, toutes les places d'entrée. Le franchissement retire un jeton de **chaque** place d'entrée et en ajoute un dans **chaque** place de sortie.\nIl n'y a pas de capacité sur les places de sortie dans le modèle de base.",
+     "notions": [
+      "Règles de franchissement"
+     ],
+     "page": 7
+    },
+    {
+     "id": "petri-a-q3",
+     "enonce": "Places $P_1$ (2 jetons), $P_2$ (1 jeton), $P_3$ (0). La transition $t$ a pour entrées $P_1$ et $P_2$, pour sortie $P_3$. Après **un** franchissement de $t$, le marquage $(P_1,P_2,P_3)$ est :",
+     "choix": [
+      "$(1,0,1)$",
+      "$(0,0,1)$",
+      "$(1,0,2)$",
+      "$(2,1,1)$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "On retire un jeton dans chaque place d'entrée et on en ajoute un dans chaque place de sortie : $(2-1,\\ 1-1,\\ 0+1)$.\nLe nombre total de jetons n'est **pas** conservé en général (2 consommés, 1 produit).",
+     "notions": [
+      "Règles de franchissement"
+     ],
+     "page": 7
+    },
+    {
+     "id": "petri-a-q4",
+     "enonce": "Matrice d'incidence $W$ d'un réseau de Petri. Cochez les affirmations vraies.",
+     "choix": [
+      "$W=\\mathrm{Post}-\\mathrm{Pre}$, lignes = places, colonnes = transitions",
+      "La colonne $j$ donne la variation du marquage quand on franchit $tr_j$",
+      "$m_f=m_0+W\\sigma$, où $\\sigma$ compte le nombre de franchissements de chaque transition",
+      "$W$ permet toujours de savoir si une transition est validée"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "explication": "La 4e est fausse : si une place est à la fois entrée et sortie d'une transition (boucle élémentaire), $\\mathrm{Post}-\\mathrm{Pre}=0$ dans $W$ et l'information « il faut un jeton ici » disparaît. Le test exact est $m\\ge\\mathrm{Pre}(\\cdot,t)$ ; le cours introduit sinon une place intermédiaire fictive.",
+     "type": "multiple",
+     "notions": [
+      "Matrice d'incidence",
+      "Règles de franchissement"
+     ],
+     "page": 7
+    },
+    {
+     "id": "petri-a-q5",
+     "enonce": "Producteur–consommateur avec un tampon de 2 cases. Places, dans l'ordre : $P_1$ producteur prêt (1 jeton), $P_2$ pièce produite (0), $B$ cases occupées (0), $L$ cases libres (2), $C_1$ consommateur prêt (1), $C_2$ consommateur occupé (0). Transitions : $t_1$ (produire) : $P_1\\to P_2$ ; $t_2$ (déposer) : $P_2+L\\to B+P_1$ ; $t_3$ (retirer) : $B+C_1\\to C_2+L$ ; $t_4$ (consommer) : $C_2\\to C_1$.\nQuelle est la colonne de la matrice d'incidence $W$ associée à $t_2$ (lignes $P_1,P_2,B,L,C_1,C_2$) ?",
+     "choix": [
+      "$(1,\\ -1,\\ 1,\\ -1,\\ 0,\\ 0)^{\\mathsf T}$",
+      "$(-1,\\ 1,\\ -1,\\ 1,\\ 0,\\ 0)^{\\mathsf T}$",
+      "$(0,\\ -1,\\ 1,\\ 0,\\ 0,\\ 0)^{\\mathsf T}$",
+      "$(1,\\ -1,\\ 1,\\ 1,\\ 0,\\ 0)^{\\mathsf T}$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$W=\\mathrm{Post}-\\mathrm{Pre}$ : $t_2$ consomme $P_2$ et $L$ ($-1$), produit $B$ et $P_1$ ($+1$).\nLa 3e proposition oublie la case libre et le retour du producteur : sans $L$, rien n'empêcherait de déposer dans un tampon plein.",
+     "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='630' height='225' viewBox='0 0 630 225' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a29' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><line x1='110.0' y1='77.0' x2='110.0' y2='116.0' stroke='#000' stroke-width='1.6' marker-end='url(#a29)'/><line x1='110.0' y1='124.0' x2='110.0' y2='163.0' stroke='#000' stroke-width='1.6' marker-end='url(#a29)'/><line x1='124.6' y1='171.3' x2='206.0' y2='122.4' stroke='#000' stroke-width='1.6' marker-end='url(#a29)'/><line x1='295.4' y1='68.7' x2='214.0' y2='117.6' stroke='#000' stroke-width='1.6' marker-end='url(#a29)'/><line x1='214.0' y1='122.4' x2='295.4' y2='171.3' stroke='#000' stroke-width='1.6' marker-end='url(#a29)'/><line x1='206.0' y1='117.6' x2='124.6' y2='68.7' stroke='#000' stroke-width='1.6' marker-end='url(#a29)'/><line x1='324.6' y1='171.3' x2='406.0' y2='122.4' stroke='#000' stroke-width='1.6' marker-end='url(#a29)'/><line x1='495.4' y1='68.7' x2='414.0' y2='117.6' stroke='#000' stroke-width='1.6' marker-end='url(#a29)'/><line x1='414.0' y1='122.4' x2='495.4' y2='171.3' stroke='#000' stroke-width='1.6' marker-end='url(#a29)'/><line x1='406.0' y1='117.6' x2='324.6' y2='68.7' stroke='#000' stroke-width='1.6' marker-end='url(#a29)'/><line x1='510.0' y1='163.0' x2='510.0' y2='124.0' stroke='#000' stroke-width='1.6' marker-end='url(#a29)'/><line x1='510.0' y1='116.0' x2='510.0' y2='77.0' stroke='#000' stroke-width='1.6' marker-end='url(#a29)'/><circle cx='110' cy='60' r='17' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='110' cy='60' r='3.4' fill='#000'/><text x='87.0' y='64.0' text-anchor='end'>P₁ prêt</text><circle cx='110' cy='180' r='17' fill='#fff' stroke='#000' stroke-width='2'/><text x='87.0' y='184.0' text-anchor='end'>P₂ pièce</text><circle cx='310' cy='180' r='17' fill='#fff' stroke='#000' stroke-width='2'/><text x='310.0' y='213.0' text-anchor='middle'>B occupées</text><circle cx='310' cy='60' r='17' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='305' cy='60' r='3.4' fill='#000'/><circle cx='315' cy='60' r='3.4' fill='#000'/><text x='310.0' y='36.0' text-anchor='middle'>L libres</text><circle cx='510' cy='60' r='17' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='510' cy='60' r='3.4' fill='#000'/><text x='533.0' y='64.0' text-anchor='start'>C₁ prêt</text><circle cx='510' cy='180' r='17' fill='#fff' stroke='#000' stroke-width='2'/><text x='533.0' y='184.0' text-anchor='start'>C₂ occupé</text><rect x='97.0' y='116.0' width='26' height='8' fill='#000'/><text x='91.0' y='124.0' text-anchor='end'>t₁</text><rect x='206.0' y='107.0' width='8' height='26' fill='#000'/><text x='210.0' y='100.0' text-anchor='middle'>t₂</text><rect x='406.0' y='107.0' width='8' height='26' fill='#000'/><text x='410.0' y='100.0' text-anchor='middle'>t₃</text><rect x='497.0' y='116.0' width='26' height='8' fill='#000'/><text x='529.0' y='124.0' text-anchor='start'>t₄</text></svg>",
+     "legende": "Producteur–consommateur, tampon de 2 cases : marquage initial.",
+     "notions": [
+      "Matrice d'incidence",
+      "Règles de franchissement"
+     ],
+     "page": 7
+    },
+    {
+     "id": "petri-a-q6",
+     "enonce": "Producteur–consommateur avec un tampon de 2 cases. Places, dans l'ordre : $P_1$ producteur prêt (1 jeton), $P_2$ pièce produite (0), $B$ cases occupées (0), $L$ cases libres (2), $C_1$ consommateur prêt (1), $C_2$ consommateur occupé (0). Transitions : $t_1$ (produire) : $P_1\\to P_2$ ; $t_2$ (déposer) : $P_2+L\\to B+P_1$ ; $t_3$ (retirer) : $B+C_1\\to C_2+L$ ; $t_4$ (consommer) : $C_2\\to C_1$.\nOn franchit $t_1\\,t_2\\,t_1\\,t_2\\,t_1$. Quel est le marquage $(P_1,P_2,B,L,C_1,C_2)$ et quelles transitions sont alors validées ?",
+     "choix": [
+      "$(0,1,2,0,1,0)$ ; seule $t_3$ est validée",
+      "$(0,1,2,0,1,0)$ ; $t_2$ et $t_3$ sont validées",
+      "$(1,0,2,0,1,0)$ ; $t_1$ et $t_3$ sont validées",
+      "$(0,1,3,-1,1,0)$ ; aucune"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$t_1$ : $(0,1,0,2,1,0)$ ; $t_2$ : $(1,0,1,1,1,0)$ ; $t_1$ : $(0,1,1,1,1,0)$ ; $t_2$ : $(1,0,2,0,1,0)$ ; $t_1$ : $(0,1,2,0,1,0)$.\nLe tampon est plein ($L=0$) : $t_2$ n'est **pas** validée, le producteur attend avec sa pièce. $t_1$ non plus ($P_1$ vide). Seul le consommateur peut agir. Un marquage n'est jamais négatif.",
+     "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='630' height='225' viewBox='0 0 630 225' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a30' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><line x1='110.0' y1='77.0' x2='110.0' y2='116.0' stroke='#000' stroke-width='1.6' marker-end='url(#a30)'/><line x1='110.0' y1='124.0' x2='110.0' y2='163.0' stroke='#000' stroke-width='1.6' marker-end='url(#a30)'/><line x1='124.6' y1='171.3' x2='206.0' y2='122.4' stroke='#000' stroke-width='1.6' marker-end='url(#a30)'/><line x1='295.4' y1='68.7' x2='214.0' y2='117.6' stroke='#000' stroke-width='1.6' marker-end='url(#a30)'/><line x1='214.0' y1='122.4' x2='295.4' y2='171.3' stroke='#000' stroke-width='1.6' marker-end='url(#a30)'/><line x1='206.0' y1='117.6' x2='124.6' y2='68.7' stroke='#000' stroke-width='1.6' marker-end='url(#a30)'/><line x1='324.6' y1='171.3' x2='406.0' y2='122.4' stroke='#000' stroke-width='1.6' marker-end='url(#a30)'/><line x1='495.4' y1='68.7' x2='414.0' y2='117.6' stroke='#000' stroke-width='1.6' marker-end='url(#a30)'/><line x1='414.0' y1='122.4' x2='495.4' y2='171.3' stroke='#000' stroke-width='1.6' marker-end='url(#a30)'/><line x1='406.0' y1='117.6' x2='324.6' y2='68.7' stroke='#000' stroke-width='1.6' marker-end='url(#a30)'/><line x1='510.0' y1='163.0' x2='510.0' y2='124.0' stroke='#000' stroke-width='1.6' marker-end='url(#a30)'/><line x1='510.0' y1='116.0' x2='510.0' y2='77.0' stroke='#000' stroke-width='1.6' marker-end='url(#a30)'/><circle cx='110' cy='60' r='17' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='110' cy='60' r='3.4' fill='#000'/><text x='87.0' y='64.0' text-anchor='end'>P₁ prêt</text><circle cx='110' cy='180' r='17' fill='#fff' stroke='#000' stroke-width='2'/><text x='87.0' y='184.0' text-anchor='end'>P₂ pièce</text><circle cx='310' cy='180' r='17' fill='#fff' stroke='#000' stroke-width='2'/><text x='310.0' y='213.0' text-anchor='middle'>B occupées</text><circle cx='310' cy='60' r='17' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='305' cy='60' r='3.4' fill='#000'/><circle cx='315' cy='60' r='3.4' fill='#000'/><text x='310.0' y='36.0' text-anchor='middle'>L libres</text><circle cx='510' cy='60' r='17' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='510' cy='60' r='3.4' fill='#000'/><text x='533.0' y='64.0' text-anchor='start'>C₁ prêt</text><circle cx='510' cy='180' r='17' fill='#fff' stroke='#000' stroke-width='2'/><text x='533.0' y='184.0' text-anchor='start'>C₂ occupé</text><rect x='97.0' y='116.0' width='26' height='8' fill='#000'/><text x='91.0' y='124.0' text-anchor='end'>t₁</text><rect x='206.0' y='107.0' width='8' height='26' fill='#000'/><text x='210.0' y='100.0' text-anchor='middle'>t₂</text><rect x='406.0' y='107.0' width='8' height='26' fill='#000'/><text x='410.0' y='100.0' text-anchor='middle'>t₃</text><rect x='497.0' y='116.0' width='26' height='8' fill='#000'/><text x='529.0' y='124.0' text-anchor='start'>t₄</text></svg>",
+     "legende": "Producteur–consommateur, tampon de 2 cases : marquage initial.",
+     "notions": [
+      "Règles de franchissement"
+     ],
+     "page": 7
+    },
+    {
+     "id": "petri-a-q7",
+     "enonce": "Producteur–consommateur avec un tampon de 2 cases. Places, dans l'ordre : $P_1$ producteur prêt (1 jeton), $P_2$ pièce produite (0), $B$ cases occupées (0), $L$ cases libres (2), $C_1$ consommateur prêt (1), $C_2$ consommateur occupé (0). Transitions : $t_1$ (produire) : $P_1\\to P_2$ ; $t_2$ (déposer) : $P_2+L\\to B+P_1$ ; $t_3$ (retirer) : $B+C_1\\to C_2+L$ ; $t_4$ (consommer) : $C_2\\to C_1$.\nLe producteur voudrait produire et déposer 3 pièces sans que le consommateur ne retire rien : $\\sigma=(3,3,0,0)$. Que dit l'équation $m=m_0+W\\sigma$ ?",
+     "choix": [
+      "Elle donne $m(L)=2-3=-1<0$ : aucune séquence de ce vecteur n'est franchissable",
+      "Elle donne un marquage valide, donc la séquence est franchissable",
+      "Elle ne permet pas de conclure, il faut le graphe des marquages",
+      "Elle montre que le réseau est non borné"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Un marquage accessible est forcément $\\ge0$. $m_0+W\\sigma\\ge0$ est une condition **nécessaire** d'accessibilité : si elle échoue (ici $L<0$), aucun ordre de franchissement ne marche.\nAttention, la réciproque est fausse : $m_0+W\\sigma\\ge0$ ne garantit pas qu'un ordre valide existe, car le calcul en une fois perd l'ordre.",
+     "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='630' height='225' viewBox='0 0 630 225' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a31' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><line x1='110.0' y1='77.0' x2='110.0' y2='116.0' stroke='#000' stroke-width='1.6' marker-end='url(#a31)'/><line x1='110.0' y1='124.0' x2='110.0' y2='163.0' stroke='#000' stroke-width='1.6' marker-end='url(#a31)'/><line x1='124.6' y1='171.3' x2='206.0' y2='122.4' stroke='#000' stroke-width='1.6' marker-end='url(#a31)'/><line x1='295.4' y1='68.7' x2='214.0' y2='117.6' stroke='#000' stroke-width='1.6' marker-end='url(#a31)'/><line x1='214.0' y1='122.4' x2='295.4' y2='171.3' stroke='#000' stroke-width='1.6' marker-end='url(#a31)'/><line x1='206.0' y1='117.6' x2='124.6' y2='68.7' stroke='#000' stroke-width='1.6' marker-end='url(#a31)'/><line x1='324.6' y1='171.3' x2='406.0' y2='122.4' stroke='#000' stroke-width='1.6' marker-end='url(#a31)'/><line x1='495.4' y1='68.7' x2='414.0' y2='117.6' stroke='#000' stroke-width='1.6' marker-end='url(#a31)'/><line x1='414.0' y1='122.4' x2='495.4' y2='171.3' stroke='#000' stroke-width='1.6' marker-end='url(#a31)'/><line x1='406.0' y1='117.6' x2='324.6' y2='68.7' stroke='#000' stroke-width='1.6' marker-end='url(#a31)'/><line x1='510.0' y1='163.0' x2='510.0' y2='124.0' stroke='#000' stroke-width='1.6' marker-end='url(#a31)'/><line x1='510.0' y1='116.0' x2='510.0' y2='77.0' stroke='#000' stroke-width='1.6' marker-end='url(#a31)'/><circle cx='110' cy='60' r='17' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='110' cy='60' r='3.4' fill='#000'/><text x='87.0' y='64.0' text-anchor='end'>P₁ prêt</text><circle cx='110' cy='180' r='17' fill='#fff' stroke='#000' stroke-width='2'/><text x='87.0' y='184.0' text-anchor='end'>P₂ pièce</text><circle cx='310' cy='180' r='17' fill='#fff' stroke='#000' stroke-width='2'/><text x='310.0' y='213.0' text-anchor='middle'>B occupées</text><circle cx='310' cy='60' r='17' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='305' cy='60' r='3.4' fill='#000'/><circle cx='315' cy='60' r='3.4' fill='#000'/><text x='310.0' y='36.0' text-anchor='middle'>L libres</text><circle cx='510' cy='60' r='17' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='510' cy='60' r='3.4' fill='#000'/><text x='533.0' y='64.0' text-anchor='start'>C₁ prêt</text><circle cx='510' cy='180' r='17' fill='#fff' stroke='#000' stroke-width='2'/><text x='533.0' y='184.0' text-anchor='start'>C₂ occupé</text><rect x='97.0' y='116.0' width='26' height='8' fill='#000'/><text x='91.0' y='124.0' text-anchor='end'>t₁</text><rect x='206.0' y='107.0' width='8' height='26' fill='#000'/><text x='210.0' y='100.0' text-anchor='middle'>t₂</text><rect x='406.0' y='107.0' width='8' height='26' fill='#000'/><text x='410.0' y='100.0' text-anchor='middle'>t₃</text><rect x='497.0' y='116.0' width='26' height='8' fill='#000'/><text x='529.0' y='124.0' text-anchor='start'>t₄</text></svg>",
+     "legende": "Producteur–consommateur, tampon de 2 cases : marquage initial.",
+     "notions": [
+      "Matrice d'incidence",
+      "Propriétés des réseaux de Petri",
+      "Règles de franchissement"
+     ],
+     "page": 7
+    },
+    {
+     "id": "petri-a-q8",
+     "enonce": "Producteur–consommateur avec un tampon de 2 cases. Places, dans l'ordre : $P_1$ producteur prêt (1 jeton), $P_2$ pièce produite (0), $B$ cases occupées (0), $L$ cases libres (2), $C_1$ consommateur prêt (1), $C_2$ consommateur occupé (0). Transitions : $t_1$ (produire) : $P_1\\to P_2$ ; $t_2$ (déposer) : $P_2+L\\to B+P_1$ ; $t_3$ (retirer) : $B+C_1\\to C_2+L$ ; $t_4$ (consommer) : $C_2\\to C_1$.\nQuelles relations sont des P-invariants (valables pour tout marquage accessible) ?",
+     "choix": [
+      "$m(B)+m(L)=2$",
+      "$m(P_1)+m(P_2)=1$",
+      "$m(C_1)+m(C_2)=1$",
+      "$m(B)+m(C_2)=1$"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "explication": "Un P-invariant $y$ vérifie $y^{\\mathsf T}W=0$, donc $y^{\\mathsf T}m=y^{\\mathsf T}m_0$.\n• Cases occupées + libres = capacité : le tampon ne déborde jamais.\n• Le producteur et le consommateur sont chacun dans un seul état à la fois.\nLa 4e est fausse : au départ $B+C_2=0$.",
+     "type": "multiple",
+     "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='630' height='225' viewBox='0 0 630 225' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a32' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><line x1='110.0' y1='77.0' x2='110.0' y2='116.0' stroke='#000' stroke-width='1.6' marker-end='url(#a32)'/><line x1='110.0' y1='124.0' x2='110.0' y2='163.0' stroke='#000' stroke-width='1.6' marker-end='url(#a32)'/><line x1='124.6' y1='171.3' x2='206.0' y2='122.4' stroke='#000' stroke-width='1.6' marker-end='url(#a32)'/><line x1='295.4' y1='68.7' x2='214.0' y2='117.6' stroke='#000' stroke-width='1.6' marker-end='url(#a32)'/><line x1='214.0' y1='122.4' x2='295.4' y2='171.3' stroke='#000' stroke-width='1.6' marker-end='url(#a32)'/><line x1='206.0' y1='117.6' x2='124.6' y2='68.7' stroke='#000' stroke-width='1.6' marker-end='url(#a32)'/><line x1='324.6' y1='171.3' x2='406.0' y2='122.4' stroke='#000' stroke-width='1.6' marker-end='url(#a32)'/><line x1='495.4' y1='68.7' x2='414.0' y2='117.6' stroke='#000' stroke-width='1.6' marker-end='url(#a32)'/><line x1='414.0' y1='122.4' x2='495.4' y2='171.3' stroke='#000' stroke-width='1.6' marker-end='url(#a32)'/><line x1='406.0' y1='117.6' x2='324.6' y2='68.7' stroke='#000' stroke-width='1.6' marker-end='url(#a32)'/><line x1='510.0' y1='163.0' x2='510.0' y2='124.0' stroke='#000' stroke-width='1.6' marker-end='url(#a32)'/><line x1='510.0' y1='116.0' x2='510.0' y2='77.0' stroke='#000' stroke-width='1.6' marker-end='url(#a32)'/><circle cx='110' cy='60' r='17' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='110' cy='60' r='3.4' fill='#000'/><text x='87.0' y='64.0' text-anchor='end'>P₁ prêt</text><circle cx='110' cy='180' r='17' fill='#fff' stroke='#000' stroke-width='2'/><text x='87.0' y='184.0' text-anchor='end'>P₂ pièce</text><circle cx='310' cy='180' r='17' fill='#fff' stroke='#000' stroke-width='2'/><text x='310.0' y='213.0' text-anchor='middle'>B occupées</text><circle cx='310' cy='60' r='17' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='305' cy='60' r='3.4' fill='#000'/><circle cx='315' cy='60' r='3.4' fill='#000'/><text x='310.0' y='36.0' text-anchor='middle'>L libres</text><circle cx='510' cy='60' r='17' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='510' cy='60' r='3.4' fill='#000'/><text x='533.0' y='64.0' text-anchor='start'>C₁ prêt</text><circle cx='510' cy='180' r='17' fill='#fff' stroke='#000' stroke-width='2'/><text x='533.0' y='184.0' text-anchor='start'>C₂ occupé</text><rect x='97.0' y='116.0' width='26' height='8' fill='#000'/><text x='91.0' y='124.0' text-anchor='end'>t₁</text><rect x='206.0' y='107.0' width='8' height='26' fill='#000'/><text x='210.0' y='100.0' text-anchor='middle'>t₂</text><rect x='406.0' y='107.0' width='8' height='26' fill='#000'/><text x='410.0' y='100.0' text-anchor='middle'>t₃</text><rect x='497.0' y='116.0' width='26' height='8' fill='#000'/><text x='529.0' y='124.0' text-anchor='start'>t₄</text></svg>",
+     "legende": "Producteur–consommateur, tampon de 2 cases : marquage initial.",
+     "notions": [
+      "Invariants",
+      "Automates",
+      "Règles de franchissement"
+     ],
+     "page": 7
+    },
+    {
+     "id": "petri-a-q9",
+     "enonce": "Producteur–consommateur avec un tampon de 2 cases. Places, dans l'ordre : $P_1$ producteur prêt (1 jeton), $P_2$ pièce produite (0), $B$ cases occupées (0), $L$ cases libres (2), $C_1$ consommateur prêt (1), $C_2$ consommateur occupé (0). Transitions : $t_1$ (produire) : $P_1\\to P_2$ ; $t_2$ (déposer) : $P_2+L\\to B+P_1$ ; $t_3$ (retirer) : $B+C_1\\to C_2+L$ ; $t_4$ (consommer) : $C_2\\to C_1$.\nCochez les propriétés de ce réseau.",
+     "choix": [
+      "Borné : aucune place ne dépasse 2 jetons",
+      "Vivant : chaque transition peut toujours être franchie de nouveau",
+      "Sans blocage (pseudo-vivant)",
+      "Non borné : le producteur peut produire indéfiniment"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "explication": "Les trois P-invariants couvrent **toutes** les places avec des poids positifs : chaque place est bornée par la constante de son invariant ($B\\le2$, les autres $\\le1$). Le graphe des marquages est donc fini.\nProduire indéfiniment ne remplit pas le tampon au-delà de 2 : le producteur est bloqué tant que le consommateur ne retire pas. Depuis tout marquage, le consommateur (ou le producteur) peut avancer : pas de blocage, et chaque transition redevient franchissable.",
+     "type": "multiple",
+     "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='630' height='225' viewBox='0 0 630 225' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a33' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><line x1='110.0' y1='77.0' x2='110.0' y2='116.0' stroke='#000' stroke-width='1.6' marker-end='url(#a33)'/><line x1='110.0' y1='124.0' x2='110.0' y2='163.0' stroke='#000' stroke-width='1.6' marker-end='url(#a33)'/><line x1='124.6' y1='171.3' x2='206.0' y2='122.4' stroke='#000' stroke-width='1.6' marker-end='url(#a33)'/><line x1='295.4' y1='68.7' x2='214.0' y2='117.6' stroke='#000' stroke-width='1.6' marker-end='url(#a33)'/><line x1='214.0' y1='122.4' x2='295.4' y2='171.3' stroke='#000' stroke-width='1.6' marker-end='url(#a33)'/><line x1='206.0' y1='117.6' x2='124.6' y2='68.7' stroke='#000' stroke-width='1.6' marker-end='url(#a33)'/><line x1='324.6' y1='171.3' x2='406.0' y2='122.4' stroke='#000' stroke-width='1.6' marker-end='url(#a33)'/><line x1='495.4' y1='68.7' x2='414.0' y2='117.6' stroke='#000' stroke-width='1.6' marker-end='url(#a33)'/><line x1='414.0' y1='122.4' x2='495.4' y2='171.3' stroke='#000' stroke-width='1.6' marker-end='url(#a33)'/><line x1='406.0' y1='117.6' x2='324.6' y2='68.7' stroke='#000' stroke-width='1.6' marker-end='url(#a33)'/><line x1='510.0' y1='163.0' x2='510.0' y2='124.0' stroke='#000' stroke-width='1.6' marker-end='url(#a33)'/><line x1='510.0' y1='116.0' x2='510.0' y2='77.0' stroke='#000' stroke-width='1.6' marker-end='url(#a33)'/><circle cx='110' cy='60' r='17' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='110' cy='60' r='3.4' fill='#000'/><text x='87.0' y='64.0' text-anchor='end'>P₁ prêt</text><circle cx='110' cy='180' r='17' fill='#fff' stroke='#000' stroke-width='2'/><text x='87.0' y='184.0' text-anchor='end'>P₂ pièce</text><circle cx='310' cy='180' r='17' fill='#fff' stroke='#000' stroke-width='2'/><text x='310.0' y='213.0' text-anchor='middle'>B occupées</text><circle cx='310' cy='60' r='17' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='305' cy='60' r='3.4' fill='#000'/><circle cx='315' cy='60' r='3.4' fill='#000'/><text x='310.0' y='36.0' text-anchor='middle'>L libres</text><circle cx='510' cy='60' r='17' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='510' cy='60' r='3.4' fill='#000'/><text x='533.0' y='64.0' text-anchor='start'>C₁ prêt</text><circle cx='510' cy='180' r='17' fill='#fff' stroke='#000' stroke-width='2'/><text x='533.0' y='184.0' text-anchor='start'>C₂ occupé</text><rect x='97.0' y='116.0' width='26' height='8' fill='#000'/><text x='91.0' y='124.0' text-anchor='end'>t₁</text><rect x='206.0' y='107.0' width='8' height='26' fill='#000'/><text x='210.0' y='100.0' text-anchor='middle'>t₂</text><rect x='406.0' y='107.0' width='8' height='26' fill='#000'/><text x='410.0' y='100.0' text-anchor='middle'>t₃</text><rect x='497.0' y='116.0' width='26' height='8' fill='#000'/><text x='529.0' y='124.0' text-anchor='start'>t₄</text></svg>",
+     "legende": "Producteur–consommateur, tampon de 2 cases : marquage initial.",
+     "notions": [
+      "Propriétés des réseaux de Petri",
+      "Règles de franchissement"
+     ],
+     "page": 8
+    },
+    {
+     "id": "petri-a-q10",
+     "enonce": "Un vecteur $X$ entier positif vérifie $WX=0$. Que représente-t-il ?",
+     "choix": [
+      "Un T-invariant : une séquence contenant chaque $tr_j$ $X_j$ fois, si elle est franchissable, ramène au même marquage (cycle)",
+      "Un P-invariant",
+      "Un marquage accessible",
+      "Une séquence qui bloque le réseau"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$m_f=m_0+WX=m_0$. Exemple du cours : pour un cycle de 4 transitions, $X=(\\alpha,\\alpha,\\alpha,\\alpha)$ : toutes franchies le même nombre de fois.\nComme toujours avec $W$, il faut vérifier qu'une telle séquence est réellement franchissable.",
+     "notions": [
+      "Invariants",
+      "Matrice d'incidence",
+      "Automates",
+      "Règles de franchissement"
+     ],
+     "page": 7
+    },
+    {
+     "id": "petri-a-q11",
+     "enonce": "Places $P_1$ (1 jeton), $P_2$, $P_3$ (vides). $t_1$ : $P_1\\to P_2+P_3$ ; $t_2$ : $P_2\\to P_1$. Cochez les affirmations vraies.",
+     "choix": [
+      "Le réseau est vivant",
+      "Le réseau n'est pas borné : $P_3$ gagne un jeton à chaque cycle",
+      "Le graphe des marquages est infini",
+      "Le réseau admet le T-invariant $X=(1,1)$"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "explication": "$t_1t_2$ se répète indéfiniment : vivant. Mais $P_3$ n'a aucune transition de sortie et accumule : marquages $(1,0,k)$, infinité de nœuds.\n$W=\\begin{pmatrix}-1&1\\\\1&-1\\\\1&0\\end{pmatrix}$, $W(1,1)^{\\mathsf T}=(0,0,1)^{\\mathsf T}\\ne0$ : $t_1t_2$ ne ramène **pas** au même marquage, pas de T-invariant non nul.\nVivant et borné sont des propriétés indépendantes.",
+     "type": "multiple",
+     "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='420' height='230' viewBox='0 0 420 230' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a34' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><line x1='74.4' y1='110.9' x2='151.0' y2='62.5' stroke='#000' stroke-width='1.6' marker-end='url(#a34)'/><line x1='159.0' y1='62.5' x2='235.6' y2='110.9' stroke='#000' stroke-width='1.6' marker-end='url(#a34)'/><line x1='159.0' y1='59.8' x2='343.0' y2='50.8' stroke='#000' stroke-width='1.6' marker-end='url(#a34)'/><line x1='235.6' y1='129.1' x2='159.0' y2='177.5' stroke='#000' stroke-width='1.6' marker-end='url(#a34)'/><line x1='151.0' y1='177.5' x2='74.4' y2='129.1' stroke='#000' stroke-width='1.6' marker-end='url(#a34)'/><circle cx='60' cy='120' r='17' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='60' cy='120' r='3.4' fill='#000'/><text x='37.0' y='124.0' text-anchor='end'>P₁</text><circle cx='250' cy='120' r='17' fill='#fff' stroke='#000' stroke-width='2'/><text x='250.0' y='153.0' text-anchor='middle'>P₂</text><circle cx='360' cy='50' r='17' fill='#fff' stroke='#000' stroke-width='2'/><text x='383.0' y='54.0' text-anchor='start'>P₃</text><rect x='151.0' y='47.0' width='8' height='26' fill='#000'/><text x='155.0' y='40.0' text-anchor='middle'>t₁</text><rect x='151.0' y='167.0' width='8' height='26' fill='#000'/><text x='155.0' y='209.0' text-anchor='middle'>t₂</text></svg>",
+     "legende": "Marquage initial : un jeton dans $P_1$.",
+     "notions": [
+      "Invariants",
+      "Propriétés des réseaux de Petri",
+      "Règles de franchissement"
+     ],
+     "page": 7
+    },
+    {
+     "id": "petri-a-num1",
+     "type": "numerique",
+     "enonce": "Dans le réseau ci-dessous ($P_1$ : 2 jetons, $P_2$ : 1 jeton ; $t_1$ : $P_1+P_2\\to P_3$ ; $t_2$ : $P_3\\to P_4+P_2$), combien de marquages sont accessibles, marquage initial compris ?",
+     "reponse": 5,
+     "explication": "Ordre $(P_1,P_2,P_3,P_4)$ : $(2,1,0,0)\\xrightarrow{t_1}(1,0,1,0)\\xrightarrow{t_2}(1,1,0,1)\\xrightarrow{t_1}(0,0,1,1)\\xrightarrow{t_2}(0,1,0,2)$.\nÀ chaque instant une seule transition est validée : le graphe des marquages est une simple chaîne de 5 nœuds, qui se termine par un blocage (plus de jeton dans $P_1$). $P_2$ joue le rôle d'une ressource rendue par $t_2$.",
+     "tolerance": 0,
+     "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='480' height='230' viewBox='0 0 480 230' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a40' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><line x1='74.5' y1='68.9' x2='146.0' y2='112.6' stroke='#000' stroke-width='1.6' marker-end='url(#a40)'/><line x1='74.5' y1='161.1' x2='146.0' y2='117.4' stroke='#000' stroke-width='1.6' marker-end='url(#a40)'/><line x1='154.0' y1='115.0' x2='223.0' y2='115.0' stroke='#000' stroke-width='1.6' marker-end='url(#a40)'/><line x1='257.0' y1='115.0' x2='326.0' y2='115.0' stroke='#000' stroke-width='1.6' marker-end='url(#a40)'/><line x1='334.0' y1='115.0' x2='403.0' y2='115.0' stroke='#000' stroke-width='1.6' marker-end='url(#a40)'/><path d='M326.0,117.8 Q207.0,201.3 76.6,173.5' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a40)'/><circle cx='60' cy='60' r='17' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='55' cy='60' r='3.4' fill='#000'/><circle cx='65' cy='60' r='3.4' fill='#000'/><text x='37.0' y='64.0' text-anchor='end'>P₁</text><circle cx='60' cy='170' r='17' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='60' cy='170' r='3.4' fill='#000'/><text x='37.0' y='174.0' text-anchor='end'>P₂</text><circle cx='240' cy='115' r='17' fill='#fff' stroke='#000' stroke-width='2'/><text x='240.0' y='91.0' text-anchor='middle'>P₃</text><circle cx='420' cy='115' r='17' fill='#fff' stroke='#000' stroke-width='2'/><text x='443.0' y='119.0' text-anchor='start'>P₄</text><rect x='146.0' y='102.0' width='8' height='26' fill='#000'/><text x='150.0' y='95.0' text-anchor='middle'>t₁</text><rect x='326.0' y='102.0' width='8' height='26' fill='#000'/><text x='330.0' y='95.0' text-anchor='middle'>t₂</text></svg>",
+     "notions": [
+      "Règles de franchissement",
+      "Propriétés des réseaux de Petri"
+     ],
+     "page": 8
+    },
+    {
+     "id": "petri-a-num2",
+     "type": "numerique",
+     "enonce": "Réseau producteur–consommateur à tampon de 2 cases (figure). Combien de marquages accessibles compte-t-il, marquage initial compris ?",
+     "reponse": 12,
+     "explication": "Trois P-invariants : $P_1+P_2=1$ (2 états du producteur), $C_1+C_2=1$ (2 états du consommateur), $B+L=2$ (0, 1 ou 2 cases occupées).\nAu plus $2\\times2\\times3=12$ marquages, et on vérifie (graphe des marquages) qu'ils sont **tous** accessibles : le producteur et le consommateur avancent indépendamment, seul le contenu du tampon les lie.",
+     "tolerance": 0,
+     "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='630' height='225' viewBox='0 0 630 225' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a41' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><line x1='110.0' y1='77.0' x2='110.0' y2='116.0' stroke='#000' stroke-width='1.6' marker-end='url(#a41)'/><line x1='110.0' y1='124.0' x2='110.0' y2='163.0' stroke='#000' stroke-width='1.6' marker-end='url(#a41)'/><line x1='124.6' y1='171.3' x2='206.0' y2='122.4' stroke='#000' stroke-width='1.6' marker-end='url(#a41)'/><line x1='295.4' y1='68.7' x2='214.0' y2='117.6' stroke='#000' stroke-width='1.6' marker-end='url(#a41)'/><line x1='214.0' y1='122.4' x2='295.4' y2='171.3' stroke='#000' stroke-width='1.6' marker-end='url(#a41)'/><line x1='206.0' y1='117.6' x2='124.6' y2='68.7' stroke='#000' stroke-width='1.6' marker-end='url(#a41)'/><line x1='324.6' y1='171.3' x2='406.0' y2='122.4' stroke='#000' stroke-width='1.6' marker-end='url(#a41)'/><line x1='495.4' y1='68.7' x2='414.0' y2='117.6' stroke='#000' stroke-width='1.6' marker-end='url(#a41)'/><line x1='414.0' y1='122.4' x2='495.4' y2='171.3' stroke='#000' stroke-width='1.6' marker-end='url(#a41)'/><line x1='406.0' y1='117.6' x2='324.6' y2='68.7' stroke='#000' stroke-width='1.6' marker-end='url(#a41)'/><line x1='510.0' y1='163.0' x2='510.0' y2='124.0' stroke='#000' stroke-width='1.6' marker-end='url(#a41)'/><line x1='510.0' y1='116.0' x2='510.0' y2='77.0' stroke='#000' stroke-width='1.6' marker-end='url(#a41)'/><circle cx='110' cy='60' r='17' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='110' cy='60' r='3.4' fill='#000'/><text x='87.0' y='64.0' text-anchor='end'>P₁ prêt</text><circle cx='110' cy='180' r='17' fill='#fff' stroke='#000' stroke-width='2'/><text x='87.0' y='184.0' text-anchor='end'>P₂ pièce</text><circle cx='310' cy='180' r='17' fill='#fff' stroke='#000' stroke-width='2'/><text x='310.0' y='213.0' text-anchor='middle'>B occupées</text><circle cx='310' cy='60' r='17' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='305' cy='60' r='3.4' fill='#000'/><circle cx='315' cy='60' r='3.4' fill='#000'/><text x='310.0' y='36.0' text-anchor='middle'>L libres</text><circle cx='510' cy='60' r='17' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='510' cy='60' r='3.4' fill='#000'/><text x='533.0' y='64.0' text-anchor='start'>C₁ prêt</text><circle cx='510' cy='180' r='17' fill='#fff' stroke='#000' stroke-width='2'/><text x='533.0' y='184.0' text-anchor='start'>C₂ occupé</text><rect x='97.0' y='116.0' width='26' height='8' fill='#000'/><text x='91.0' y='124.0' text-anchor='end'>t₁</text><rect x='206.0' y='107.0' width='8' height='26' fill='#000'/><text x='210.0' y='100.0' text-anchor='middle'>t₂</text><rect x='406.0' y='107.0' width='8' height='26' fill='#000'/><text x='410.0' y='100.0' text-anchor='middle'>t₃</text><rect x='497.0' y='116.0' width='26' height='8' fill='#000'/><text x='529.0' y='124.0' text-anchor='start'>t₄</text></svg>",
+     "legende": "Producteur–consommateur, tampon de 2 cases : marquage initial.",
+     "notions": [
+      "Invariants",
+      "Propriétés des réseaux de Petri"
+     ],
+     "page": 8
+    }
+   ]
+  },
+  {
+   "id": "petri-b",
+   "titre": "5.B — Modéliser avec un réseau de Petri",
+   "page": 7,
+   "notions": [
+    "Modélisation par réseau de Petri"
+   ],
+   "questions": [
+    {
+     "id": "petri-b-q1",
+     "enonce": "Associez la structure à sa brique Petri : une transition avec **deux places de sortie** modélise…",
+     "choix": [
+      "Un lancement en parallèle (fork)",
+      "Une synchronisation (rendez-vous)",
+      "Un choix (conflit)",
+      "Une séquence"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Franchir la transition marque les deux places : deux activités démarrent en même temps.\nSynchronisation = transition à **deux places d'entrée** (attendre que les deux soient prêtes). Choix = place avec **deux transitions de sortie**.",
+     "notions": [
+      "Composition d'automates",
+      "Propriétés des réseaux de Petri"
+     ],
+     "page": 8
+    },
+    {
+     "id": "petri-b-q2",
+     "enonce": "Comment modéliser « pour $i=1,\\dots,N$ faire traitement » dans un réseau de Petri synchronisé ?",
+     "choix": [
+      "Avec une place compteur initialisée à $N$ jetons : chaque début de traitement en consomme un ; quand elle est vide, une transition de sortie (condition « place vide ») termine la boucle",
+      "Avec un arc de poids $N$ entre deux transitions",
+      "Avec $N$ transitions en parallèle",
+      "C'est impossible en Petri"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Structure classique : place compteur à $N$, une transition « si place amont non vide » lance un traitement, une autre « si place amont vide » sort de la boucle.\nUn arc relie toujours une place et une transition, jamais deux transitions.",
+     "notions": [
+      "Composition d'automates",
+      "Règles de franchissement",
+      "Modélisation par réseau de Petri"
+     ],
+     "page": 8
+    },
+    {
+     "id": "petri-b-q3",
+     "enonce": "Réseau de Petri **synchronisé**. Quand une transition est-elle franchie ?",
+     "choix": [
+      "Quand elle est validée par le marquage **et** que la condition ou l'événement associé est vrai",
+      "Dès qu'elle est validée",
+      "Dès que l'événement survient, même sans jeton",
+      "Aléatoirement parmi les transitions validées"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Chaque transition porte une réceptivité (condition $C$, événement $T=1$, $U\\ne0$…). Les conditions $C$ / $\\bar C$ sur deux transitions issues d'une même place transforment un conflit en **choix déterministe**.",
+     "notions": [
+      "Règles de franchissement",
+      "Modélisation par réseau de Petri"
+     ],
+     "page": 7
+    },
+    {
+     "id": "petri-b-q4",
+     "enonce": "Un distributeur de tickets à 1 € accepte des pièces de 1 € et de 2 €. Pour une pièce de 2 €, il rend 1 € : une pièce de 1 € si son stock $U$ en contient, sinon deux pièces de 0,50 € prises dans le stock $V$. Dans le réseau de Petri synchronisé, comment modéliser le cas « pièce de 2 € et $U=0$ » ?",
+     "choix": [
+      "Une transition de condition $U=0$, reliée au stock $V$ par un arc de poids 2",
+      "Deux transitions successives sans condition",
+      "Un arc de poids 2 qui **ajoute** deux jetons à $V$",
+      "Une transition reliée à $U$ par un arc de poids 2"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Il faut **retirer** deux pièces de 0,50 € : arc pondéré de poids 2 depuis la place $V$ vers la transition. Les deux branches ($U\\ne0$ / $U=0$) partent de la même place avec des conditions complémentaires : choix déterministe.\nSi $V$ contient moins de 2 jetons, la transition n'est pas validée : le réseau rend visible le cas « impossible de rendre la monnaie ».",
+     "notions": [
+      "Règles de franchissement",
+      "Modélisation par réseau de Petri"
+     ],
+     "page": 7
+    },
+    {
+     "id": "petri-b-q5",
+     "enonce": "Distributeur de tickets à 1 € (pièces de 1 € et 2 € acceptées ; rendu d'une pièce de 1 € prise dans le stock $U$ si possible, sinon de deux pièces de 0,50 € prises dans le stock $V$ ; les pièces de 2 € reçues vont dans un stock $W_2$). On introduit une pièce de 2 € alors que $U\\ne0$. Effet sur les stocks ?",
+     "choix": [
+      "$U$ perd un jeton, $W_2$ en gagne un, $V$ est inchangé",
+      "$U$ gagne un jeton",
+      "$V$ perd deux jetons",
+      "Aucun stock ne change"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "La pièce reçue alimente sa place de stock ($W_2$), la monnaie rendue est retirée de $U$. Chaque branche revient ensuite à la place « attente pièce ».\nPour une pièce de 1 €, il n'y a rien à rendre : seul $U$ gagne un jeton.",
+     "notions": [
+      "Règles de franchissement"
+     ],
+     "page": 7
+    },
+    {
+     "id": "petri-b-q6",
+     "enonce": "Garage : 4 ponts élévateurs, 3 mécaniciens. Chaque véhicule passe par : démontage (pont + mécanicien), attente des pièces (pont seul), remontage (pont + mécanicien), puis sort (pont libéré). Cochez les affirmations vraies sur le réseau de Petri.",
+     "choix": [
+      "Au plus 4 véhicules peuvent être sur les ponts en même temps",
+      "Au plus 3 véhicules peuvent être en démontage ou remontage en même temps",
+      "Le jeton « mécanicien » est rendu à la fin du démontage, puis repris au début du remontage",
+      "Si l'on gardait le mécanicien pendant l'attente des pièces, au plus 3 véhicules pourraient être pris en charge en même temps",
+      "Au plus 3 véhicules peuvent être sur les ponts en même temps"
+     ],
+     "reponses": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "explication": "Le pont est pris au début du démontage et rendu à la sortie : place « ponts libres » à 4 jetons. Le mécanicien n'est requis que pendant les phases actives : place « mécaniciens libres » à 3 jetons, consommée et rendue **à chaque phase**.\nMal placer la restitution d'une ressource (la garder trop longtemps) ne bloque pas forcément le réseau, mais limite artificiellement le parallélisme : le 4e pont ne servirait jamais.",
+     "type": "multiple",
+     "notions": [
+      "Règles de franchissement",
+      "Modélisation par réseau de Petri"
+     ],
+     "page": 7
+    },
+    {
+     "id": "petri-b-q7",
+     "enonce": "Atelier : 2 machines identiques et 6 pièces en attente. Places Attente (6), Machines libres (2), En cours (0), Finies (0) ; « début » : Attente + Machines libres $\\to$ En cours ; « fin » : En cours $\\to$ Machines libres + Finies. Quels sont des P-invariants ?",
+     "choix": [
+      "Machines libres + En cours $=2$",
+      "Attente + En cours + Finies $=6$",
+      "Attente + Finies $=6$",
+      "Machines libres + Finies $=2$"
+     ],
+     "reponses": [
+      0,
+      1
+     ],
+     "explication": "Chaque machine est libre ou occupée : au plus 2 pièces en cours.\nChaque pièce est en attente, en cours ou finie : conservation des pièces.\n« Attente + Finies » vaut 6 seulement quand aucune pièce n'est en cours. À la fin : $(0,2,0,6)$, plus rien n'est franchissable, ce qui est l'état final voulu (pas une erreur).",
+     "notions": [
+      "Invariants",
+      "Modélisation par réseau de Petri"
+     ],
+     "page": 7
+    },
+    {
+     "id": "petri-b-q8",
+     "enonce": "Deux processus A et B utilisent deux ressources $R_1$ et $R_2$ (1 jeton chacune). A prend $R_1$ puis $R_2$ ; B prend $R_2$ puis $R_1$ ; chacun rend les deux à la fin. Que peut-il arriver ?",
+     "choix": [
+      "Un interblocage : A détient $R_1$, B détient $R_2$, et plus aucune transition n'est franchissable",
+      "Rien de grave, le réseau est vivant",
+      "Le réseau devient non borné",
+      "A et B s'exécutent forcément l'un après l'autre"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Séquence « A prend $R_1$ », « B prend $R_2$ » : chacun attend la ressource tenue par l'autre. C'est un **blocage** (deadlock) révélé par un nœud sans successeur dans le graphe des marquages.\nSolution classique : imposer le même ordre d'acquisition aux deux processus, ou prendre les deux ressources d'un seul coup (une transition à deux entrées).",
+     "notions": [
+      "Propriétés des réseaux de Petri",
+      "Règles de franchissement",
+      "Modélisation par réseau de Petri"
+     ],
+     "page": 8
+    },
+    {
+     "id": "petri-b-q9",
+     "enonce": "Trois processus partagent une ressource unique. Pour chaque processus $i$ : places Repos$_i$ (1 jeton) et Actif$_i$ (0) ; « début$_i$ » : Repos$_i$ + $R\\to$ Actif$_i$ ; « fin$_i$ » : Actif$_i\\to$ Repos$_i+R$ ; $R$ a 1 jeton. Combien de marquages accessibles, et quelles propriétés ?",
+     "choix": [
+      "4 marquages ; réseau sauf (vivant et 1-borné), jamais deux processus actifs ensemble",
+      "8 marquages, un par combinaison d'états",
+      "3 marquages ; réseau non vivant",
+      "Une infinité de marquages"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Depuis $m_0$, chacun des 3 « début » mène à un marquage où un seul processus est actif ; chaque « fin » ramène à $m_0$. Total : $1+3=4$.\nP-invariant Actif$_1$+Actif$_2$+Actif$_3$+$R=1$ : au plus un actif. Sans la ressource, l'automate global aurait $2^3=8$ états.",
+     "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='490' height='250' viewBox='0 0 490 250' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a35' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><line x1='70.6' y1='54.1' x2='52.7' y2='81.0' stroke='#000' stroke-width='1.6' marker-end='url(#a35)'/><line x1='52.7' y1='89.0' x2='70.6' y2='115.9' stroke='#000' stroke-width='1.6' marker-end='url(#a35)'/><line x1='89.4' y1='115.9' x2='107.3' y2='89.0' stroke='#000' stroke-width='1.6' marker-end='url(#a35)'/><line x1='107.3' y1='81.0' x2='89.4' y2='54.1' stroke='#000' stroke-width='1.6' marker-end='url(#a35)'/><line x1='225.5' y1='191.2' x2='56.6' y2='89.0' stroke='#000' stroke-width='1.6' marker-end='url(#a35)'/><line x1='114.5' y1='89.0' x2='227.3' y2='188.7' stroke='#000' stroke-width='1.6' marker-end='url(#a35)'/><line x1='230.6' y1='54.1' x2='212.7' y2='81.0' stroke='#000' stroke-width='1.6' marker-end='url(#a35)'/><line x1='212.7' y1='89.0' x2='230.6' y2='115.9' stroke='#000' stroke-width='1.6' marker-end='url(#a35)'/><line x1='249.4' y1='115.9' x2='267.3' y2='89.0' stroke='#000' stroke-width='1.6' marker-end='url(#a35)'/><line x1='267.3' y1='81.0' x2='249.4' y2='54.1' stroke='#000' stroke-width='1.6' marker-end='url(#a35)'/><line x1='235.7' y1='183.6' x2='211.0' y2='89.0' stroke='#000' stroke-width='1.6' marker-end='url(#a35)'/><line x1='269.0' y1='89.0' x2='244.3' y2='183.6' stroke='#000' stroke-width='1.6' marker-end='url(#a35)'/><line x1='390.6' y1='54.1' x2='372.7' y2='81.0' stroke='#000' stroke-width='1.6' marker-end='url(#a35)'/><line x1='372.7' y1='89.0' x2='390.6' y2='115.9' stroke='#000' stroke-width='1.6' marker-end='url(#a35)'/><line x1='409.4' y1='115.9' x2='427.3' y2='89.0' stroke='#000' stroke-width='1.6' marker-end='url(#a35)'/><line x1='427.3' y1='81.0' x2='409.4' y2='54.1' stroke='#000' stroke-width='1.6' marker-end='url(#a35)'/><line x1='252.7' y1='188.7' x2='365.5' y2='89.0' stroke='#000' stroke-width='1.6' marker-end='url(#a35)'/><line x1='423.4' y1='89.0' x2='254.5' y2='191.2' stroke='#000' stroke-width='1.6' marker-end='url(#a35)'/><circle cx='240' cy='200' r='17' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='240' cy='200' r='3.4' fill='#000'/><text x='240.0' y='233.0' text-anchor='middle'>R</text><circle cx='80' cy='40' r='17' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='80' cy='40' r='3.4' fill='#000'/><text x='80.0' y='16.0' text-anchor='middle'>Repos₁</text><circle cx='80' cy='130' r='17' fill='#fff' stroke='#000' stroke-width='2'/><text x='57.0' y='134.0' text-anchor='end'>Actif₁</text><circle cx='240' cy='40' r='17' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='240' cy='40' r='3.4' fill='#000'/><text x='240.0' y='16.0' text-anchor='middle'>Repos₂</text><circle cx='240' cy='130' r='17' fill='#fff' stroke='#000' stroke-width='2'/><text x='217.0' y='134.0' text-anchor='end'>Actif₂</text><circle cx='400' cy='40' r='17' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='400' cy='40' r='3.4' fill='#000'/><text x='400.0' y='16.0' text-anchor='middle'>Repos₃</text><circle cx='400' cy='130' r='17' fill='#fff' stroke='#000' stroke-width='2'/><text x='423.0' y='134.0' text-anchor='start'>Actif₃</text><rect x='37.0' y='81.0' width='26' height='8' fill='#000'/><text x='31.0' y='89.0' text-anchor='end'>d₁</text><rect x='97.0' y='81.0' width='26' height='8' fill='#000'/><text x='129.0' y='89.0' text-anchor='start'>f₁</text><rect x='197.0' y='81.0' width='26' height='8' fill='#000'/><text x='191.0' y='89.0' text-anchor='end'>d₂</text><rect x='257.0' y='81.0' width='26' height='8' fill='#000'/><text x='289.0' y='89.0' text-anchor='start'>f₂</text><rect x='357.0' y='81.0' width='26' height='8' fill='#000'/><text x='351.0' y='89.0' text-anchor='end'>d₃</text><rect x='417.0' y='81.0' width='26' height='8' fill='#000'/><text x='449.0' y='89.0' text-anchor='start'>f₃</text></svg>",
+     "legende": "Trois processus et une ressource $R$ ; $d_i$ = début, $f_i$ = fin.",
+     "notions": [
+      "Propriétés des réseaux de Petri",
+      "Automates",
+      "Règles de franchissement",
+      "Modélisation par réseau de Petri"
+     ],
+     "page": 8
+    }
+   ]
+  },
+  {
+   "id": "petri-c",
+   "titre": "5.C — Propriétés et analyse (vivacité, bornitude, verrous)",
+   "page": 8,
+   "notions": [
+    "Propriétés des réseaux de Petri"
+   ],
+   "questions": [
+    {
+     "id": "petri-c-q1",
+     "enonce": "Cochez les définitions correctes.",
+     "choix": [
+      "**Vivant** : depuis tout marquage accessible, chaque transition peut encore être franchie un jour",
+      "**Pseudo-vivant** : depuis tout marquage accessible, au moins une transition est franchissable (pas de blocage)",
+      "**Sauf** : vivant et 1-borné",
+      "**Borné** : le graphe des marquages est fini"
+     ],
+     "reponses": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "explication": "Toutes correctes. Nuances :\n• pseudo-vivant garantit l'absence de blocage mais tolère une transition « morte » ;\n• un réseau borné a un nombre fini de marquages accessibles, d'où un graphe fini ; non borné $\\Rightarrow$ arbre infini.",
+     "type": "multiple",
+     "notions": [
+      "Propriétés des réseaux de Petri",
+      "Automates",
+      "Règles de franchissement"
+     ],
+     "page": 8
+    },
+    {
+     "id": "petri-c-q2",
+     "enonce": "Une place $P$ contient **1** jeton et a deux transitions de sortie $t_a$, $t_b$, toutes deux validées. Que dire ?",
+     "choix": [
+      "Il y a conflit effectif : franchir $t_a$ invalide $t_b$",
+      "Pas de conflit car les deux sont validées",
+      "Les deux sont franchies simultanément",
+      "Le réseau est non borné"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Conflit effectif quand le nombre de jetons est inférieur au nombre de transitions de sortie validées. Avec 2 jetons, le conflit ne serait pas effectif.\nLes franchissements sont toujours séquentiels : pas de franchissement simultané. Un réseau sans conflit est dit **persistant**.",
+     "notions": [
+      "Propriétés des réseaux de Petri",
+      "Règles de franchissement"
+     ],
+     "page": 8
+    },
+    {
+     "id": "petri-c-q3",
+     "enonce": "Un **verrou** est un ensemble de places $S$ tel que…",
+     "choix": [
+      "Ses transitions d'entrée sont incluses dans ses transitions de sortie : une fois vide, il le reste",
+      "Ses transitions de sortie sont incluses dans ses transitions d'entrée : une fois marqué, il le reste",
+      "Il contient toujours exactement un jeton",
+      "Il n'a aucune transition d'entrée"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Toute transition qui peut **remettre** un jeton dans $S$ en consomme aussi un dans $S$ : si $S$ est vide, aucune ne peut être franchie, $S$ reste vide. Un verrou non marqué au départ est mort.\nLa 2e définition est celle de la **trappe**.",
+     "notions": [
+      "Propriétés des réseaux de Petri",
+      "Règles de franchissement"
+     ],
+     "page": 8
+    },
+    {
+     "id": "petri-c-q4",
+     "enonce": "Analyse par **réduction** d'un réseau de Petri : quelles propriétés les règles de réduction (place simple, transition simple, place implicite, absorption…) conservent-elles ?",
+     "choix": [
+      "Vivacité et bornitude",
+      "Le nombre exact de marquages accessibles",
+      "Les P-invariants numériques",
+      "Le graphe des marquages"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "On simplifie le réseau pour l'analyser, sans changer les propriétés « vivant et borné ». Le graphe des marquages, lui, change (moins de places).",
+     "notions": [
+      "Invariants",
+      "Propriétés des réseaux de Petri",
+      "Automates"
+     ],
+     "page": 7
+    },
+    {
+     "id": "petri-c-q5",
+     "enonce": "Que représente un nœud sans successeur dans le graphe des marquages ?",
+     "choix": [
+      "Un blocage (deadlock) : plus aucune transition n'est franchissable",
+      "Un marquage non accessible",
+      "Une place non bornée",
+      "Un T-invariant"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Ce blocage peut être voulu (fin d'une tâche finie) ou être une erreur de modèle (interblocage). Le graphe des marquages est l'outil d'analyse exhaustif, praticable si le réseau est borné et pas trop gros.",
+     "notions": [
+      "Invariants",
+      "Propriétés des réseaux de Petri",
+      "Automates",
+      "Règles de franchissement"
+     ],
+     "page": 7
+    },
+    {
+     "id": "petri-c-q6",
+     "enonce": "Places $P_1$, $P_2$ ; $W=\\begin{pmatrix}-1&1\\\\1&-1\\end{pmatrix}$ (deux transitions inverses l'une de l'autre). Lesquels sont des P-invariants ?",
+     "choix": [
+      "$y=(1,1)$ : $m(P_1)+m(P_2)$ constant",
+      "$y=(2,2)$",
+      "$y=(1,-1)$",
+      "$y=(1,0)$"
+     ],
+     "reponses": [
+      0,
+      1
+     ],
+     "explication": "$y^{\\mathsf T}W=0$ : $-y_1+y_2=0$, donc $y_1=y_2$. Tout multiple de $(1,1)$ convient ; on retient en général le plus petit à coefficients positifs.\n$(1,-1)^{\\mathsf T}W=(-2,\\ 2)\\ne0$.",
+     "type": "multiple",
+     "notions": [
+      "Invariants"
+     ],
+     "page": 7
+    },
+    {
+     "id": "petri-c-q7",
+     "enonce": "Qu'est-ce qu'une transition **source** et quel est son effet typique ?",
+     "choix": [
+      "Une transition sans place d'entrée : toujours franchissable, elle peut rendre le réseau non borné",
+      "Une transition sans place de sortie, qui fait disparaître des jetons",
+      "La première transition franchie",
+      "Une transition validée par le marquage initial"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Elle modélise des arrivées extérieures (clients, pièces). Sans limitation, elle peut produire une infinité de jetons. La transition **puits** (sans sortie) modélise les départs.",
+     "notions": [
+      "Propriétés des réseaux de Petri",
+      "Règles de franchissement"
+     ],
+     "page": 8
+    },
+    {
+     "id": "petri-c-q8",
+     "enonce": "Comparaison automates / réseaux de Petri. Cochez les affirmations vraies.",
+     "choix": [
+      "Tout automate fini peut se représenter par un réseau de Petri ; la réciproque est fausse en général",
+      "Pour $n$ processus indépendants à 2 états, un Petri a $2n$ places tandis que l'automate global a $2^n$ états",
+      "Le graphe des marquages d'un réseau borné est un automate",
+      "Un automate est plus adapté que le Petri pour représenter du parallélisme"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "explication": "L'automate a un nœud par **état global** : explosion combinatoire avec le parallélisme. Le Petri décrit des états **locaux** (places) : plus compact.\nUn réseau non borné a une infinité de marquages : pas d'automate fini équivalent, d'où la réciproque fausse.",
+     "type": "multiple",
+     "notions": [
+      "Propriétés des réseaux de Petri",
+      "Automates",
+      "Modélisation par réseau de Petri"
+     ],
+     "page": 8
+    }
+   ]
+  },
+  {
+   "id": "petri-d",
+   "titre": "5.D — Automates, langages, composition",
+   "page": 7,
+   "notions": [
+    "Automates"
+   ],
+   "questions": [
+    {
+     "id": "petri-d-q1",
+     "enonce": "Automate $(Q,\\Sigma,\\varphi,q_0,Q_f)$ : que désigne $Q_f$ ?",
+     "choix": [
+      "L'ensemble des états marqués (finaux), dessinés en double cercle",
+      "L'ensemble des événements",
+      "La fonction de transition",
+      "L'état initial"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$Q$ : états ; $\\Sigma$ : alphabet (événements) ; $\\varphi$ : transition (éventuellement partielle) ; $q_0$ : état initial ; $Q_f$ : états marqués, par exemple « tâche terminée » ou « porte ouverte ».",
+     "notions": [
+      "Automates"
+     ],
+     "page": 7
+    },
+    {
+     "id": "petri-d-q2",
+     "enonce": "Un automate est **déterministe** si :",
+     "choix": [
+      "Il a un seul état initial et, depuis chaque état, un même événement mène au plus à un seul état",
+      "Il n'a pas de boucle",
+      "Tous ses états sont accessibles",
+      "Il a un seul état marqué"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Définition du cours (7.1.2). Non déterministe : plusieurs états initiaux, ou un même symbole avec plusieurs successeurs possibles, ou des transitions spontanées. Utile pour représenter des incertitudes de modélisation.",
+     "notions": [
+      "Automates"
+     ],
+     "page": 7
+    },
+    {
+     "id": "petri-d-q3",
+     "enonce": "Cochez les définitions correctes.",
+     "choix": [
+      "**Accessible** : chaque état peut être atteint depuis l'état initial",
+      "**Co-accessible** : depuis chaque état, on peut atteindre un état marqué",
+      "**Élagué** : accessible et co-accessible",
+      "Un état non co-accessible est sans conséquence pour le système"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "explication": "Un état non co-accessible est un piège : une fois dedans, la tâche ne peut plus être terminée (blocage ou livelock). C'est souvent le signe d'un système mal conçu.\nL'élagage retire la partie non accessible et la partie non co-accessible, dans un ordre quelconque.",
+     "type": "multiple",
+     "notions": [
+      "Automates"
+     ],
+     "page": 7
+    },
+    {
+     "id": "petri-d-q4",
+     "enonce": "Différence entre **deadlock** et **livelock** dans un automate :",
+     "choix": [
+      "Deadlock : plus aucune évolution possible hors d'un état marqué ; livelock : on peut encore évoluer, mais en tournant dans des états non marqués sans jamais en atteindre un",
+      "Ce sont deux noms de la même chose",
+      "Deadlock : boucle infinie ; livelock : arrêt",
+      "Le livelock ne concerne que les réseaux de Petri"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Dans les deux cas, les états concernés ne sont pas co-accessibles. Le livelock est plus sournois : le système « vit » mais n'aboutit jamais.",
+     "notions": [
+      "Automates"
+     ],
+     "page": 7
+    },
+    {
+     "id": "petri-d-q5",
+     "enonce": "Station de vélos à 2 bornes, 3 vélos en circulation au total. État : nombre de vélos à la station, $q\\in\\{0,1,2\\}$, initial et marqué : 2. Événements : $e$ (emprunt, possible si $q\\ge1$) et $r$ (retour, possible si une borne est libre). Dans quel état est-on après $e\\,e\\,r\\,e\\,r\\,r$ ?",
+     "choix": [
+      "2 (état marqué)",
+      "1",
+      "0",
+      "La séquence n'est pas lisible"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$2\\xrightarrow e1\\xrightarrow e0\\xrightarrow r1\\xrightarrow e0\\xrightarrow r1\\xrightarrow r2$. Chaque transition est définie (pas d'emprunt à 0, pas de retour à 2).\nLa séquence appartient au langage **marqué** puisqu'elle finit dans l'état marqué.",
+     "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='370' height='180' viewBox='0 0 370 180' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a36' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><path d='M77.7,83.2 Q125.0,65.0 172.3,83.2' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a36)'/><rect x='117.0' y='56.1' width='16' height='15' fill='#fff' opacity='0.85'/><text x='125.0' y='69.1' text-anchor='middle' font-size='13'>e</text><path d='M172.3,96.8 Q125.0,115.0 77.7,96.8' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a36)'/><rect x='117.0' y='105.9' width='16' height='15' fill='#fff' opacity='0.85'/><text x='125.0' y='118.9' text-anchor='middle' font-size='13'>r</text><path d='M207.7,83.2 Q255.0,65.0 302.3,83.2' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a36)'/><rect x='247.0' y='56.1' width='16' height='15' fill='#fff' opacity='0.85'/><text x='255.0' y='69.1' text-anchor='middle' font-size='13'>e</text><path d='M302.3,96.8 Q255.0,115.0 207.7,96.8' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a36)'/><rect x='247.0' y='105.9' width='16' height='15' fill='#fff' opacity='0.85'/><text x='255.0' y='118.9' text-anchor='middle' font-size='13'>r</text><circle cx='60' cy='90' r='19' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='60' cy='90' r='15' fill='none' stroke='#000' stroke-width='1.5'/><text x='60.0' y='94.0' text-anchor='middle' font-size='12'>2</text><line x1='15' y1='90' x2='40' y2='90' stroke='#000' stroke-width='1.6' marker-end='url(#a36)'/><circle cx='190' cy='90' r='19' fill='#fff' stroke='#000' stroke-width='2'/><text x='190.0' y='94.0' text-anchor='middle' font-size='12'>1</text><circle cx='320' cy='90' r='19' fill='#fff' stroke='#000' stroke-width='2'/><text x='320.0' y='94.0' text-anchor='middle' font-size='12'>0</text></svg>",
+     "legende": "État = nombre de vélos à la station ; double cercle = état marqué.",
+     "notions": [
+      "Automates"
+     ],
+     "page": 7
+    },
+    {
+     "id": "petri-d-q6",
+     "enonce": "Station de vélos à 2 bornes (état = vélos présents $q\\in\\{0,1,2\\}$, initial 2 ; $e$ : emprunt si $q\\ge1$ ; $r$ : retour si $q<2$). La séquence $e\\,r\\,r$ appartient-elle au langage généré ?",
+     "choix": [
+      "Non : après $e\\,r$ on est en $q=2$, la station est pleine et $r$ n'est pas défini",
+      "Oui, elle mène en 3",
+      "Oui, elle mène en 2",
+      "Oui, mais elle mène dans un état non marqué"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$2\\xrightarrow e1\\xrightarrow r2$, puis $\\varphi(2,r)$ n'est pas défini (fonction **partielle**). Le langage généré $L(A)$ ne contient que les suites lisibles depuis l'état initial.\nModélisation : l'usager doit attendre qu'une borne se libère ; si l'on voulait représenter cette attente, il faudrait un état supplémentaire.",
+     "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='370' height='180' viewBox='0 0 370 180' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a37' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><path d='M77.7,83.2 Q125.0,65.0 172.3,83.2' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a37)'/><rect x='117.0' y='56.1' width='16' height='15' fill='#fff' opacity='0.85'/><text x='125.0' y='69.1' text-anchor='middle' font-size='13'>e</text><path d='M172.3,96.8 Q125.0,115.0 77.7,96.8' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a37)'/><rect x='117.0' y='105.9' width='16' height='15' fill='#fff' opacity='0.85'/><text x='125.0' y='118.9' text-anchor='middle' font-size='13'>r</text><path d='M207.7,83.2 Q255.0,65.0 302.3,83.2' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a37)'/><rect x='247.0' y='56.1' width='16' height='15' fill='#fff' opacity='0.85'/><text x='255.0' y='69.1' text-anchor='middle' font-size='13'>e</text><path d='M302.3,96.8 Q255.0,115.0 207.7,96.8' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a37)'/><rect x='247.0' y='105.9' width='16' height='15' fill='#fff' opacity='0.85'/><text x='255.0' y='118.9' text-anchor='middle' font-size='13'>r</text><circle cx='60' cy='90' r='19' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='60' cy='90' r='15' fill='none' stroke='#000' stroke-width='1.5'/><text x='60.0' y='94.0' text-anchor='middle' font-size='12'>2</text><line x1='15' y1='90' x2='40' y2='90' stroke='#000' stroke-width='1.6' marker-end='url(#a37)'/><circle cx='190' cy='90' r='19' fill='#fff' stroke='#000' stroke-width='2'/><text x='190.0' y='94.0' text-anchor='middle' font-size='12'>1</text><circle cx='320' cy='90' r='19' fill='#fff' stroke='#000' stroke-width='2'/><text x='320.0' y='94.0' text-anchor='middle' font-size='12'>0</text></svg>",
+     "legende": "État = nombre de vélos à la station ; double cercle = état marqué.",
+     "notions": [
+      "Langages",
+      "Automates"
+     ],
+     "page": 8
+    },
+    {
+     "id": "petri-d-q7",
+     "enonce": "Automate de **Moore** et automate de **Mealy** :",
+     "choix": [
+      "Moore : la sortie dépend de l'état seul ; Mealy : la sortie dépend de l'état et de l'événement reçu (étiquettes « entrée / sortie »)",
+      "Moore : la sortie dépend de l'événement ; Mealy : de l'état",
+      "Ce sont des automates non déterministes",
+      "Seul Mealy a des états marqués"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Moore : la sortie est émise à l'entrée dans l'état (écrite près de l'état). Mealy : la sortie est émise pendant la transition $e_i/e_o$.",
+     "notions": [
+      "Automates"
+     ],
+     "page": 7
+    },
+    {
+     "id": "petri-d-q8",
+     "enonce": "Digicode à deux touches qui ouvre pour toute suite se terminant par **1011**. États = préfixes reconnus : $q_0=\\varepsilon$, $q_1=1$, $q_2=10$, $q_3=101$, $q_4=1011$ (marqué). Cochez les transitions correctes.",
+     "choix": [
+      "$q_3\\xrightarrow{0}q_2$",
+      "$q_4\\xrightarrow{1}q_1$",
+      "$q_4\\xrightarrow{0}q_2$",
+      "$q_2\\xrightarrow{0}q_0$",
+      "$q_3\\xrightarrow{0}q_0$",
+      "$q_1\\xrightarrow{1}q_0$"
+     ],
+     "reponses": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "explication": "Règle : aller vers le **plus long suffixe** de la saisie qui est encore un préfixe de 1011.\n• $q_3$, touche 0 : « 1010 », suffixe « 10 » $\\Rightarrow q_2$ (pas $q_0$ : le « 10 » final peut commencer le code).\n• $q_4$, touche 1 : « 10111 », seul « 1 » convient $\\Rightarrow q_1$.\n• $q_4$, touche 0 : « 10110 », suffixe « 10 » $\\Rightarrow q_2$.\n• $q_2$, touche 0 : « 100 », aucun suffixe ne commence par 1 $\\Rightarrow q_0$.\n• $q_1$, touche 1 : « 11 », suffixe « 1 » $\\Rightarrow q_1$ (boucle), pas $q_0$.",
+     "type": "multiple",
+     "svg_explication": "<svg xmlns='http://www.w3.org/2000/svg' width='510' height='230' viewBox='0 0 510 230' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a38' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><path d='M42,93 C24,52 76,52 58,93' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a38)'/><text x='50.0' y='58.0' text-anchor='middle' font-size='13'>0</text><path d='M69.0,110.0 Q100.0,110.0 131.0,110.0' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a38)'/><rect x='92.0' y='110.0' width='16' height='15' fill='#fff' opacity='0.85'/><text x='100.0' y='123.0' text-anchor='middle' font-size='13'>1</text><path d='M142,93 C124,52 176,52 158,93' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a38)'/><text x='150.0' y='58.0' text-anchor='middle' font-size='13'>1</text><path d='M169.0,110.0 Q200.0,110.0 231.0,110.0' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a38)'/><rect x='192.0' y='110.0' width='16' height='15' fill='#fff' opacity='0.85'/><text x='200.0' y='123.0' text-anchor='middle' font-size='13'>0</text><path d='M233.0,118.5 Q150.0,160.0 67.0,118.5' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a38)'/><rect x='142.0' y='139.2' width='16' height='15' fill='#fff' opacity='0.85'/><text x='150.0' y='152.2' text-anchor='middle' font-size='13'>0</text><path d='M269.0,110.0 Q300.0,110.0 331.0,110.0' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a38)'/><rect x='292.0' y='110.0' width='16' height='15' fill='#fff' opacity='0.85'/><text x='300.0' y='123.0' text-anchor='middle' font-size='13'>1</text><path d='M335.2,121.9 Q300.0,150.0 264.8,121.9' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a38)'/><rect x='292.0' y='135.9' width='16' height='15' fill='#fff' opacity='0.85'/><text x='300.0' y='148.9' text-anchor='middle' font-size='13'>0</text><path d='M369.0,110.0 Q400.0,110.0 431.0,110.0' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a38)'/><rect x='392.0' y='110.0' width='16' height='15' fill='#fff' opacity='0.85'/><text x='400.0' y='123.0' text-anchor='middle' font-size='13'>1</text><path d='M432.8,102.0 Q300.0,40.0 167.2,102.0' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a38)'/><rect x='292.0' y='53.0' width='16' height='15' fill='#fff' opacity='0.85'/><text x='300.0' y='66.0' text-anchor='middle' font-size='13'>1</text><path d='M434.4,120.9 Q350.0,180.0 265.6,120.9' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a38)'/><rect x='342.0' y='150.4' width='16' height='15' fill='#fff' opacity='0.85'/><text x='350.0' y='163.4' text-anchor='middle' font-size='13'>0</text><circle cx='50' cy='110' r='19' fill='#fff' stroke='#000' stroke-width='2'/><text x='50.0' y='114.0' text-anchor='middle' font-size='12'>ε</text><line x1='5' y1='110' x2='30' y2='110' stroke='#000' stroke-width='1.6' marker-end='url(#a38)'/><circle cx='150' cy='110' r='19' fill='#fff' stroke='#000' stroke-width='2'/><text x='150.0' y='114.0' text-anchor='middle' font-size='12'>1</text><circle cx='250' cy='110' r='19' fill='#fff' stroke='#000' stroke-width='2'/><text x='250.0' y='114.0' text-anchor='middle' font-size='12'>10</text><circle cx='350' cy='110' r='19' fill='#fff' stroke='#000' stroke-width='2'/><text x='350.0' y='114.0' text-anchor='middle' font-size='12'>101</text><circle cx='450' cy='110' r='19' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='450' cy='110' r='15' fill='none' stroke='#000' stroke-width='1.5'/><text x='450.0' y='114.0' text-anchor='middle' font-size='10'>1011</text></svg>",
+     "notions": [
+      "Langages",
+      "Automate reconnaisseur"
+     ],
+     "page": 8
+    },
+    {
+     "id": "petri-d-q9",
+     "enonce": "Digicode qui ouvre pour toute suite se terminant par 1011 (états = préfixes reconnus $\\varepsilon,1,10,101,1011$). On tape 1011011. La porte est-elle ouverte à la fin ?",
+     "choix": [
+      "Oui : on termine dans l'état 1011",
+      "Non : on termine dans l'état 101",
+      "Non : on termine dans l'état $\\varepsilon$",
+      "Oui, mais seulement si l'automate repart de $\\varepsilon$ après la première ouverture"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$\\varepsilon\\xrightarrow1(1)\\xrightarrow0(10)\\xrightarrow1(101)\\xrightarrow1(1011)\\xrightarrow0(10)\\xrightarrow1(101)\\xrightarrow1(1011)$.\nLes deux occurrences de 1011 se **chevauchent** (le « 10 » de 1011**0** est réutilisé). Un automate qui repartirait de $\\varepsilon$ après chaque ouverture lirait « 011 » et ne rouvrirait pas : c'est l'erreur que la règle du plus long suffixe évite.",
+     "svg_explication": "<svg xmlns='http://www.w3.org/2000/svg' width='510' height='230' viewBox='0 0 510 230' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a39' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><path d='M42,93 C24,52 76,52 58,93' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a39)'/><text x='50.0' y='58.0' text-anchor='middle' font-size='13'>0</text><path d='M69.0,110.0 Q100.0,110.0 131.0,110.0' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a39)'/><rect x='92.0' y='110.0' width='16' height='15' fill='#fff' opacity='0.85'/><text x='100.0' y='123.0' text-anchor='middle' font-size='13'>1</text><path d='M142,93 C124,52 176,52 158,93' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a39)'/><text x='150.0' y='58.0' text-anchor='middle' font-size='13'>1</text><path d='M169.0,110.0 Q200.0,110.0 231.0,110.0' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a39)'/><rect x='192.0' y='110.0' width='16' height='15' fill='#fff' opacity='0.85'/><text x='200.0' y='123.0' text-anchor='middle' font-size='13'>0</text><path d='M233.0,118.5 Q150.0,160.0 67.0,118.5' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a39)'/><rect x='142.0' y='139.2' width='16' height='15' fill='#fff' opacity='0.85'/><text x='150.0' y='152.2' text-anchor='middle' font-size='13'>0</text><path d='M269.0,110.0 Q300.0,110.0 331.0,110.0' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a39)'/><rect x='292.0' y='110.0' width='16' height='15' fill='#fff' opacity='0.85'/><text x='300.0' y='123.0' text-anchor='middle' font-size='13'>1</text><path d='M335.2,121.9 Q300.0,150.0 264.8,121.9' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a39)'/><rect x='292.0' y='135.9' width='16' height='15' fill='#fff' opacity='0.85'/><text x='300.0' y='148.9' text-anchor='middle' font-size='13'>0</text><path d='M369.0,110.0 Q400.0,110.0 431.0,110.0' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a39)'/><rect x='392.0' y='110.0' width='16' height='15' fill='#fff' opacity='0.85'/><text x='400.0' y='123.0' text-anchor='middle' font-size='13'>1</text><path d='M432.8,102.0 Q300.0,40.0 167.2,102.0' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a39)'/><rect x='292.0' y='53.0' width='16' height='15' fill='#fff' opacity='0.85'/><text x='300.0' y='66.0' text-anchor='middle' font-size='13'>1</text><path d='M434.4,120.9 Q350.0,180.0 265.6,120.9' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a39)'/><rect x='342.0' y='150.4' width='16' height='15' fill='#fff' opacity='0.85'/><text x='350.0' y='163.4' text-anchor='middle' font-size='13'>0</text><circle cx='50' cy='110' r='19' fill='#fff' stroke='#000' stroke-width='2'/><text x='50.0' y='114.0' text-anchor='middle' font-size='12'>ε</text><line x1='5' y1='110' x2='30' y2='110' stroke='#000' stroke-width='1.6' marker-end='url(#a39)'/><circle cx='150' cy='110' r='19' fill='#fff' stroke='#000' stroke-width='2'/><text x='150.0' y='114.0' text-anchor='middle' font-size='12'>1</text><circle cx='250' cy='110' r='19' fill='#fff' stroke='#000' stroke-width='2'/><text x='250.0' y='114.0' text-anchor='middle' font-size='12'>10</text><circle cx='350' cy='110' r='19' fill='#fff' stroke='#000' stroke-width='2'/><text x='350.0' y='114.0' text-anchor='middle' font-size='12'>101</text><circle cx='450' cy='110' r='19' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='450' cy='110' r='15' fill='none' stroke='#000' stroke-width='1.5'/><text x='450.0' y='114.0' text-anchor='middle' font-size='10'>1011</text></svg>",
+     "notions": [
+      "Langages",
+      "Automate reconnaisseur",
+      "Automates"
+     ],
+     "page": 8
+    },
+    {
+     "id": "petri-d-q10",
+     "enonce": "Quel est le langage marqué $L_m$ d'un digicode à touches 0/1 qui ouvre pour toute suite se terminant par 1011 ?",
+     "choix": [
+      "$\\{0,1\\}^*\\,1011$ : tous les mots finissant par 1011",
+      "$\\{1011\\}$",
+      "$\\{1011\\}^*$",
+      "$\\{0,1\\}^*$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$\\Sigma^*$ désigne tous les mots finis sur $\\Sigma$ ; concaténé avec 1011, on obtient tout mot finissant par 1011.\n$\\{1011\\}^*$ (étoile de Kleene) ne contient que $\\varepsilon$, 1011, 10111011… Le langage **généré** $L$ est ici $\\{0,1\\}^*$ (toute suite est lisible).",
+     "notions": [
+      "Langages",
+      "Automate reconnaisseur"
+     ],
+     "page": 8
+    },
+    {
+     "id": "petri-d-q11",
+     "enonce": "Soit $L=\\{ab\\}$ sur $\\Sigma=\\{a,b\\}$. Cochez les affirmations vraies.",
+     "choix": [
+      "$\\bar L=\\{\\varepsilon,a,ab\\}$ (fermeture par préfixe)",
+      "$L^*=\\{\\varepsilon,ab,abab,ababab,\\dots\\}$",
+      "$ba\\in L^*$",
+      "$\\varepsilon\\in L^*$"
+     ],
+     "reponses": [
+      0,
+      1,
+      3
+     ],
+     "explication": "La fermeture par préfixe ajoute tous les débuts de mots. L'étoile de Kleene concatène un nombre quelconque (y compris zéro) de mots de $L$ : $\\varepsilon$ en fait partie, $ba$ non.",
+     "type": "multiple",
+     "notions": [
+      "Langages"
+     ],
+     "page": 8
+    },
+    {
+     "id": "petri-d-q12",
+     "enonce": "$A_1$ sur $\\{a,b\\}$ : $q_0\\xrightarrow aq_1\\xrightarrow bq_0$. $A_2$ sur $\\{b,c\\}$ : $r_0\\xrightarrow br_1\\xrightarrow cr_0$. Dans la **composition parallèle** $A_1\\|A_2$ depuis $(q_0,r_0)$, quels mots sont possibles ?",
+     "choix": [
+      "$a\\,b\\,c$",
+      "$b$",
+      "$a\\,c$",
+      "$a\\,b\\,a\\,c$"
+     ],
+     "reponses": [
+      0,
+      3
+     ],
+     "explication": "En parallèle, les événements **communs** ($b$) sont synchronisés : les deux automates doivent l'accepter ensemble ; les événements privés ($a$ pour $A_1$, $c$ pour $A_2$) sont libres.\n• $abc$ : $a\\to(q_1,r_0)$, $b\\to(q_0,r_1)$, $c\\to(q_0,r_0)$ ✓.\n• $b$ seul : $q_0$ n'accepte pas $b$ ✗.\n• $ac$ : $r_0$ n'accepte pas $c$ ✗.\n• $abac$ : $\\dots\\to(q_0,r_1)\\xrightarrow a(q_1,r_1)\\xrightarrow c(q_1,r_0)$ ✓ (entrelacement).",
+     "type": "multiple",
+     "notions": [
+      "Composition d'automates"
+     ],
+     "page": 8
+    },
+    {
+     "id": "petri-d-q13",
+     "enonce": "$A_1$ sur $\\{a,b\\}$ : $q_0\\xrightarrow aq_1\\xrightarrow bq_0$. $A_2$ sur $\\{b,c\\}$ : $r_0\\xrightarrow br_1\\xrightarrow cr_0$. Que devient le **produit synchrone** $A_1\\times A_2$ depuis $(q_0,r_0)$ ?",
+     "choix": [
+      "Il est bloqué dès le départ : seul $b$ (commun) est autorisé, et $q_0$ ne l'accepte pas",
+      "Il accepte $abc$",
+      "Il est identique à la composition parallèle $A_1\\|A_2$",
+      "Il accepte $b$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Dans le produit synchrone, **seuls les événements communs** peuvent se produire, et simultanément dans les deux automates. Les événements privés ($a$, $c$) sont interdits.\nIci seul $b$ est commun, et il n'est pas défini en $q_0$ : la partie accessible du produit se réduit à $(q_0,r_0)$ sans transition. Dans la composition parallèle, au contraire, $a$ et $c$ sont libres et $abc$ est possible.",
+     "notions": [
+      "Composition d'automates"
+     ],
+     "page": 8
+    },
+    {
+     "id": "petri-d-q14",
+     "enonce": "$A_1$ **simule** $A_2$ signifie :",
+     "choix": [
+      "$A_1$ peut exécuter toute suite d'événements que $A_2$ exécute (relation entre états compatible avec les transitions)",
+      "$A_1$ et $A_2$ ont le même nombre d'états",
+      "$A_2$ peut exécuter tout ce qu'exécute $A_1$",
+      "$A_1$ et $A_2$ sont bisimilaires"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Simulation : chaque pas de $A_2$ peut être « suivi » par $A_1$ depuis un état en relation. Bisimulation : chacun simule l'autre via la même relation (et les états marqués se correspondent).\nDeux automates de tailles différentes peuvent être bisimilaires (un automate et sa version minimisée).",
+     "notions": [
+      "Composition d'automates"
+     ],
+     "page": 8
+    },
+    {
+     "id": "petri-d-svg1",
+     "enonce": "Cochez les affirmations vraies sur l'automate ci-dessous (état initial $q_0$, état marqué $q_2$).",
+     "choix": [
+      "$q_3$ n'est pas accessible",
+      "$q_4$ n'est pas co-accessible (on y tourne sans fin : livelock)",
+      "L'automate élagué a 3 états : $q_0$, $q_1$, $q_2$",
+      "L'automate n'est pas déterministe"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "explication": "• Aucune flèche n'arrive en $q_3$ : non accessible (supprimé à l'élagage, même s'il mène à $q_2$).\n• Depuis $q_4$, seule la boucle $c$ est possible : on n'atteint jamais $q_2$, état non co-accessible ; y entrer (par $b$ depuis $q_1$) est un piège.\n• Il reste $q_0,q_1,q_2$.\n• Un seul état initial et, depuis chaque état, des étiquettes toutes différentes : l'automate **est** déterministe.",
+     "type": "multiple",
+     "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='500' height='300' viewBox='0 0 500 300' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a42' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><path d='M79.0,80.0 Q125.0,80.0 171.0,80.0' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a42)'/><rect x='117.0' y='80.0' width='16' height='15' fill='#fff' opacity='0.85'/><text x='125.0' y='93.0' text-anchor='middle' font-size='13'>a</text><path d='M209.0,80.0 Q255.0,80.0 301.0,80.0' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a42)'/><rect x='247.0' y='80.0' width='16' height='15' fill='#fff' opacity='0.85'/><text x='255.0' y='93.0' text-anchor='middle' font-size='13'>a</text><path d='M302.7,72.0 Q190.0,20.0 77.3,72.0' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a42)'/><rect x='182.0' y='28.0' width='16' height='15' fill='#fff' opacity='0.85'/><text x='190.0' y='41.0' text-anchor='middle' font-size='13'>b</text><path d='M190.0,99.0 Q190.0,140.0 190.0,181.0' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a42)'/><rect x='173.0' y='131.0' width='16' height='15' fill='#fff' opacity='0.85'/><text x='181.0' y='144.0' text-anchor='middle' font-size='13'>b</text><path d='M182,217 C164,258 216,258 198,217' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a42)'/><text x='190.0' y='264.0' text-anchor='middle' font-size='13'>c</text><path d='M431.0,80.0 Q385.0,80.0 339.0,80.0' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a42)'/><rect x='377.0' y='62.0' width='16' height='15' fill='#fff' opacity='0.85'/><text x='385.0' y='75.0' text-anchor='middle' font-size='13'>a</text><circle cx='60' cy='80' r='19' fill='#fff' stroke='#000' stroke-width='2'/><text x='60.0' y='84.0' text-anchor='middle' font-size='12'>q₀</text><line x1='15' y1='80' x2='40' y2='80' stroke='#000' stroke-width='1.6' marker-end='url(#a42)'/><circle cx='190' cy='80' r='19' fill='#fff' stroke='#000' stroke-width='2'/><text x='190.0' y='84.0' text-anchor='middle' font-size='12'>q₁</text><circle cx='320' cy='80' r='19' fill='#fff' stroke='#000' stroke-width='2'/><circle cx='320' cy='80' r='15' fill='none' stroke='#000' stroke-width='1.5'/><text x='320.0' y='84.0' text-anchor='middle' font-size='12'>q₂</text><circle cx='450' cy='80' r='19' fill='#fff' stroke='#000' stroke-width='2'/><text x='450.0' y='84.0' text-anchor='middle' font-size='12'>q₃</text><circle cx='190' cy='200' r='19' fill='#fff' stroke='#000' stroke-width='2'/><text x='190.0' y='204.0' text-anchor='middle' font-size='12'>q₄</text></svg>",
+     "notions": [
+      "Automates"
+     ],
+     "page": 7
+    }
+   ]
+  }
+ ]
+}

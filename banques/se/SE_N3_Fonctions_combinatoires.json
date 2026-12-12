@@ -1,0 +1,307 @@
+{
+ "format": "qcm-v1",
+ "matiere": "Systèmes électroniques",
+ "titre": "N3 — Fonctions combinatoires usuelles, retards et aléas",
+ "fiche": "banques/se/Fiches_SE.pdf",
+ "chapitres": [
+  {
+   "id": "n3-cours",
+   "titre": "Questions de cours",
+   "questions": [
+    {
+     "id": "n3-c1",
+     "enonce": "Décodeur à $n$ entrées d'adresse et une entrée de validation EN. Que valent ses sorties ?",
+     "notions": [
+      "Décodeur"
+     ],
+     "page": 29,
+     "choix": [
+      "$2^n$ sorties ; seule celle dont le numéro est sur les entrées vaut EN, les autres valent 0",
+      "$n$ sorties qui recopient les entrées",
+      "$2^n$ sorties toutes égales à EN",
+      "Une seule sortie qui vaut l'entrée sélectionnée"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$Y_i=\\mathrm{EN}\\cdot m_i(A)$ où $m_i$ est le minterme numéro $i$ des entrées d'adresse. Si EN = 0, toutes les sorties sont à 0 : c'est ce qui permet la **mise en cascade** (un décodeur de poids forts valide un décodeur de poids faibles). La proposition D décrit un multiplexeur."
+    },
+    {
+     "id": "n3-c2",
+     "enonce": "Quel est le lien entre un décodeur et un **démultiplexeur** ?",
+     "notions": [
+      "Décodeur",
+      "Multiplexeur"
+     ],
+     "page": 29,
+     "choix": [
+      "C'est le même circuit : la donnée à aiguiller est appliquée sur EN",
+      "Le démultiplexeur est un décodeur sans entrée EN",
+      "Le démultiplexeur a $2^n$ entrées et une sortie",
+      "Aucun"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Le démultiplexeur aiguille une donnée $D$ vers la sortie choisie : $Y_i=D\\cdot m_i$. C'est exactement le décodeur avec $D$ sur EN. Le **multiplexeur** fait l'inverse : $2^n$ entrées, une sortie $S=\\sum_i m_i(\\mathrm{sel})A_i$."
+    },
+    {
+     "id": "n3-c3",
+     "enonce": "Additionneur complet (schéma). Que valent la somme $s_i$ et la retenue $r_i$ ?",
+     "image": "banques/se/img/n3-c3.svg",
+     "notions": [
+      "Additionneur"
+     ],
+     "page": 29,
+     "choix": [
+      "$s_i=a_i\\oplus b_i\\oplus r_{i-1}$ et $r_i=a_ib_i+r_{i-1}(a_i\\oplus b_i)$",
+      "$s_i=a_i+b_i+r_{i-1}$ et $r_i=a_ib_ir_{i-1}$",
+      "$s_i=a_i\\oplus b_i$ et $r_i=a_ib_i$",
+      "$s_i=a_ib_i$ et $r_i=a_i\\oplus b_i$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "La somme vaut 1 quand un nombre **impair** d'entrées vaut 1 : triple OU exclusif. La retenue vaut 1 quand au moins deux entrées valent 1 (fonction majorité) : $r_i=a_ib_i+a_ir_{i-1}+b_ir_{i-1}=a_ib_i+r_{i-1}(a_i\\oplus b_i)$, la seconde forme réutilisant le XOR déjà calculé. La proposition C est le **demi**-additionneur (sans retenue entrante)."
+    },
+    {
+     "id": "n3-c4",
+     "enonce": "Comment définit-on le **retard** d'un circuit combinatoire ?",
+     "notions": [
+      "Retards",
+      "Chemin critique"
+     ],
+     "page": 29,
+     "choix": [
+      "Le retard du plus long chemin (somme des retards des portes traversées), entrée → sortie",
+      "Le retard de la porte la plus lente",
+      "La moyenne des retards de toutes les portes",
+      "Le retard du chemin le plus court"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Modèle : circuit parfait + retard pur par porte ($t_{PLH}$, $t_{PHL}$ mesurés à 50 %). Le retard d'un chemin est la somme des retards traversés ; le circuit n'est stable qu'après le plus long : c'est le **chemin critique**. Il limite la fréquence d'horloge du système."
+    },
+    {
+     "id": "n3-c5",
+     "enonce": "Quelles affirmations sur les **aléas** sont vraies ?",
+     "notions": [
+      "Aléas"
+     ],
+     "page": 29,
+     "choix": [
+      "Un aléa statique : la sortie devait rester constante et change un nombre pair de fois",
+      "Un aléa dynamique : la sortie devait changer une fois et change un nombre impair de fois (≥ 3)",
+      "En logique synchrone, les bascules échantillonnent après stabilisation : les aléas sont filtrés",
+      "Un aléa signifie que la table de vérité est fausse"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "type": "multiple",
+     "explication": "Un aléa est une transition parasite due à des retards différents selon les chemins : la table de vérité est juste, c'est le **régime transitoire** qui est faux. En synchrone, on ne lit la sortie qu'au front suivant, après stabilisation : sans conséquence logique (mais une consommation inutile). Il est gênant en asynchrone : horloge, reset, entrée de bascule non synchronisée."
+    },
+    {
+     "id": "n3-c6",
+     "enonce": "Pourquoi un additionneur à **propagation de retenue** ($n$ cellules en chaîne) est-il lent ?",
+     "notions": [
+      "Additionneur",
+      "Retards"
+     ],
+     "page": 29,
+     "choix": [
+      "La retenue doit traverser toutes les cellules : le retard croît proportionnellement à $n$",
+      "Parce que chaque cellule contient une bascule",
+      "Parce que le XOR est la porte la plus lente",
+      "Il n'est pas lent : toutes les cellules travaillent en parallèle"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Chaque cellule attend la retenue de la précédente : environ 2 couches de portes par bit, soit $\\approx2n$ couches. Les circuits itératifs sont simples (cellules identiques) mais leur retard est linéaire en $n$ ; on les accélère par anticipation de retenue (*carry look-ahead*)."
+    }
+   ]
+  },
+  {
+   "id": "n3-exos",
+   "titre": "Exercices",
+   "questions": [
+    {
+     "id": "n3-e1",
+     "enonce": "Une horloge doit allumer une seule LED parmi 60. Combien de bits faut-il pour coder le numéro de la LED (0 à 59) ?",
+     "notions": [
+      "Codage",
+      "Décodeur"
+     ],
+     "page": 30,
+     "type": "numerique",
+     "reponse": 6,
+     "tolerance": 0,
+     "explication": "Il faut $2^N\\ge60$ : $2^5=32$ ne suffit pas, $2^6=64$ convient. **6 bits** (4 codes inutilisés)."
+    },
+    {
+     "id": "n3-e2",
+     "enonce": "On ne dispose que de décodeurs 3 → 8 avec entrée de validation EN. Combien en faut-il pour un décodeur 6 → 64 (schéma) ?",
+     "image": "banques/se/img/n3-e2.svg",
+     "notions": [
+      "Décodeur"
+     ],
+     "page": 30,
+     "type": "numerique",
+     "reponse": 9,
+     "tolerance": 0,
+     "explication": "Un premier décodeur reçoit les poids forts $A_5A_4A_3$ ; chacune de ses 8 sorties valide (EN) un décodeur qui reçoit les poids faibles $A_2A_1A_0$. Total : $1+8=9$ circuits, 64 sorties."
+    },
+    {
+     "id": "n3-e3",
+     "enonce": "Combien de décodeurs 2 → 4 avec validation faut-il pour réaliser un décodeur 4 → 16 ?",
+     "notions": [
+      "Décodeur"
+     ],
+     "page": 30,
+     "type": "numerique",
+     "reponse": 5,
+     "tolerance": 0,
+     "explication": "Même principe : un décodeur pour les 2 bits de poids fort, dont les 4 sorties valident 4 décodeurs pour les 2 bits de poids faible. $1+4=5$."
+    },
+    {
+     "id": "n3-e4",
+     "enonce": "Multiplexeur 4 → 1 (schéma). Les bits de sélection valent $s_1s_0=10$. Que vaut $S$ ?",
+     "image": "banques/se/img/n3-e4.svg",
+     "notions": [
+      "Multiplexeur"
+     ],
+     "page": 30,
+     "choix": [
+      "$A_2$",
+      "$A_1$",
+      "$A_0$",
+      "$A_2+A_1$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Le numéro binaire $s_1s_0=10_2=2$ sélectionne l'entrée $A_2$ : $S=\\sum_i m_i(s_1,s_0)A_i=\\bar s_1\\bar s_0A_0+\\bar s_1s_0A_1+s_1\\bar s_0A_2+s_1s_0A_3$, et seul $s_1\\bar s_0$ vaut 1."
+    },
+    {
+     "id": "n3-e5",
+     "enonce": "Combien de bits de sélection faut-il pour un multiplexeur à 32 entrées ?",
+     "notions": [
+      "Multiplexeur"
+     ],
+     "page": 30,
+     "type": "numerique",
+     "reponse": 5,
+     "tolerance": 0,
+     "explication": "$2^5=32$ : 5 bits de sélection."
+    },
+    {
+     "id": "n3-e6",
+     "enonce": "Additionneur complet avec $a_i=1$, $b_i=1$, $r_{i-1}=1$. Que valent $s_i$ et $r_i$ ?",
+     "image": "banques/se/img/n3-e6.svg",
+     "notions": [
+      "Additionneur"
+     ],
+     "page": 30,
+     "choix": [
+      "$s_i=1$, $r_i=1$",
+      "$s_i=0$, $r_i=1$",
+      "$s_i=1$, $r_i=0$",
+      "$s_i=0$, $r_i=0$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$1+1+1=3=11_2$ : somme 1, retenue 1. Avec les formules : $s_i=1\\oplus1\\oplus1=1$ ; $r_i=1\\cdot1+1\\cdot(1\\oplus1)=1$."
+    },
+    {
+     "id": "n3-e7",
+     "enonce": "Additionneur 4 bits à propagation de retenue. Chaque porte a un retard de 2 ns et chaque cellule ajoute environ 2 couches de portes sur le chemin de la retenue. Au bout de combien de temps (en ns) la dernière retenue $r_3$ est-elle stable ?",
+     "notions": [
+      "Retards",
+      "Additionneur"
+     ],
+     "page": 30,
+     "type": "numerique",
+     "reponse": 16,
+     "tolerance": 0,
+     "unite": "ns",
+     "explication": "Chemin critique : la retenue traverse les 4 cellules, 2 couches chacune : $4\\times2\\times2\\ \\mathrm{ns}=16$ ns. Pour 32 bits, ce serait 128 ns, d'où l'intérêt de l'anticipation de retenue."
+    },
+    {
+     "id": "n3-e8",
+     "enonce": "Circuit $F=AB+\\bar AC$ (schéma) avec $B=C=1$ ; l'inverseur a un retard $\\tau$, les autres portes sont idéales. Que se passe-t-il quand $A$ passe de 1 à 0 ?",
+     "image": "banques/se/img/n3-e8.svg",
+     "image_explication": "banques/se/img/n3-e8-corr.svg",
+     "notions": [
+      "Aléas"
+     ],
+     "page": 30,
+     "choix": [
+      "$F$ présente une impulsion parasite à 0 de durée $\\tau$ (aléa statique)",
+      "$F$ reste à 1 sans perturbation",
+      "$F$ passe définitivement à 0",
+      "$F$ oscille indéfiniment"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Logiquement $F=A+\\bar A=1$ en permanence. Mais quand $A$ tombe, $AB$ tombe **immédiatement** alors que $\\bar A$ ne monte qu'après $\\tau$ : pendant $\\tau$, les deux termes valent 0 et $F$ aussi. C'est un **aléa statique** (la sortie devait rester constante et change deux fois). Voir le chronogramme de la correction."
+    },
+    {
+     "id": "n3-e9",
+     "enonce": "Comment supprimer l'aléa statique de $F=AB+\\bar AC$ ?",
+     "notions": [
+      "Aléas"
+     ],
+     "page": 30,
+     "choix": [
+      "Ajouter le terme de consensus $BC$ : $F=AB+\\bar AC+BC$",
+      "Ajouter un inverseur sur $F$",
+      "Supprimer le terme $\\bar AC$",
+      "Remplacer le OU par un XOR"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Quand $B=C=1$, le terme $BC$ vaut 1 indépendamment de $A$ et maintient $F=1$ pendant la transition. La fonction logique est inchangée ($AB+\\bar AC+BC=AB+\\bar AC$ par le théorème du consensus), seul le transitoire est corrigé. En synchrone, on ne s'en soucie généralement pas."
+    },
+    {
+     "id": "n3-e10",
+     "enonce": "Comparateur 2 bits : $X=x_1x_0$, $Y=y_1y_0$. Quelle expression vaut 1 si et seulement si $X>Y$ ?",
+     "notions": [
+      "Comparateur"
+     ],
+     "page": 30,
+     "choix": [
+      "$x_1\\bar y_1+x_0\\bar y_0(x_1+\\bar y_1)$",
+      "$x_1\\bar y_1+x_0\\bar y_0$",
+      "$x_1y_1+x_0y_0$",
+      "$(x_1\\oplus y_1)(x_0\\oplus y_0)$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$X>Y$ si $x_1>y_1$ (terme $x_1\\bar y_1$), ou si $x_1=y_1$ et $x_0>y_0$ : $(x_1\\odot y_1)x_0\\bar y_0$. En développant $x_1\\odot y_1=x_1y_1+\\bar x_1\\bar y_1$ et en absorbant avec $x_1\\bar y_1$, on obtient $x_0\\bar y_0(x_1+\\bar y_1)$.\nLa proposition B est fausse : pour $X=01$, $Y=10$, elle donne 1 alors que $X<Y$."
+    },
+    {
+     "id": "n3-e11",
+     "enonce": "Circuit $F=AB+\\bar AC$ réalisé avec un inverseur (1 ns), deux ET (3 ns chacun) et un OU (4 ns). Retard du chemin critique (en ns) ?",
+     "notions": [
+      "Retards",
+      "Chemin critique"
+     ],
+     "page": 30,
+     "type": "numerique",
+     "reponse": 8,
+     "tolerance": 0,
+     "unite": "ns",
+     "explication": "Chemins : $A\\to$ ET $\\to$ OU : $3+4=7$ ns ; $A\\to$ NON $\\to$ ET $\\to$ OU : $1+3+4=8$ ns ; $B$ ou $C\\to$ ET $\\to$ OU : 7 ns. Le plus long : **8 ns**. C'est aussi cette différence de 1 ns entre les deux chemins issus de $A$ qui crée l'aléa."
+    }
+   ]
+  }
+ ]
+}

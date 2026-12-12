@@ -1,0 +1,248 @@
+{
+ "format": "qcm-catalogue-v1",
+ "matieres": [
+  {
+   "nom": "Systèmes électroniques",
+   "description": "AOP, filtres, diodes, MOSFET, numérisation, logique combinatoire et séquentielle, machines d'état, VHDL, composants.",
+   "fichiers": [
+    {
+     "fichier": "SE_A1_Quadripoles_sources.json",
+     "chemin": "banques/se/SE_A1_Quadripoles_sources.json",
+     "titre": "A1 — Quadripôles, impédances, sources commandées",
+     "questions": 21,
+     "version": "1e6b511eda"
+    },
+    {
+     "fichier": "SE_A2_AOP_lineaire.json",
+     "chemin": "banques/se/SE_A2_AOP_lineaire.json",
+     "titre": "A2 — AOP idéal en régime linéaire",
+     "questions": 21,
+     "version": "b5bfe88398"
+    },
+    {
+     "fichier": "SE_A3_Filtres_actifs.json",
+     "chemin": "banques/se/SE_A3_Filtres_actifs.json",
+     "titre": "A3 — Filtres actifs à AOP",
+     "questions": 20,
+     "version": "1b971f5348"
+    },
+    {
+     "fichier": "SE_A4_Comparateurs_trigger.json",
+     "chemin": "banques/se/SE_A4_Comparateurs_trigger.json",
+     "titre": "A4 — AOP en saturation : comparateurs et trigger de Schmitt",
+     "questions": 14,
+     "version": "464ed29cb7"
+    },
+    {
+     "fichier": "SE_A5_Diode_redressement.json",
+     "chemin": "banques/se/SE_A5_Diode_redressement.json",
+     "titre": "A5 — La diode et le redressement",
+     "questions": 16,
+     "version": "38ca6d20ae"
+    },
+    {
+     "fichier": "SE_A6_MOSFET.json",
+     "chemin": "banques/se/SE_A6_MOSFET.json",
+     "titre": "A6 — Le transistor MOSFET",
+     "questions": 18,
+     "version": "076fa0b25e"
+    },
+    {
+     "fichier": "SE_N1_Numerisation_CAN.json",
+     "chemin": "banques/se/SE_N1_Numerisation_CAN.json",
+     "titre": "N1 — Numérisation : codage et conversion analogique-numérique",
+     "questions": 24,
+     "version": "f04426b30c"
+    },
+    {
+     "fichier": "SE_N2_Boole_portes.json",
+     "chemin": "banques/se/SE_N2_Boole_portes.json",
+     "titre": "N2 — Algèbre de Boole, portes logiques et synthèse combinatoire",
+     "questions": 18,
+     "version": "de5c908a89"
+    },
+    {
+     "fichier": "SE_N3_Fonctions_combinatoires.json",
+     "chemin": "banques/se/SE_N3_Fonctions_combinatoires.json",
+     "titre": "N3 — Fonctions combinatoires usuelles, retards et aléas",
+     "questions": 17,
+     "version": "970e514b85"
+    },
+    {
+     "fichier": "SE_N4_Sequentiel_bascules.json",
+     "chemin": "banques/se/SE_N4_Sequentiel_bascules.json",
+     "titre": "N4 — Logique séquentielle : bascules, registres, compteurs",
+     "questions": 17,
+     "version": "eaae0bb3c8"
+    },
+    {
+     "fichier": "SE_N5_Contraintes_temporelles.json",
+     "chemin": "banques/se/SE_N5_Contraintes_temporelles.json",
+     "titre": "N5 — Contraintes temporelles, métastabilité et resynchronisation",
+     "questions": 15,
+     "version": "e9b08fef3a"
+    },
+    {
+     "fichier": "SE_N6_Machines_etat.json",
+     "chemin": "banques/se/SE_N6_Machines_etat.json",
+     "titre": "N6 — Machines d'état (Moore et Mealy)",
+     "questions": 16,
+     "version": "2abe812d35"
+    },
+    {
+     "fichier": "SE_N7_VHDL.json",
+     "chemin": "banques/se/SE_N7_VHDL.json",
+     "titre": "N7 — Décrire du matériel en VHDL",
+     "questions": 18,
+     "version": "1702336198"
+    },
+    {
+     "fichier": "SE_N8_Composants_numeriques.json",
+     "chemin": "banques/se/SE_N8_Composants_numeriques.json",
+     "titre": "N8 — Composants numériques : microcontrôleurs, FPGA, ASIC, processeurs",
+     "questions": 15,
+     "version": "47d240a3b9"
+    }
+   ],
+   "ressources": [
+    "banques/se/Fiches_SE.pdf",
+    "banques/se/img/a1-c1.svg",
+    "banques/se/img/a1-e2.svg",
+    "banques/se/img/a1-e6.svg",
+    "banques/se/img/a1-e8.svg",
+    "banques/se/img/a1-e9.svg",
+    "banques/se/img/a2-c1.svg",
+    "banques/se/img/a2-c6.svg",
+    "banques/se/img/a2-c7.svg",
+    "banques/se/img/a2-e1.svg",
+    "banques/se/img/a2-e10.svg",
+    "banques/se/img/a2-e11.svg",
+    "banques/se/img/a2-e12.svg",
+    "banques/se/img/a2-e2.svg",
+    "banques/se/img/a2-e3.svg",
+    "banques/se/img/a2-e4.svg",
+    "banques/se/img/a2-e5.svg",
+    "banques/se/img/a2-e6.svg",
+    "banques/se/img/a2-e7.svg",
+    "banques/se/img/a2-e8.svg",
+    "banques/se/img/a2-e9.svg",
+    "banques/se/img/a3-c1.svg",
+    "banques/se/img/a3-c6.svg",
+    "banques/se/img/a3-c7.svg",
+    "banques/se/img/a3-e11.svg",
+    "banques/se/img/a3-e2.svg",
+    "banques/se/img/a3-e3.svg",
+    "banques/se/img/a3-e4.svg",
+    "banques/se/img/a3-e5.svg",
+    "banques/se/img/a3-e8.svg",
+    "banques/se/img/a3-e9.svg",
+    "banques/se/img/a4-c3.svg",
+    "banques/se/img/a4-c4.svg",
+    "banques/se/img/a4-c5.svg",
+    "banques/se/img/a4-e1.svg",
+    "banques/se/img/a4-e2.svg",
+    "banques/se/img/a4-e3.svg",
+    "banques/se/img/a4-e4.svg",
+    "banques/se/img/a4-e5.svg",
+    "banques/se/img/a4-e7.svg",
+    "banques/se/img/a5-c1.svg",
+    "banques/se/img/a5-c5.svg",
+    "banques/se/img/a5-e1.svg",
+    "banques/se/img/a5-e2.svg",
+    "banques/se/img/a5-e5.svg",
+    "banques/se/img/a5-e6.svg",
+    "banques/se/img/a5-e7.svg",
+    "banques/se/img/a5-e9.svg",
+    "banques/se/img/a6-c1.svg",
+    "banques/se/img/a6-c5.svg",
+    "banques/se/img/a6-c6.svg",
+    "banques/se/img/a6-e10.svg",
+    "banques/se/img/a6-e11.svg",
+    "banques/se/img/a6-e2.svg",
+    "banques/se/img/a6-e4.svg",
+    "banques/se/img/a6-e7.svg",
+    "banques/se/img/a6-e8.svg",
+    "banques/se/img/n1-c4.svg",
+    "banques/se/img/n1-e10.svg",
+    "banques/se/img/n1-e11.svg",
+    "banques/se/img/n2-c1.svg",
+    "banques/se/img/n2-c5.svg",
+    "banques/se/img/n2-e5.svg",
+    "banques/se/img/n2-e6.svg",
+    "banques/se/img/n3-c3.svg",
+    "banques/se/img/n3-e2.svg",
+    "banques/se/img/n3-e4.svg",
+    "banques/se/img/n3-e6.svg",
+    "banques/se/img/n3-e8-corr.svg",
+    "banques/se/img/n3-e8.svg",
+    "banques/se/img/n4-c2.svg",
+    "banques/se/img/n4-c4.svg",
+    "banques/se/img/n4-e1.svg",
+    "banques/se/img/n4-e3-corr.svg",
+    "banques/se/img/n4-e3.svg",
+    "banques/se/img/n4-e6.svg",
+    "banques/se/img/n4-e7.svg",
+    "banques/se/img/n4-e9.svg",
+    "banques/se/img/n5-c2-corr.svg",
+    "banques/se/img/n5-c2.svg",
+    "banques/se/img/n5-c5.svg",
+    "banques/se/img/n5-c6-corr.svg",
+    "banques/se/img/n5-c6.svg",
+    "banques/se/img/n5-e6.svg",
+    "banques/se/img/n6-c1.svg",
+    "banques/se/img/n6-e3.svg",
+    "banques/se/img/n6-e4.svg",
+    "banques/se/img/n6-e5.svg",
+    "banques/se/img/n6-e6.svg",
+    "banques/se/img/n6-e7.svg",
+    "banques/se/img/n6-e8.svg",
+    "banques/se/img/n6-e9.svg",
+    "banques/se/img/n8-c6.svg",
+    "banques/se/img/n8-e3.svg"
+   ],
+   "fiche": "banques/se/Fiches_SE.pdf"
+  },
+  {
+   "nom": "Modélisation",
+   "description": "Représentation d'état, Laplace, Bode, temps discret, réseaux de Petri et automates.",
+   "fichiers": [
+    {
+     "fichier": "QCM_Modelisation_1_Representation_etat.json",
+     "chemin": "banques/modelisation/QCM_Modelisation_1_Representation_etat.json",
+     "titre": "Modélisation — 1. Représentation d'état",
+     "questions": 70,
+     "version": "2e7429cb86"
+    },
+    {
+     "fichier": "QCM_Modelisation_2_Laplace_transfert.json",
+     "chemin": "banques/modelisation/QCM_Modelisation_2_Laplace_transfert.json",
+     "titre": "Modélisation — 2. Laplace et fonction de transfert",
+     "questions": 45,
+     "version": "44accd7eb1"
+    },
+    {
+     "fichier": "QCM_Modelisation_3_Bode_reponses.json",
+     "chemin": "banques/modelisation/QCM_Modelisation_3_Bode_reponses.json",
+     "titre": "Modélisation — 3. Bode et réponses temporelles",
+     "questions": 43,
+     "version": "6c285e151c"
+    },
+    {
+     "fichier": "QCM_Modelisation_4_Temps_discret.json",
+     "chemin": "banques/modelisation/QCM_Modelisation_4_Temps_discret.json",
+     "titre": "Modélisation — 4. Temps discret et transformée en z",
+     "questions": 41,
+     "version": "2915cb0942"
+    },
+    {
+     "fichier": "QCM_Modelisation_5_Petri_automates.json",
+     "chemin": "banques/modelisation/QCM_Modelisation_5_Petri_automates.json",
+     "titre": "Modélisation — 5. Réseaux de Petri et automates",
+     "questions": 52,
+     "version": "3e6ad04fc2"
+    }
+   ],
+   "ressources": []
+  }
+ ]
+}

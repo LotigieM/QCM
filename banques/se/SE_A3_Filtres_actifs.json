@@ -1,0 +1,357 @@
+{
+ "format": "qcm-v1",
+ "matiere": "Systèmes électroniques",
+ "titre": "A3 — Filtres actifs à AOP",
+ "fiche": "banques/se/Fiches_SE.pdf",
+ "chapitres": [
+  {
+   "id": "a3-cours",
+   "titre": "Questions de cours",
+   "questions": [
+    {
+     "id": "a3-c1",
+     "enonce": "Quelle est la pente asymptotique du gain d'un filtre passe-bas d'ordre $n$ au-delà de sa coupure ?",
+     "image": "banques/se/img/a3-c1.svg",
+     "notions": [
+      "Ordre d'un filtre",
+      "Bode"
+     ],
+     "page": 9,
+     "choix": [
+      "$-20n$ dB/décade",
+      "$-6n$ dB/décade",
+      "$-20$ dB/décade quel que soit $n$",
+      "$-10n$ dB/décade"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Chaque pôle apporte $-20$ dB/décade (soit $-6$ dB/octave). Un ordre $n$ donne $-20n$ dB/décade : loin de la coupure, l'atténuation vaut environ $20n\\log(f/f_c)$ dB. Attention : $-6n$ dB, c'est **par octave** (fréquence doublée), pas par décade."
+    },
+    {
+     "id": "a3-c2",
+     "enonce": "Quelles affirmations sur le passe-bas de **Butterworth** d'ordre 2 sont vraies ?",
+     "notions": [
+      "Butterworth",
+      "Second ordre"
+     ],
+     "page": 9,
+     "choix": [
+      "$Q=1/\\sqrt2$ (amortissement $m=1/\\sqrt2$)",
+      "Le gain vaut $-3$ dB à $f_0$",
+      "C'est la réponse la plus plate dans la bande passante sans surtension",
+      "$Q=1/2$",
+      "Le gain vaut $+3$ dB à $f_0$ (résonance)"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "type": "multiple",
+     "explication": "Pour $H=\\frac{1}{s^2+s/Q+1}$, en $\\omega=\\omega_0$ ($s=j$) : $|H|=Q$. Avec $Q=1/\\sqrt2$, $|H(j\\omega_0)|=0{,}707$, soit $-3$ dB : $f_0$ est aussi la fréquence de coupure.\nC'est le plus grand $Q$ sans surtension : la réponse est **maximalement plate**. $Q=1/2$ correspond à deux pôles réels confondus (cas du Sallen-Key à composants égaux), plus « mou »."
+    },
+    {
+     "id": "a3-c3",
+     "enonce": "Une fonction de transfert s'écrit $H(j\\omega)=\\dfrac{H_0}{1+a_1\\,j\\omega+a_2\\,(j\\omega)^2}$. Comment identifier $\\omega_0$ et $Q$ ?",
+     "notions": [
+      "Forme canonique",
+      "Second ordre"
+     ],
+     "page": 9,
+     "choix": [
+      "$\\omega_0=\\dfrac{1}{\\sqrt{a_2}}$ et $Q=\\dfrac{1}{a_1\\omega_0}$",
+      "$\\omega_0=\\dfrac{1}{a_2}$ et $Q=a_1\\omega_0$",
+      "$\\omega_0=\\sqrt{a_2}$ et $Q=\\dfrac{a_1}{\\omega_0}$",
+      "$\\omega_0=\\dfrac{1}{a_1}$ et $Q=\\sqrt{a_2}$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Forme canonique : $1+\\frac{1}{Q}\\frac{j\\omega}{\\omega_0}+\\big(\\frac{j\\omega}{\\omega_0}\\big)^2$. Par identification $a_2=\\frac{1}{\\omega_0^2}$ et $a_1=\\frac{1}{Q\\omega_0}$, d'où $\\omega_0=1/\\sqrt{a_2}$ et $Q=\\frac{1}{a_1\\omega_0}=\\frac{\\sqrt{a_2}}{a_1}$.\nLe gain statique est $H(0)=H_0$. Notation des TD : $s^2+ds+1$ avec $d=1/Q=2m$."
+    },
+    {
+     "id": "a3-c4",
+     "enonce": "Pour vérifier une fonction de transfert de filtre, on regarde les limites $\\omega\\to0$ et $\\omega\\to\\infty$. Que deviennent les condensateurs ?",
+     "notions": [
+      "Méthode",
+      "Impédances complexes"
+     ],
+     "page": 9,
+     "choix": [
+      "$\\omega\\to0$ : circuits ouverts",
+      "$\\omega\\to\\infty$ : courts-circuits",
+      "$\\omega\\to0$ : courts-circuits",
+      "$\\omega\\to\\infty$ : circuits ouverts"
+     ],
+     "reponses": [
+      0,
+      1
+     ],
+     "type": "multiple",
+     "explication": "$Z_C=\\frac{1}{jC\\omega}$ : infinie en continu (le condensateur bloque, **circuit ouvert**) et nulle en haute fréquence (**court-circuit**). Pour une bobine $Z_L=jL\\omega$, c'est l'inverse.\nExemple : dans le Sallen-Key passe-bas, à $\\omega\\to0$ il ne reste que $R_1,R_2$ et le suiveur, gain 1 ; à $\\omega\\to\\infty$, $C_2$ court-circuite l'entrée + à la masse, gain 0."
+    },
+    {
+     "id": "a3-c5",
+     "enonce": "Pourquoi peut-on cascader un passe-haut actif et un passe-bas actif (à AOP) en **multipliant** simplement leurs fonctions de transfert ?",
+     "notions": [
+      "Mise en cascade",
+      "Impédance de sortie"
+     ],
+     "page": 9,
+     "choix": [
+      "Parce que la sortie d'un AOP idéal a une impédance nulle : le second étage ne charge pas le premier",
+      "Parce que les deux filtres ont la même fréquence de coupure",
+      "Parce que les filtres passifs se multiplient toujours",
+      "Parce que l'AOP a un gain infini"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Avec des filtres **passifs** (RC), le second étage tire du courant sur le premier et modifie sa fonction de transfert : on ne peut pas multiplier les $H$. Avec un AOP, la sortie de chaque étage est une source de tension parfaite ($Z_s=0$) : le premier étage n'est pas affecté par l'impédance d'entrée du second, donc $H=H_1H_2$."
+    },
+    {
+     "id": "a3-c6",
+     "enonce": "Filtre de Sallen-Key passe-bas à gain unité (schéma). Quel est son facteur de qualité quand $R_1=R_2$ et $C_1=C_2$ ?",
+     "image": "banques/se/img/a3-c6.svg",
+     "notions": [
+      "Sallen-Key"
+     ],
+     "page": 9,
+     "choix": [
+      "$Q=\\frac12$",
+      "$Q=\\frac{1}{\\sqrt2}$",
+      "$Q=1$",
+      "$Q=2$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$H(j\\omega)=\\dfrac{1}{1+j\\omega C_2(R_1+R_2)-\\omega^2R_1R_2C_1C_2}$, donc $\\omega_0=\\frac{1}{\\sqrt{R_1R_2C_1C_2}}$ et $\\frac1Q=\\omega_0C_2(R_1+R_2)$.\nAvec $R_1=R_2=R$, $C_1=C_2=C$ : $\\omega_0=\\frac{1}{RC}$ et $\\frac1Q=\\frac{1}{RC}\\,C\\,2R=2$, donc $Q=\\frac12$ (pôles doubles). Pour un Butterworth il faut $C_1=2C_2$."
+    },
+    {
+     "id": "a3-c7",
+     "enonce": "Dans le Sallen-Key passe-bas (schéma) avec $R_1=R_2$, on a $d=\\frac1Q=2\\sqrt{\\dfrac{C_2}{C_1}}$. Pour **augmenter** $Q$ (réponse plus « pointue »), il faut :",
+     "image": "banques/se/img/a3-c7.svg",
+     "notions": [
+      "Sallen-Key",
+      "Facteur de qualité"
+     ],
+     "page": 9,
+     "choix": [
+      "augmenter $C_1$ (vers la sortie) par rapport à $C_2$ (vers la masse)",
+      "augmenter $C_2$ par rapport à $C_1$",
+      "augmenter $R_1$ seulement",
+      "$Q$ ne dépend que des résistances"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$Q=\\frac12\\sqrt{\\frac{C_1}{C_2}}$ : il croît avec le rapport $C_1/C_2$. $C_1$, relié à la sortie, crée la réaction positive qui « relève » le gain autour de $f_0$. Les deux condensateurs ne jouent donc pas le même rôle : ne pas les échanger (le corrigé d'annale 2019 SG3 les inverse)."
+    },
+    {
+     "id": "a3-c8",
+     "enonce": "Passe-bande canonique $H=\\dfrac{A\\,s/Q}{s^2+s/Q+1}$ avec $s=j\\omega/\\omega_0$. Que valent la largeur de bande à $-3$ dB $\\Delta\\omega$ et le gain maximal ?",
+     "notions": [
+      "Passe-bande",
+      "Facteur de qualité"
+     ],
+     "page": 9,
+     "choix": [
+      "$\\Delta\\omega=\\omega_0/Q$ et $|H(j\\omega_0)|=A$",
+      "$\\Delta\\omega=Q\\omega_0$ et $|H(j\\omega_0)|=A$",
+      "$\\Delta\\omega=\\omega_0/Q$ et $|H(j\\omega_0)|=AQ$",
+      "$\\Delta\\omega=\\omega_0$ et $|H(j\\omega_0)|=1$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "En $s=j$ : $s^2+1=0$, il reste $H=\\frac{A\\,j/Q}{j/Q}=A$. La bande passante à $-3$ dB vaut $\\Delta\\omega=\\omega_0/Q$ : plus $Q$ est grand, plus le filtre est sélectif."
+    }
+   ]
+  },
+  {
+   "id": "a3-exos",
+   "titre": "Exercices",
+   "questions": [
+    {
+     "id": "a3-e1",
+     "enonce": "Un perturbateur à $f=1\\ \\mathrm{kHz}$ doit être atténué par un passe-bas d'ordre 2 de fréquence de coupure $f_c=125\\ \\mathrm{Hz}$. Atténuation approximative (asymptotique) en dB ?",
+     "notions": [
+      "Ordre d'un filtre",
+      "Bode"
+     ],
+     "page": 10,
+     "type": "numerique",
+     "reponse": 36.1,
+     "tolerance": 0.5,
+     "unite": "dB",
+     "explication": "Loin de la coupure, un ordre 2 atténue de $40\\log\\frac{f}{f_c}$ dB : $40\\log\\frac{1000}{125}=40\\log8=40\\times0{,}903\\approx36{,}1$ dB.\n(Trois octaves à $-12$ dB/octave donnent le même résultat.)"
+    },
+    {
+     "id": "a3-e2",
+     "enonce": "Passe-bas actif du premier ordre (schéma) : $R_1=10\\ \\mathrm{k\\Omega}$, $R_2=15\\ \\mathrm{k\\Omega}$, $C=10\\ \\mathrm{nF}$. Fréquence de coupure à $-3$ dB (en Hz) ?",
+     "image": "banques/se/img/a3-e2.svg",
+     "notions": [
+      "Premier ordre"
+     ],
+     "page": 10,
+     "type": "numerique",
+     "reponse": 1061,
+     "tolerance_rel": 0.02,
+     "unite": "Hz",
+     "explication": "Inverseur généralisé avec $Z_2=R_2\\parallel\\frac{1}{jC\\omega}$ : $H=-\\dfrac{R_2/R_1}{1+jR_2C\\omega}$.\nGain statique $-1{,}5$ ; coupure $f_c=\\dfrac{1}{2\\pi R_2C}=\\dfrac{1}{2\\pi\\times15\\cdot10^3\\times10^{-8}}\\approx1061$ Hz. $R_1$ ne fixe que le gain, pas la coupure."
+    },
+    {
+     "id": "a3-e3",
+     "enonce": "Sallen-Key passe-bas (schéma) avec $R_1=R_2=10\\ \\mathrm{k\\Omega}$ et $C_1=C_2=150\\ \\mathrm{nF}$. Fréquence propre $f_0$ (en Hz) ?",
+     "image": "banques/se/img/a3-e3.svg",
+     "notions": [
+      "Sallen-Key"
+     ],
+     "page": 10,
+     "type": "numerique",
+     "reponse": 106.1,
+     "tolerance_rel": 0.02,
+     "unite": "Hz",
+     "explication": "$f_0=\\dfrac{1}{2\\pi\\sqrt{R_1R_2C_1C_2}}=\\dfrac{1}{2\\pi RC}=\\dfrac{1}{2\\pi\\times10^4\\times1{,}5\\cdot10^{-7}}\\approx106$ Hz.\n(C'est le dimensionnement du TP pour viser 100 Hz avec une résistance E12 de 10 kΩ ; $Q=\\frac12$ ici.)"
+    },
+    {
+     "id": "a3-e4",
+     "enonce": "On veut un Sallen-Key passe-bas (schéma) de **Butterworth** ($d=\\sqrt2$) à $f_0=16\\ \\mathrm{kHz}$, avec $R_1=R_2=100\\ \\mathrm{k\\Omega}$. Sachant que $d=2\\sqrt{C_2/C_1}$, que vaut $C_2$ (en pF) ?",
+     "image": "banques/se/img/a3-e4.svg",
+     "notions": [
+      "Sallen-Key",
+      "Butterworth"
+     ],
+     "page": 10,
+     "type": "numerique",
+     "reponse": 70.3,
+     "tolerance_rel": 0.02,
+     "unite": "pF",
+     "explication": "$d=\\sqrt2\\Rightarrow\\sqrt{C_2/C_1}=\\frac{\\sqrt2}{2}\\Rightarrow C_1=2C_2$.\n$\\omega_0=\\frac{1}{R\\sqrt{C_1C_2}}\\Rightarrow\\sqrt{C_1C_2}=\\frac{1}{2\\pi\\times16\\cdot10^3\\times10^5}\\approx99{,}5$ pF. Or $\\sqrt{C_1C_2}=\\sqrt2\\,C_2$, donc $C_2\\approx70$ pF et $C_1\\approx140$ pF.\nLe corrigé officiel donne $C_1=70$ pF et $C_2=140$ pF : c'est inversé."
+    },
+    {
+     "id": "a3-e5",
+     "enonce": "Sallen-Key passe-bas (schéma) avec $R_1=R_2$ et $C_1=4C_2$. Facteur de qualité $Q$ ?",
+     "image": "banques/se/img/a3-e5.svg",
+     "notions": [
+      "Sallen-Key",
+      "Facteur de qualité"
+     ],
+     "page": 10,
+     "type": "numerique",
+     "reponse": 1,
+     "tolerance": 0.02,
+     "explication": "$d=2\\sqrt{C_2/C_1}=2\\sqrt{1/4}=1$, donc $Q=1/d=1$. Comme $Q>1/\\sqrt2$, la réponse présente une légère **surtension** près de $f_0$ ($|H(j\\omega_0)|=Q=1$, soit 0 dB au lieu de −3 dB)."
+    },
+    {
+     "id": "a3-e6",
+     "enonce": "Un filtre a pour fonction de transfert $H(j\\omega)=\\dfrac{2}{1+0{,}002\\,j\\omega-10^{-6}\\omega^2}$ ($\\omega$ en rad/s). Que valent le gain statique, $\\omega_0$ et $Q$ ?",
+     "notions": [
+      "Forme canonique"
+     ],
+     "page": 10,
+     "choix": [
+      "$H_0=2$, $\\omega_0=1000$ rad/s, $Q=0{,}5$",
+      "$H_0=2$, $\\omega_0=10^6$ rad/s, $Q=500$",
+      "$H_0=2$, $\\omega_0=1000$ rad/s, $Q=2$",
+      "$H_0=1$, $\\omega_0=1000$ rad/s, $Q=0{,}5$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$-10^{-6}\\omega^2=a_2(j\\omega)^2$ avec $a_2=10^{-6}$ : $\\omega_0=1/\\sqrt{a_2}=1000$ rad/s.\n$a_1=0{,}002=\\frac{1}{Q\\omega_0}\\Rightarrow Q=\\frac{1}{0{,}002\\times1000}=0{,}5$. Gain statique $H(0)=2$ (passe-bas)."
+    },
+    {
+     "id": "a3-e7",
+     "enonce": "Passe-bas de Butterworth d'ordre 2, $H=\\dfrac{1}{s^2+\\sqrt2\\,s+1}$ avec $s=j f/f_0$. Que vaut son gain en dB à $f=10f_0$ ?",
+     "notions": [
+      "Butterworth",
+      "Bode"
+     ],
+     "page": 10,
+     "type": "numerique",
+     "reponse": -40.0,
+     "tolerance": 0.3,
+     "unite": "dB",
+     "explication": "En $f=10f_0$ : $s=10j$, $s^2=-100$, donc $H=\\dfrac{1}{-99+10\\sqrt2\\,j}$ et $|H|=\\dfrac{1}{\\sqrt{99^2+200}}=\\dfrac{1}{\\sqrt{10\\,001}}\\approx0{,}0100$.\n$G=20\\log0{,}01=-40$ dB : une décade au-dessus de $f_0$, on retrouve exactement l'asymptote à $-40$ dB/décade (pas de surtension pour Butterworth)."
+    },
+    {
+     "id": "a3-e8",
+     "enonce": "Passe-bande obtenu en cascadant un passe-haut actif et un passe-bas actif du premier ordre (schéma), avec des condensateurs de 100 nF. Quelle résistance $R_{rh}$ (en kΩ) donne une coupure basse $f_b=20\\ \\mathrm{Hz}$ ?",
+     "image": "banques/se/img/a3-e8.svg",
+     "notions": [
+      "Passe-bande",
+      "Mise en cascade"
+     ],
+     "page": 10,
+     "type": "numerique",
+     "reponse": 79.6,
+     "tolerance_rel": 0.02,
+     "unite": "kΩ",
+     "explication": "Premier étage : inverseur avec $Z_1=R_{rh}+\\frac{1}{C_{rh}p}$, $Z_2=R_{fh}$ : $H_1=-\\dfrac{R_{fh}}{R_{rh}}\\dfrac{R_{rh}C_{rh}p}{1+R_{rh}C_{rh}p}$, passe-haut de coupure $\\frac{1}{2\\pi R_{rh}C_{rh}}$.\n$R_{rh}=\\dfrac{1}{2\\pi f_bC_{rh}}=\\dfrac{1}{2\\pi\\times20\\times10^{-7}}\\approx79{,}6\\ \\mathrm{k\\Omega}$ (et $R_{fh}=R_{rh}$ pour un gain 1). Les deux inverseurs en cascade donnent un gain $+1$ dans la bande."
+    },
+    {
+     "id": "a3-e9",
+     "enonce": "Même filtre passe-bande (coupure basse 20 Hz, coupure haute 20 kHz, gain 1 dans la bande). Gain en dB à $f=2\\ \\mathrm{Hz}$ ?",
+     "image": "banques/se/img/a3-e9.svg",
+     "notions": [
+      "Passe-bande",
+      "Bode"
+     ],
+     "page": 10,
+     "type": "numerique",
+     "reponse": -20.0,
+     "tolerance": 0.3,
+     "unite": "dB",
+     "explication": "À 2 Hz, le passe-bas est transparent ($f\\ll20$ kHz). Le passe-haut du premier ordre donne\n$$|H|=\\frac{f/f_b}{\\sqrt{1+(f/f_b)^2}}=\\frac{0{,}1}{\\sqrt{1{,}01}}\\approx0{,}0995\\ \\Rightarrow\\ G\\approx-20{,}0\\ \\mathrm{dB}$$\nUne décade sous la coupure : $-20$ dB (pente $+20$ dB/décade du premier ordre)."
+    },
+    {
+     "id": "a3-e10",
+     "enonce": "On doit atténuer d'au moins 50 dB un signal parasite à 1 kHz avec un passe-bas de coupure 100 Hz (en raisonnant sur les asymptotes). Quel ordre minimal faut-il ?",
+     "notions": [
+      "Ordre d'un filtre"
+     ],
+     "page": 10,
+     "type": "numerique",
+     "reponse": 3,
+     "tolerance": 0,
+     "explication": "Une décade au-dessus de la coupure, un ordre $n$ atténue de $20n$ dB. Il faut $20n\\ge50$, soit $n\\ge2{,}5$ : ordre **3** (60 dB). Un ordre 2 ne donne que 40 dB."
+    },
+    {
+     "id": "a3-e11",
+     "enonce": "Convertisseur d'impédance négative (schéma) : AOP idéal en régime linéaire, deux résistances $R_h$ égales. Quelle est l'impédance d'entrée $Z_e=e/i$ ?",
+     "image": "banques/se/img/a3-e11.svg",
+     "notions": [
+      "NIC"
+     ],
+     "page": 10,
+     "choix": [
+      "$Z_e=-R_g$",
+      "$Z_e=R_g$",
+      "$Z_e=R_g+R_h$",
+      "$Z_e=-R_h$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$V^-=V^+=e$ et pont diviseur sur la sortie : $e=v_s\\frac{R_g}{R_g+R_h}\\Rightarrow v_s=e\\big(1+\\frac{R_h}{R_g}\\big)$.\nCourant entrant par le haut : $i=\\dfrac{e-v_s}{R_h}=\\dfrac{-eR_h/R_g}{R_h}=-\\dfrac{e}{R_g}$, donc $Z_e=-R_g$.\nUne **résistance négative** fournit de l'énergie : branchée en série dans un circuit RLC, elle compense ses pertes (augmente $Q$), ou le fait osciller si elle les dépasse."
+    },
+    {
+     "id": "a3-e12",
+     "enonce": "Le NIC précédent ($-R_g$) est placé en série dans un circuit RLC série ($R_0=50\\ \\Omega$, $L_0=10\\ \\mathrm{mH}$, $C_0=100\\ \\mathrm{nF}$), avec $R_g=40\\ \\Omega$. La résistance totale est $R_0-R_g$ et $Q=\\dfrac{1}{R_0-R_g}\\sqrt{\\dfrac{L_0}{C_0}}$. Que vaut $Q$ ?",
+     "notions": [
+      "NIC",
+      "Facteur de qualité"
+     ],
+     "page": 10,
+     "type": "numerique",
+     "reponse": 31.6,
+     "tolerance_rel": 0.02,
+     "explication": "$\\sqrt{L_0/C_0}=\\sqrt{10^{-2}/10^{-7}}=\\sqrt{10^5}\\approx316\\ \\Omega$ et $R_0-R_g=10\\ \\Omega$ : $Q\\approx31{,}6$.\nSans NIC on aurait $Q=316/50\\approx6{,}3$ : la résistance négative a rendu le filtre 5 fois plus sélectif. Si $R_g>R_0$, la résistance totale devient négative et le circuit **oscille** (instable)."
+    }
+   ]
+  }
+ ]
+}

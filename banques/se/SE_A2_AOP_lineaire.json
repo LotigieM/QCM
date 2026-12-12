@@ -1,0 +1,387 @@
+{
+ "format": "qcm-v1",
+ "matiere": "Systèmes électroniques",
+ "titre": "A2 — AOP idéal en régime linéaire",
+ "fiche": "banques/se/Fiches_SE.pdf",
+ "chapitres": [
+  {
+   "id": "a2-cours",
+   "titre": "Questions de cours",
+   "questions": [
+    {
+     "id": "a2-c1",
+     "enonce": "Parmi les trois montages ci-dessous (AOP supposés idéaux), lesquels fonctionnent a priori en **régime linéaire** ?",
+     "image": "banques/se/img/a2-c1.svg",
+     "notions": [
+      "Régime de l'AOP"
+     ],
+     "page": 5,
+     "choix": [
+      "(1) seulement",
+      "(2) seulement",
+      "(1) et (2)",
+      "(3) seulement",
+      "(1), (2) et (3)"
+     ],
+     "reponses": [
+      0
+     ],
+     "melanger": false,
+     "explication": "On regarde **où revient la sortie** :\n- (1) : la sortie revient sur l'entrée **−** par une résistance : contre-réaction (réaction négative) $\\Rightarrow$ régime linéaire, $V^+=V^-$.\n- (2) : la sortie revient sur l'entrée **+** : réaction positive $\\Rightarrow$ saturation (c'est un trigger de Schmitt).\n- (3) : aucune rétroaction (boucle ouverte) $\\Rightarrow$ comparateur, saturation.\nOn choisit **toujours le régime d'abord** : écrire $V^+=V^-$ dans les cas (2) ou (3) donne un résultat faux."
+    },
+    {
+     "id": "a2-c2",
+     "enonce": "Quelles propriétés de l'AOP **idéal** sont vraies ?",
+     "notions": [
+      "AOP idéal"
+     ],
+     "page": 5,
+     "choix": [
+      "$i^+=i^-=0$ quel que soit le régime",
+      "Impédance de sortie nulle",
+      "$V^+=V^-$ quel que soit le régime",
+      "Gain en boucle ouverte $A_v$ infini",
+      "Sa sortie ne peut pas fournir de courant"
+     ],
+     "reponses": [
+      0,
+      1,
+      3
+     ],
+     "type": "multiple",
+     "explication": "AOP idéal : $A_v=\\infty$, $Z_e=\\infty$ donc $i^+=i^-=0$ (toujours), $Z_s=0$, bande passante illimitée.\n$V^+=V^-$ (« court-circuit virtuel ») n'est **vrai qu'en régime linéaire** : c'est la conséquence de $A_v=\\infty$ avec une sortie finie. En saturation, $v_s=\\pm V_{\\mathrm{sat}}$ et $V^+\\neq V^-$.\nLa sortie, au contraire, **fournit tout le courant nécessaire** (source de tension idéale) : c'est pour cela qu'on n'écrit jamais la loi des nœuds au nœud de sortie."
+    },
+    {
+     "id": "a2-c3",
+     "enonce": "Pourquoi ne faut-il **jamais** écrire la loi des nœuds au nœud de sortie d'un AOP ?",
+     "notions": [
+      "AOP idéal",
+      "Méthode"
+     ],
+     "page": 5,
+     "choix": [
+      "Parce que la sortie de l'AOP fournit un courant inconnu, imposé par le reste du circuit",
+      "Parce que le courant de sortie est nul",
+      "Parce que la tension de sortie est nulle",
+      "Parce que la loi des nœuds ne s'applique pas en régime sinusoïdal"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "La sortie d'un AOP est une source de tension (commandée) : elle débite **le courant qu'il faut** pour imposer $v_s$. Ce courant est une inconnue supplémentaire ; écrire la loi des nœuds en sortie en l'oubliant donne une équation fausse.\nOn écrit les lois des nœuds en $V^-$ et en $V^+$, où l'on sait que $i^\\pm=0$."
+    },
+    {
+     "id": "a2-c4",
+     "enonce": "On applique le **théorème de superposition** à un montage à AOP à deux entrées $v_1$ et $v_2$ (sources de tension). Quand on calcule la contribution de $v_1$, que devient $v_2$ ?",
+     "notions": [
+      "Superposition"
+     ],
+     "page": 5,
+     "choix": [
+      "Un fil relié à la masse (court-circuit)",
+      "Un circuit ouvert",
+      "Une résistance égale à $R_2$",
+      "On garde $v_2$ mais on met $v_1$ à la masse"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Éteindre une source de **tension** revient à imposer 0 V à ses bornes : on la remplace par un **fil à la masse**. (Une source de courant éteinte devient un circuit ouvert.)\nLa superposition s'applique car le montage est linéaire (AOP en régime linéaire). On réutilise ensuite les gains connus : inverseur pour l'entrée sur −, non inverseur pour l'entrée sur +."
+    },
+    {
+     "id": "a2-c5",
+     "enonce": "À quoi sert principalement un **montage suiveur** ($v_s=v_e$) ?",
+     "notions": [
+      "Suiveur",
+      "Impédance d'entrée"
+     ],
+     "page": 5,
+     "choix": [
+      "Adapter les impédances : il présente $Z_e=\\infty$ et $Z_s=0$",
+      "Amplifier la tension d'un facteur 2",
+      "Inverser le signe de la tension",
+      "Filtrer les hautes fréquences"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Un gain de 1 semble inutile, mais le suiveur ne consomme aucun courant à l'entrée ($Z_e=\\infty$) et impose sa tension quelle que soit la charge ($Z_s=0$). Il permet de lire une source à forte impédance interne (pont diviseur, capteur) sans la perturber : c'est un **adaptateur d'impédance** (ou « tampon », *buffer*)."
+    },
+    {
+     "id": "a2-c6",
+     "enonce": "Montage non inverseur (schéma) : AOP idéal, $R_1$ entre l'entrée − et la masse, $R_2$ entre la sortie et l'entrée −. Quel est son gain ?",
+     "image": "banques/se/img/a2-c6.svg",
+     "notions": [
+      "Non inverseur"
+     ],
+     "page": 5,
+     "choix": [
+      "$1+\\dfrac{R_2}{R_1}$",
+      "$-\\dfrac{R_2}{R_1}$",
+      "$\\dfrac{R_2}{R_1}$",
+      "$1+\\dfrac{R_1}{R_2}$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Régime linéaire (contre-réaction sur −) : $V^-=V^+=v_e$. Pont diviseur sur la sortie (aucun courant n'entre dans −) :\n$$V^-=\\frac{R_1}{R_1+R_2}v_s\\ \\Rightarrow\\ v_s=\\Big(1+\\frac{R_2}{R_1}\\Big)v_e$$\nLe gain est toujours $\\geq1$ et positif ; $Z_e=\\infty$."
+    },
+    {
+     "id": "a2-c7",
+     "enonce": "Intégrateur inverseur (schéma, AOP idéal). Quelle est sa fonction de transfert et la pente de son diagramme de Bode en gain ?",
+     "image": "banques/se/img/a2-c7.svg",
+     "notions": [
+      "Intégrateur"
+     ],
+     "page": 5,
+     "choix": [
+      "$H=-\\dfrac{1}{RCp}$, pente $-20$ dB/décade",
+      "$H=-RCp$, pente $+20$ dB/décade",
+      "$H=-\\dfrac{1}{1+RCp}$, pente $-20$ dB/décade au-delà de $1/RC$",
+      "$H=\\dfrac{1}{RCp}$, pente $-40$ dB/décade"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "C'est l'inverseur généralisé $-Z_2/Z_1$ avec $Z_1=R$ et $Z_2=\\frac{1}{Cp}$ : $H=-\\dfrac{1}{RCp}$, soit $v_s(t)=-\\dfrac{1}{RC}\\displaystyle\\int v_e\\,\\mathrm{d}t$.\n$|H(j\\omega)|=\\frac{1}{RC\\omega}$ : droite de pente $-20$ dB/décade, qui coupe 0 dB en $\\omega=1/RC$. (Avec une résistance en parallèle sur $C$, on obtiendrait le passe-bas $-\\frac{R_2/R_1}{1+R_2Cp}$ de la proposition C.)"
+    },
+    {
+     "id": "a2-c8",
+     "enonce": "Avec le théorème de **Millman**, quelle est la tension $V^+$ d'un nœud relié à trois sources $e_1,e_2,e_3$ par des résistances $R_3,R_4,R_5$ (aucun courant n'entre dans l'AOP) ?",
+     "notions": [
+      "Millman"
+     ],
+     "page": 5,
+     "choix": [
+      "$V^+=\\dfrac{e_1/R_3+e_2/R_4+e_3/R_5}{1/R_3+1/R_4+1/R_5}$",
+      "$V^+=\\dfrac{e_1R_3+e_2R_4+e_3R_5}{R_3+R_4+R_5}$",
+      "$V^+=\\dfrac{e_1+e_2+e_3}{3}$ toujours",
+      "$V^+=R_3e_1+R_4e_2+R_5e_3$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Millman = loi des nœuds écrite avec les potentiels : $\\sum_k\\frac{e_k-V^+}{R_k}=0\\Rightarrow V^+=\\dfrac{\\sum e_k/R_k}{\\sum 1/R_k}$ (moyenne des tensions pondérée par les **conductances**).\nLa moyenne simple $\\frac{e_1+e_2+e_3}{3}$ n'est obtenue que si les trois résistances sont égales. La formule B pondère par les résistances : c'est l'erreur classique."
+    }
+   ]
+  },
+  {
+   "id": "a2-exos",
+   "titre": "Exercices",
+   "questions": [
+    {
+     "id": "a2-e1",
+     "enonce": "Montage inverseur (schéma) : $R_1=2{,}2\\ \\mathrm{k\\Omega}$, $R_2=47\\ \\mathrm{k\\Omega}$, $v_e=0{,}20\\ \\mathrm{V}$ continu, AOP idéal alimenté en $\\pm15$ V ($V_{\\mathrm{sat}}=14$ V). Que vaut $v_s$ (en V) ?",
+     "image": "banques/se/img/a2-e1.svg",
+     "notions": [
+      "Inverseur"
+     ],
+     "page": 6,
+     "type": "numerique",
+     "reponse": -4.273,
+     "tolerance_rel": 0.01,
+     "unite": "V",
+     "explication": "Masse virtuelle ($V^-=V^+=0$), loi des nœuds en $V^-$ : $\\dfrac{v_e}{R_1}+\\dfrac{v_s}{R_2}=0\\Rightarrow v_s=-\\dfrac{R_2}{R_1}v_e=-\\dfrac{47}{2{,}2}\\times0{,}2\\approx-4{,}27\\ \\mathrm{V}$.\n$|v_s|<V_{\\mathrm{sat}}$ : l'hypothèse de régime linéaire est cohérente."
+    },
+    {
+     "id": "a2-e2",
+     "enonce": "Montage non inverseur (schéma) : $R_1=1\\ \\mathrm{k\\Omega}$, $R_2=10\\ \\mathrm{k\\Omega}$, $v_e=1{,}5\\ \\mathrm{V}$ continu. L'AOP est alimenté en $\\pm12$ V et sature à $\\pm11$ V. Que vaut $v_s$ (en V) ?",
+     "image": "banques/se/img/a2-e2.svg",
+     "notions": [
+      "Non inverseur",
+      "Saturation"
+     ],
+     "page": 6,
+     "type": "numerique",
+     "reponse": 11,
+     "tolerance": 0.05,
+     "unite": "V",
+     "explication": "Le calcul linéaire donnerait $v_s=\\big(1+\\frac{10}{1}\\big)\\times1{,}5=16{,}5\\ \\mathrm{V}$, **impossible** puisque la sortie ne peut pas dépasser $+V_{\\mathrm{sat}}=11$ V.\nL'AOP sature : $v_s=+11\\ \\mathrm{V}$, et alors $V^-=\\frac{1}{11}\\times11=1\\ \\mathrm{V}\\neq V^+=1{,}5\\ \\mathrm{V}$. Dernière étape de la méthode : **toujours vérifier** que $|v_s|\\le V_{\\mathrm{sat}}$."
+    },
+    {
+     "id": "a2-e3",
+     "enonce": "Montage différentiel (schéma) avec $R_1=R_2=10\\ \\mathrm{k\\Omega}$ et $R_f=R_g=47\\ \\mathrm{k\\Omega}$, AOP idéal. Pour $V_{\\mathrm{in}1}=0{,}30\\ \\mathrm{V}$ et $V_{\\mathrm{in}2}=0{,}50\\ \\mathrm{V}$, que vaut $V_{\\mathrm{out}}$ (en V) ?",
+     "image": "banques/se/img/a2-e3.svg",
+     "notions": [
+      "Différentiel",
+      "Superposition"
+     ],
+     "page": 6,
+     "type": "numerique",
+     "reponse": 0.94,
+     "tolerance_rel": 0.01,
+     "unite": "V",
+     "explication": "Superposition : $V_{\\mathrm{in}2}=0$ donne l'inverseur $-\\frac{R_f}{R_1}V_{\\mathrm{in}1}$ ; $V_{\\mathrm{in}1}=0$ donne le pont $\\frac{R_g}{R_g+R_2}$ suivi du non inverseur $1+\\frac{R_f}{R_1}$ :\n$$V_{\\mathrm{out}}=-\\frac{R_f}{R_1}V_{\\mathrm{in}1}+\\Big(1+\\frac{R_f}{R_1}\\Big)\\frac{R_g}{R_g+R_2}V_{\\mathrm{in}2}$$\nIci $\\frac{R_f}{R_1}=\\frac{R_g}{R_2}=4{,}7$ : le montage est équilibré et $V_{\\mathrm{out}}=4{,}7\\,(V_{\\mathrm{in}2}-V_{\\mathrm{in}1})=4{,}7\\times0{,}2=0{,}94\\ \\mathrm{V}$."
+    },
+    {
+     "id": "a2-e4",
+     "enonce": "Même montage différentiel, mais avec $R_1=R_2=R_g=10\\ \\mathrm{k\\Omega}$ et $R_f=20\\ \\mathrm{k\\Omega}$. Quelle est l'expression de $V_{\\mathrm{out}}$ ?",
+     "image": "banques/se/img/a2-e4.svg",
+     "notions": [
+      "Différentiel",
+      "Superposition"
+     ],
+     "page": 6,
+     "choix": [
+      "$V_{\\mathrm{out}}=-2V_{\\mathrm{in}1}+1{,}5V_{\\mathrm{in}2}$",
+      "$V_{\\mathrm{out}}=2(V_{\\mathrm{in}2}-V_{\\mathrm{in}1})$",
+      "$V_{\\mathrm{out}}=-2V_{\\mathrm{in}1}+3V_{\\mathrm{in}2}$",
+      "$V_{\\mathrm{out}}=-2V_{\\mathrm{in}1}+V_{\\mathrm{in}2}$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Coefficient de $V_{\\mathrm{in}1}$ : $-\\frac{R_f}{R_1}=-2$. Coefficient de $V_{\\mathrm{in}2}$ : $\\big(1+\\frac{R_f}{R_1}\\big)\\frac{R_g}{R_g+R_2}=3\\times\\frac12=1{,}5$.\nLes coefficients ne sont pas opposés car $\\frac{R_f}{R_1}=2\\neq\\frac{R_g}{R_2}=1$ : ce n'est **pas** un vrai soustracteur (il amplifie aussi le mode commun). La proposition C oublie le pont diviseur $R_2,R_g$ sur l'entrée +."
+    },
+    {
+     "id": "a2-e5",
+     "enonce": "Montage différentiel (schéma), AOP idéal. Quelles sont les impédances d'entrée vues par chaque source, l'autre étant éteinte ?",
+     "image": "banques/se/img/a2-e5.svg",
+     "notions": [
+      "Différentiel",
+      "Impédance d'entrée"
+     ],
+     "page": 6,
+     "choix": [
+      "$Z_{\\mathrm{in}1}=R_1$",
+      "$Z_{\\mathrm{in}2}=R_2+R_g$",
+      "$Z_{\\mathrm{in}1}=R_1+R_f$",
+      "$Z_{\\mathrm{in}2}=\\infty$"
+     ],
+     "reponses": [
+      0,
+      1
+     ],
+     "type": "multiple",
+     "explication": "**Entrée 1** ($V_{\\mathrm{in}2}$ éteinte $\\Rightarrow V^+=0$) : $V^-$ est une masse virtuelle, donc $I=\\frac{V_{\\mathrm{in}1}}{R_1}$ et $Z_{\\mathrm{in}1}=R_1$.\n**Entrée 2** : aucun courant n'entre dans la borne +, la source voit $R_2$ en série avec $R_g$ : $Z_{\\mathrm{in}2}=R_2+R_g$.\nCes impédances sont **faibles et différentes** : c'est le défaut du montage, corrigé par l'amplificateur d'instrumentation."
+    },
+    {
+     "id": "a2-e6",
+     "enonce": "Amplificateur d'instrumentation (schéma), résistances appariées deux à deux : $R_1=24{,}5\\ \\mathrm{k\\Omega}$, $R_g=1\\ \\mathrm{k\\Omega}$, $R_2=R_3=10\\ \\mathrm{k\\Omega}$. Gain différentiel $A_d=\\dfrac{V_{\\mathrm{out}}}{V_{\\mathrm{in}2}-V_{\\mathrm{in}1}}$ ?",
+     "image": "banques/se/img/a2-e6.svg",
+     "notions": [
+      "Instrumentation"
+     ],
+     "page": 6,
+     "type": "numerique",
+     "reponse": 50,
+     "tolerance": 0.3,
+     "explication": "**AO1, AO2** linéaires : les entrées − recopient $V_{\\mathrm{in}1}$ et $V_{\\mathrm{in}2}$, donc $R_g$ a $V_{\\mathrm{in}1}-V_{\\mathrm{in}2}$ à ses bornes. Le même courant traverse $R_1,R_g,R_1$ (rien n'entre dans les AOP) :\n$$V_{o2}-V_{o1}=\\Big(1+\\frac{2R_1}{R_g}\\Big)(V_{\\mathrm{in}2}-V_{\\mathrm{in}1})$$\n**AO3** est un différentiel équilibré : $V_{\\mathrm{out}}=\\frac{R_3}{R_2}(V_{o2}-V_{o1})$.\n$A_d=\\frac{R_3}{R_2}\\big(1+\\frac{2R_1}{R_g}\\big)=1\\times(1+49)=50$. Le gain se règle avec la seule $R_g$, et les deux entrées ont $Z_e=\\infty$."
+    },
+    {
+     "id": "a2-e7",
+     "enonce": "Sommateur inverseur (schéma) : $R_a=10\\ \\mathrm{k\\Omega}$, $R_b=20\\ \\mathrm{k\\Omega}$, $R_c=20\\ \\mathrm{k\\Omega}$, $e_a=0{,}5\\ \\mathrm{V}$, $e_b=0{,}4\\ \\mathrm{V}$. Que vaut $e_c$ (en V) ?",
+     "image": "banques/se/img/a2-e7.svg",
+     "notions": [
+      "Sommateur"
+     ],
+     "page": 6,
+     "type": "numerique",
+     "reponse": -1.4,
+     "tolerance_rel": 0.01,
+     "unite": "V",
+     "explication": "Masse virtuelle : les courants $\\frac{e_a}{R_a}$ et $\\frac{e_b}{R_b}$ s'additionnent et traversent $R_c$ :\n$$e_c=-R_c\\Big(\\frac{e_a}{R_a}+\\frac{e_b}{R_b}\\Big)=-\\big(2\\times0{,}5+1\\times0{,}4\\big)=-1{,}4\\ \\mathrm{V}$$\nGrâce à la masse virtuelle, les entrées n'interagissent pas (chacune voit $Z_e=R_a$ ou $R_b$)."
+    },
+    {
+     "id": "a2-e8",
+     "enonce": "Sommateur non inverseur à trois entrées (schéma) avec $R_3=R_4=R_5$. Quelle condition donne $s_1=e_1+e_2+e_3$, et quelle est alors l'impédance d'entrée vue par $e_1$ (les autres entrées étant court-circuitées) ?",
+     "image": "banques/se/img/a2-e8.svg",
+     "notions": [
+      "Sommateur",
+      "Millman",
+      "Impédance d'entrée"
+     ],
+     "page": 6,
+     "choix": [
+      "$R_6=2R_7$ ; $Z_{e1}=\\frac32R_3$",
+      "$R_6=3R_7$ ; $Z_{e1}=3R_3$",
+      "$R_6=R_7$ ; $Z_{e1}=R_3$",
+      "$R_6=2R_7$ ; $Z_{e1}=\\infty$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Millman en $V^+$ avec trois résistances égales : $V^+=\\frac{e_1+e_2+e_3}{3}$. Le non inverseur multiplie par $1+\\frac{R_6}{R_7}$ ; il faut un gain 3, donc $R_6=2R_7$.\nVue de $e_1$ (les deux autres à la masse, rien n'entre dans la borne +) : $R_3$ en série avec $R_4\\parallel R_5=\\frac{R_3}{2}$, soit $Z_{e1}=\\frac32R_3$. Ce n'est pas infini : le courant passe par les autres résistances d'entrée."
+    },
+    {
+     "id": "a2-e9",
+     "enonce": "Source de tension continue (schéma) : $V_A=15\\ \\mathrm{V}$, $R_1=10\\ \\mathrm{k\\Omega}$, $R_2=20\\ \\mathrm{k\\Omega}$, AOP idéal monté en suiveur. Que vaut $V_0$ (en V) ?",
+     "image": "banques/se/img/a2-e9.svg",
+     "notions": [
+      "Suiveur",
+      "Millman"
+     ],
+     "page": 6,
+     "type": "numerique",
+     "reponse": 5,
+     "tolerance_rel": 0.01,
+     "unite": "V",
+     "explication": "Aucun courant n'entre dans la borne + : Millman au point milieu,\n$$V^+=\\frac{V_A/R_1-V_A/R_2}{1/R_1+1/R_2}=V_A\\frac{R_2-R_1}{R_1+R_2}=15\\times\\frac{10}{30}=5\\ \\mathrm{V}$$\nLe suiveur recopie cette tension avec $Z_s=0$ : $V_0=5$ V quelle que soit la charge (sans lui, la charge modifierait le pont)."
+    },
+    {
+     "id": "a2-e10",
+     "enonce": "Intégrateur (schéma) : $R=10\\ \\mathrm{k\\Omega}$, $C=100\\ \\mathrm{nF}$, condensateur déchargé à $t=0$, AOP idéal saturant à $\\pm12$ V. On applique $v_e=+1\\ \\mathrm{V}$ constant à partir de $t=0$. Au bout de combien de temps (en ms) la sortie sature-t-elle ?",
+     "image": "banques/se/img/a2-e10.svg",
+     "notions": [
+      "Intégrateur",
+      "Saturation"
+     ],
+     "page": 6,
+     "type": "numerique",
+     "reponse": 12,
+     "tolerance_rel": 0.01,
+     "unite": "ms",
+     "explication": "Masse virtuelle : le courant $i=\\frac{v_e}{R}=0{,}1$ mA charge $C$ ; $v_s=-\\dfrac{1}{RC}\\displaystyle\\int_0^t v_e\\,\\mathrm{d}t=-\\dfrac{t}{RC}$ avec $RC=10^4\\times10^{-7}=1$ ms.\n$v_s$ décroît de 1 V par ms et atteint $-12$ V à $t=12$ ms. Un intégrateur sans résistance de fuite finit toujours par saturer dès que l'entrée a une valeur moyenne non nulle."
+    },
+    {
+     "id": "a2-e11",
+     "enonce": "Dans le montage ci-dessous, la charge $R_L$ est placée dans la boucle de contre-réaction. $v_e=2\\ \\mathrm{V}$, $R_1=1\\ \\mathrm{k\\Omega}$, AOP idéal non saturé. Quel courant $i_L$ (en mA) traverse $R_L$, que $R_L$ vaille $500\\ \\Omega$ ou $2\\ \\mathrm{k\\Omega}$ ?",
+     "image": "banques/se/img/a2-e11.svg",
+     "notions": [
+      "Sources commandées",
+      "Inverseur"
+     ],
+     "page": 6,
+     "type": "numerique",
+     "reponse": 2,
+     "tolerance_rel": 0.01,
+     "unite": "mA",
+     "explication": "Masse virtuelle : le courant dans $R_1$ vaut $\\frac{v_e}{R_1}=2$ mA, et comme rien n'entre dans la borne −, ce même courant traverse $R_L$ : $i_L=2$ mA **indépendamment de $R_L$**.\nC'est un **convertisseur tension → courant** (source de courant commandée, VCCS de transconductance $1/R_1$). Seule $v_s=-R_Li_L$ change (−1 V ou −4 V) ; il faut juste que $|v_s|$ reste sous $V_{\\mathrm{sat}}$."
+    },
+    {
+     "id": "a2-e12",
+     "enonce": "Montage ci-dessous : $v_1$ arrive sur l'entrée − par $R_1=10\\ \\mathrm{k\\Omega}$, contre-réaction $R_2=30\\ \\mathrm{k\\Omega}$, et $v_2$ arrive **directement** sur l'entrée +. Pour $v_1=1\\ \\mathrm{V}$ et $v_2=0{,}5\\ \\mathrm{V}$, que vaut $v_s$ (en V) ?",
+     "image": "banques/se/img/a2-e12.svg",
+     "notions": [
+      "Superposition"
+     ],
+     "page": 6,
+     "type": "numerique",
+     "reponse": -1,
+     "tolerance_rel": 0.01,
+     "unite": "V",
+     "explication": "Superposition :\n- $v_2=0$ : inverseur, $-\\frac{R_2}{R_1}v_1=-3\\times1=-3$ V ;\n- $v_1=0$ ($R_1$ à la masse) : non inverseur, $\\big(1+\\frac{R_2}{R_1}\\big)v_2=4\\times0{,}5=2$ V.\n$v_s=-3+2=-1$ V. Vérification directe : $V^-=v_2=0{,}5$ V, courant dans $R_1$ : $\\frac{1-0{,}5}{10\\,\\mathrm{k}}=50$ µA, d'où $v_s=0{,}5-30\\,\\mathrm{k}\\times50\\,\\mu\\mathrm{A}=-1$ V."
+    },
+    {
+     "id": "a2-e13",
+     "enonce": "Inverseur de gain $-10$ ($R_1=1\\ \\mathrm{k\\Omega}$, $R_2=10\\ \\mathrm{k\\Omega}$), AOP idéal. On branche en sortie une charge $R_L=100\\ \\Omega$. Que devient le gain $v_s/v_e$ ?",
+     "notions": [
+      "Impédance de sortie",
+      "Inverseur"
+     ],
+     "page": 6,
+     "choix": [
+      "Il reste $-10$",
+      "Il devient $-10\\times\\dfrac{100}{100+10\\,000}$",
+      "Il devient $-\\dfrac{R_2\\parallel R_L}{R_1}\\approx-0{,}1$",
+      "Il devient nul"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "La sortie d'un AOP idéal est une source de tension parfaite ($Z_s=0$) : elle fournit le courant demandé par $R_L$ sans que $v_s$ change. Le gain reste $-R_2/R_1=-10$.\nEn pratique, un AOP réel limite son courant de sortie (quelques dizaines de mA) : avec 100 Ω et 10 V il faudrait 100 mA, ce qu'un AOP courant ne peut pas fournir. Mais dans le modèle idéal, la charge n'intervient pas."
+    }
+   ]
+  }
+ ]
+}

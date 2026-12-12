@@ -1,0 +1,388 @@
+{
+ "format": "qcm-v1",
+ "matiere": "Systèmes électroniques",
+ "titre": "N1 — Numérisation : codage et conversion analogique-numérique",
+ "fiche": "banques/se/Fiches_SE.pdf",
+ "chapitres": [
+  {
+   "id": "n1-cours",
+   "titre": "Questions de cours",
+   "questions": [
+    {
+     "id": "n1-c1",
+     "enonce": "Quels sont les avantages du traitement **numérique** de l'information mis en avant dans le cours ?",
+     "notions": [
+      "Numérique"
+     ],
+     "page": 22,
+     "choix": [
+      "Un bit peut être reconstitué malgré le bruit : transmission et stockage sans perte",
+      "Les traitements sont reproductibles et la puissance de calcul quasi illimitée",
+      "La conversion analogique-numérique n'a aucune limite de fréquence ni de précision",
+      "Un signal numérique n'a jamais besoin d'être filtré"
+     ],
+     "reponses": [
+      0,
+      1
+     ],
+     "type": "multiple",
+     "explication": "Un bit est vrai ou faux : tant que le bruit ne le fait pas changer de côté du seuil, on le régénère parfaitement. Le traitement est reproductible (pas de dérive des composants) et très puissant.\nLe **goulot d'étranglement** est justement la conversion : fréquence et précision limitées, et il faut un filtre analogique anti-repliement avant le CAN."
+    },
+    {
+     "id": "n1-c2",
+     "enonce": "Comment s'écrit $-5$ en **complément à 2** sur 8 bits ?",
+     "notions": [
+      "Complément à 2",
+      "Codage"
+     ],
+     "page": 22,
+     "choix": [
+      "$11111011$ (0xFB)",
+      "$10000101$ (0x85)",
+      "$11111010$ (0xFA)",
+      "$00000101$ (0x05)"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$-x=\\bar x+1$ : $5=00000101$, complément $11111010$, plus 1 : $11111011=\\mathrm{0xFB}$.\nVérification : $\\mathrm{0xFB}=251=256-5$. La réponse B est le codage « signe + valeur absolue », la C oublie le $+1$ (complément à 1)."
+    },
+    {
+     "id": "n1-c3",
+     "enonce": "Quel intervalle d'entiers couvre un nombre **signé** codé en complément à 2 sur $N$ bits ?",
+     "notions": [
+      "Complément à 2"
+     ],
+     "page": 22,
+     "choix": [
+      "$[-2^{N-1},\\ 2^{N-1}-1]$",
+      "$[-2^{N-1}+1,\\ 2^{N-1}-1]$",
+      "$[0,\\ 2^N-1]$",
+      "$[-2^N,\\ 2^N]$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Il y a $2^N$ codes : la moitié pour les négatifs ($-1$ à $-2^{N-1}$), l'autre pour $0$ à $2^{N-1}-1$. L'intervalle est dissymétrique (un négatif de plus) car 0 est compté avec les positifs. Sur 8 bits : $[-128,127]$. $[0,2^N-1]$ est l'intervalle du binaire **non signé**."
+    },
+    {
+     "id": "n1-c4",
+     "enonce": "Un signal utile occupe $[0,f_{\\max}]$ mais contient aussi des composantes au-delà. Que faut-il pour l'échantillonner correctement à $f_e$ ?",
+     "image": "banques/se/img/n1-c4.svg",
+     "notions": [
+      "Shannon",
+      "Repliement"
+     ],
+     "page": 22,
+     "choix": [
+      "$f_e\\ge2f_{\\max}$ et un filtre passe-bas analogique anti-repliement **avant** le CAN",
+      "$f_e\\ge2f_{\\max}$ suffit, on filtrera numériquement après",
+      "$f_e\\ge f_{\\max}$ et un filtre après le CAN",
+      "Un filtre passe-haut avant le CAN"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Shannon : $f_e\\ge2f_{\\max}$. Mais toute composante au-delà de $f_e/2$ se **replie** en $|f-kf_e|$ dans la bande utile, où elle devient **indiscernable** du signal : un filtre numérique ne peut plus l'enlever. Il faut donc filtrer **avant** l'échantillonnage (filtre analogique). En pratique on prend $f_e$ plus grande que $2f_{\\max}$ pour relâcher la raideur du filtre."
+    },
+    {
+     "id": "n1-c5",
+     "enonce": "Rapport signal sur bruit maximal d'un CAN idéal de $N$ bits (sinusoïde pleine échelle) ?",
+     "notions": [
+      "Quantification",
+      "SNR"
+     ],
+     "page": 22,
+     "choix": [
+      "$6{,}02N+1{,}76$ dB",
+      "$20N$ dB",
+      "$3N$ dB",
+      "$10\\log N$ dB"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Le bruit de quantification (pas $q$, puissance $q^2/12$) donne $\\mathrm{SNR_{max}}=6{,}02N+1{,}76$ dB : **chaque bit ajoute environ 6 dB** (un facteur 2 en amplitude). 12 bits : 74 dB ; 16 bits : 98 dB."
+    },
+    {
+     "id": "n1-c6",
+     "enonce": "Quelle architecture de CAN choisir pour 12 bits à 400 Méch/s ?",
+     "notions": [
+      "Architectures de CAN"
+     ],
+     "page": 22,
+     "choix": [
+      "Pipeline",
+      "Flash",
+      "SAR (approximations successives)",
+      "Sigma-delta"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "- **Flash** : le plus rapide mais $2^N-1$ comparateurs, soit 4095 pour 12 bits : irréaliste.\n- **Pipeline** : rapide (centaines de Méch/s) avec une bonne résolution : c'est le bon choix.\n- **SAR** : un bit par coup d'horloge, débit moyen (quelques Méch/s au mieux).\n- **Sigma-delta** : très haute résolution mais lent (audio, mesure)."
+    },
+    {
+     "id": "n1-c7",
+     "enonce": "On exprime en dB un rapport de **tensions** puis un rapport de **puissances**. Quelles formules ?",
+     "notions": [
+      "Décibels"
+     ],
+     "page": 22,
+     "choix": [
+      "$20\\log\\frac{V}{V_0}$ pour les tensions, $10\\log\\frac{P}{P_0}$ pour les puissances",
+      "$10\\log$ dans les deux cas",
+      "$20\\log$ dans les deux cas",
+      "$10\\log$ pour les tensions, $20\\log$ pour les puissances"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$P\\propto V^2$, donc $10\\log\\frac{P}{P_0}=10\\log\\frac{V^2}{V_0^2}=20\\log\\frac{V}{V_0}$ : les deux formules donnent le même nombre de dB pour la même situation. Confondre les deux est sanctionné (barème 2019 : 0). Exemple : un perturbateur 40 dB sous le signal a une amplitude 100 fois plus petite (et une puissance $10^4$ fois plus petite)."
+    },
+    {
+     "id": "n1-c8",
+     "enonce": "Un CAN à approximations successives (SAR) de $N$ bits échantillonne à $f_e$. Ordre de grandeur de sa fréquence d'horloge interne ?",
+     "notions": [
+      "Architectures de CAN"
+     ],
+     "page": 22,
+     "choix": [
+      "$\\approx N\\,f_e$",
+      "$\\approx f_e$",
+      "$\\approx2^Nf_e$",
+      "$\\approx f_e/N$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Le SAR détermine **un bit par période d'horloge**, du poids fort au poids faible (dichotomie avec un CNA et un comparateur). Il faut donc $N$ coups d'horloge par conversion, un peu plus avec la phase d'échantillonnage : $f_{\\mathrm{clk}}\\gtrsim Nf_e$. Le flash, lui, convertit en un coup mais avec $2^N-1$ comparateurs."
+    }
+   ]
+  },
+  {
+   "id": "n1-exos",
+   "titre": "Exercices",
+   "questions": [
+    {
+     "id": "n1-e1",
+     "enonce": "Que vaut en décimal le mot hexadécimal non signé $\\mathrm{0x001A}$ ?",
+     "notions": [
+      "Codage"
+     ],
+     "page": 23,
+     "type": "numerique",
+     "reponse": 26,
+     "tolerance": 0,
+     "explication": "$\\mathrm{0x1A}=1\\times16+10=26$ (A = 10)."
+    },
+    {
+     "id": "n1-e2",
+     "enonce": "Ce code $\\mathrm{0x001A}$ sort d'un CAN 16 bits de pleine échelle $2{,}5$ V (binaire non signé). Quelle tension représente-t-il (en mV) ?",
+     "notions": [
+      "Quantification",
+      "Codage"
+     ],
+     "page": 23,
+     "type": "numerique",
+     "reponse": 0.992,
+     "tolerance_rel": 0.02,
+     "unite": "mV",
+     "explication": "Pas de quantification $q=\\frac{2{,}5}{2^{16}}=\\frac{2{,}5}{65\\,536}\\approx38{,}1\\ \\mathrm{\\mu V}$. Tension : $26\\times38{,}1\\ \\mathrm{\\mu V}\\approx0{,}99$ mV, soit le plus petit signal utile (1 mV) de l'annale 2019."
+    },
+    {
+     "id": "n1-e3",
+     "enonce": "On veut un rapport signal sur bruit de quantification d'au moins 70 dB. Nombre minimal de bits du CAN ?",
+     "notions": [
+      "SNR",
+      "Quantification"
+     ],
+     "page": 23,
+     "type": "numerique",
+     "reponse": 12,
+     "tolerance": 0,
+     "explication": "$N\\ge\\dfrac{\\mathrm{SNR}-1{,}76}{6{,}02}=\\dfrac{68{,}24}{6{,}02}\\approx11{,}3$, on arrondit **toujours vers le haut** : 12 bits (74 dB)."
+    },
+    {
+     "id": "n1-e4",
+     "enonce": "Signal de 1 mV à 2,45 V. Dynamique en dB ?",
+     "notions": [
+      "Décibels"
+     ],
+     "page": 23,
+     "type": "numerique",
+     "reponse": 67.8,
+     "tolerance": 0.2,
+     "unite": "dB",
+     "explication": "Rapport de tensions : $20\\log\\frac{2450}{1}=20\\times3{,}389\\approx67{,}8$ dB."
+    },
+    {
+     "id": "n1-e5",
+     "enonce": "Même signal (dynamique 67,8 dB) : on exige un SNDR supérieur à la dynamique plus 6 dB. Nombre de bits ?",
+     "notions": [
+      "SNR"
+     ],
+     "page": 23,
+     "type": "numerique",
+     "reponse": 12,
+     "tolerance": 0,
+     "explication": "Il faut $73{,}8$ dB : $N\\ge\\frac{73{,}8-1{,}76}{6{,}02}=11{,}97$, donc **12 bits**. (Les 6 dB de marge coûtent un bit.)"
+    },
+    {
+     "id": "n1-e6",
+     "enonce": "Signal de 1 V crête à crête au maximum, à numériser avec une résolution d'au moins 10 bits **sur le signal**, par un CAN de pleine échelle 3,3 V. Nombre minimal de bits du CAN ?",
+     "notions": [
+      "Quantification"
+     ],
+     "page": 23,
+     "type": "numerique",
+     "reponse": 12,
+     "tolerance": 0,
+     "explication": "Pas voulu : $\\frac{1\\ \\mathrm{V}}{2^{10}}\\approx0{,}98$ mV. Il faut $\\frac{3{,}3}{2^N}\\le\\frac{1}{1024}$, soit $2^N\\ge3379$ : $N=12$ ($2^{11}=2048$ ne suffit pas).\nLe signal n'utilise qu'un tiers de la pleine échelle : on « perd » environ 1,7 bit."
+    },
+    {
+     "id": "n1-e7",
+     "enonce": "Un perturbateur est 40 dB sous un signal sinusoïdal de 1 V crête à crête. Amplitude du perturbateur (en mV) ?",
+     "notions": [
+      "Décibels"
+     ],
+     "page": 23,
+     "type": "numerique",
+     "reponse": 5,
+     "tolerance_rel": 0.01,
+     "unite": "mV",
+     "explication": "40 dB sur un rapport de puissances = 20 log du rapport d'amplitudes, donc un rapport **100** en amplitude. Amplitude du signal : 0,5 V ; perturbateur : $0{,}5/100=5$ mV (10 mV crête à crête)."
+    },
+    {
+     "id": "n1-e8",
+     "enonce": "Échantillonnage à $f_e=400\\ \\mathrm{kHz}$ d'un perturbateur à 1100 kHz (non filtré). À quelle fréquence apparaît-il dans $[0, f_e/2]$ (en kHz) ?",
+     "notions": [
+      "Repliement"
+     ],
+     "page": 23,
+     "type": "numerique",
+     "reponse": 100,
+     "tolerance": 0,
+     "unite": "kHz",
+     "explication": "Les images sont en $|f-kf_e|$ : $|1100-3\\times400|=|1100-1200|=100$ kHz, dans la bande $[0,200]$. Il est alors indiscernable d'une vraie composante à 100 kHz."
+    },
+    {
+     "id": "n1-e9",
+     "enonce": "Un oscillateur local à 2,675 GHz fuit vers un CAN qui échantillonne à $f_e=400\\ \\mathrm{MHz}$ (bande utile 0–200 MHz). Où se replie-t-il (en MHz) ?",
+     "notions": [
+      "Repliement"
+     ],
+     "page": 23,
+     "type": "numerique",
+     "reponse": 125,
+     "tolerance": 0,
+     "unite": "MHz",
+     "explication": "$2675-6\\times400=275$ MHz, qui est au-dessus de $f_e/2=200$ MHz : il se replie encore en $400-275=125$ MHz, **en pleine bande utile**. On peut aussi écrire $|2675-7\\times400|=125$ MHz."
+    },
+    {
+     "id": "n1-e10",
+     "enonce": "Signal utile 0–200 kHz ; perturbateurs P1 (600–800 kHz, −20 dB) et P2 (1000–1200 kHz, −30 dB), voir le spectre. On échantillonne à $f_e=400\\ \\mathrm{kHz}$ sans filtre. Où se retrouvent P1 et P2 ?",
+     "image": "banques/se/img/n1-e10.svg",
+     "notions": [
+      "Repliement"
+     ],
+     "page": 23,
+     "choix": [
+      "Tous les deux sur toute la bande 0–200 kHz",
+      "P1 sur 0–200 kHz, P2 hors de la bande utile",
+      "Aucun ne se replie car ils sont au-delà de $f_e$",
+      "P1 sur 200–400 kHz, P2 sur 0–200 kHz"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Images en $|f-kf_e|$ : P1 → $|f-800|$ pour $f\\in[600,800]$ donne $[0,200]$ ; P2 → $|f-1200|$ pour $f\\in[1000,1200]$ donne $[0,200]$. Les deux recouvrent **toute** la bande utile, à −20 et −30 dB.\nRemède : filtre anti-repliement avant le CAN, ou suréchantillonner (au-delà de 2,4 MHz)."
+    },
+    {
+     "id": "n1-e11",
+     "enonce": "Même spectre, mais $f_e=500\\ \\mathrm{kHz}$. Sur quel intervalle de $[0,250]$ kHz se replie P1 (600–800 kHz) ?",
+     "image": "banques/se/img/n1-e11.svg",
+     "notions": [
+      "Repliement"
+     ],
+     "page": 23,
+     "choix": [
+      "100–250 kHz",
+      "0–200 kHz",
+      "200–250 kHz seulement",
+      "Il ne se replie pas"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$|f-500|$ pour $f\\in[600,750]$ donne $[100,250]$ ; $|f-1000|$ pour $f\\in[750,800]$ donne $[200,250]$. Au total, P1 occupe **100–250 kHz**, dont 100–200 kHz dans la bande utile.\n(P2 : $|f-1000|$ pour $f\\in[1000,1200]$ donne $[0,200]$, toute la bande.)"
+    },
+    {
+     "id": "n1-e12",
+     "enonce": "Filtre anti-repliement d'ordre 4, $f_c=250\\ \\mathrm{kHz}$. Atténuation (asymptotique) à 600 kHz, en dB ?",
+     "notions": [
+      "Filtre anti-repliement"
+     ],
+     "page": 23,
+     "type": "numerique",
+     "reponse": 30.4,
+     "tolerance": 0.3,
+     "unite": "dB",
+     "explication": "Ordre 4 : $80\\log\\frac{f}{f_c}=80\\log\\frac{600}{250}=80\\times0{,}380\\approx30{,}4$ dB. (À l'ordre 2 : 15,2 dB.)\n600 kHz est la **fréquence critique** de P1 : la plus basse, donc la moins atténuée de la bande."
+    },
+    {
+     "id": "n1-e13",
+     "enonce": "CAN SAR à $f_e=500\\ \\text{kéch/s}$, bande utile 0–16 kHz. La fréquence la plus difficile à filtrer qui se replie dans la bande est $F_i=f_e-16\\ \\mathrm{kHz}$. Atténuation d'un passe-bas d'ordre 2 de coupure 16 kHz à $F_i$ (en dB) ?",
+     "notions": [
+      "Filtre anti-repliement",
+      "Repliement"
+     ],
+     "page": 23,
+     "type": "numerique",
+     "reponse": 59.2,
+     "tolerance": 0.3,
+     "unite": "dB",
+     "explication": "$F_i=484$ kHz (la bande $500\\pm16$ kHz se replie sur 0–16 kHz, et 484 kHz est sa fréquence la plus basse, donc la moins atténuée).\n$40\\log\\frac{484}{16}=40\\times1{,}481\\approx59{,}2$ dB."
+    },
+    {
+     "id": "n1-e14",
+     "enonce": "Enregistrement continu pendant 24 h à 500 kéch/s, 16 bits par échantillon. Mémoire nécessaire en Go ($10^9$ octets) ?",
+     "notions": [
+      "Mémoire"
+     ],
+     "page": 23,
+     "type": "numerique",
+     "reponse": 86.4,
+     "tolerance_rel": 0.01,
+     "unite": "Go",
+     "explication": "$500\\cdot10^3\\ \\text{éch/s}\\times2\\ \\mathrm{octets}\\times86\\,400\\ \\mathrm{s}=86{,}4\\cdot10^9$ octets $=86{,}4$ Go ($\\approx80{,}5$ Gio, puisque $1\\ \\mathrm{Gio}=2^{30}$ octets). Trop pour un petit système : on n'enregistre que les blocs actifs."
+    },
+    {
+     "id": "n1-e15",
+     "enonce": "Le mot $\\mathrm{0xFF9C}$ représente un entier signé en complément à 2 sur 16 bits. Lequel ?",
+     "notions": [
+      "Complément à 2"
+     ],
+     "page": 23,
+     "type": "numerique",
+     "reponse": -100,
+     "tolerance": 0,
+     "explication": "Bit de poids fort à 1 : négatif. Valeur $=\\mathrm{0xFF9C}-2^{16}=65\\,436-65\\,536=-100$.\nAutre méthode : complément + 1 : $\\overline{\\mathrm{FF9C}}=\\mathrm{0063}$, $+1=\\mathrm{0x0064}=100$, donc $-100$."
+    },
+    {
+     "id": "n1-e16",
+     "enonce": "CAN SAR 12 bits échantillonnant à 400 Hz. Ordre de grandeur de son horloge interne (en kHz) ?",
+     "notions": [
+      "Architectures de CAN"
+     ],
+     "page": 23,
+     "type": "numerique",
+     "reponse": 4.8,
+     "tolerance_rel": 0.1,
+     "unite": "kHz",
+     "explication": "Un bit par coup d'horloge : $12\\times400=4{,}8$ kHz (un peu plus pour la phase d'échantillonnage, donc environ 5 kHz)."
+    }
+   ]
+  }
+ ]
+}

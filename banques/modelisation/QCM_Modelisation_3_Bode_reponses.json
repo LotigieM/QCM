@@ -1,0 +1,877 @@
+{
+ "format": "qcm-v1",
+ "matiere": "Modélisation",
+ "titre": "Modélisation — 3. Bode et réponses temporelles",
+ "chapitres": [
+  {
+   "id": "bode-0",
+   "titre": "3.0 — Questions de cours : règles et formules",
+   "page": 5,
+   "notions": [
+    "Diagramme de Bode"
+   ],
+   "questions": [
+    {
+     "id": "bode-0-q1",
+     "enonce": "Règles du tracé asymptotique de Bode. Cochez les contributions **correctes** (à partir de la cassure).",
+     "choix": [
+      "Zéro stable $(1+p/\\omega_k)$ : pente $+20$ dB/déc, phase $+90^\\circ$",
+      "Pôle stable $1/(1+p/\\omega_k)$ : pente $-20$ dB/déc, phase $-90^\\circ$",
+      "Second ordre au dénominateur : pente $-40$ dB/déc, phase $-180^\\circ$",
+      "Zéro instable $(1-p/\\omega_k)$ : pente $+20$ dB/déc, phase $+90^\\circ$"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "explication": "Un terme **instable** a le même module que son homologue stable, mais la contribution de phase de **signe inversé** : $(1-p/\\omega_k)$ donne $-90^\\circ$.\nCes règles viennent de ce que, pour $\\omega\\gg\\omega_k$, $|1+j\\omega/\\omega_k|\\approx\\omega/\\omega_k$ et $\\arg\\to\\pm90^\\circ$.",
+     "type": "multiple",
+     "notions": [
+      "Non minimum de phase, retard",
+      "Second ordre",
+      "Diagramme de Bode"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-0-q2",
+     "enonce": "Pourquoi trace-t-on le gain en décibels et la pulsation en échelle logarithmique ?",
+     "choix": [
+      "Parce que le gain et la phase d'un produit de transferts s'obtiennent en **additionnant** les diagrammes de chaque facteur, et que chaque facteur devient asymptotiquement une droite",
+      "Pour que la phase soit toujours négative",
+      "Parce que le gain est toujours inférieur à 1",
+      "Par convention purement esthétique"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$20\\log|H_1H_2|=20\\log|H_1|+20\\log|H_2|$ et $\\arg(H_1H_2)=\\arg H_1+\\arg H_2$. En $\\log\\omega$, $\\omega^k$ devient une droite de pente $20k$ dB/déc. C'est ce qui rend le tracé asymptotique possible à la main.",
+     "notions": [
+      "Diagramme de Bode"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-0-q3",
+     "enonce": "Second ordre $\\dfrac{K}{1+2\\zeta\\frac p{\\omega_0}+\\frac{p^2}{\\omega_0^2}}$, $0<\\zeta<1$. Cochez les formules **correctes**.",
+     "choix": [
+      "Dépassement indiciel $D=\\exp\\!\\big(-\\frac{\\pi\\zeta}{\\sqrt{1-\\zeta^2}}\\big)$",
+      "Instant du premier maximum $t_m=\\frac{\\pi}{\\omega_0\\sqrt{1-\\zeta^2}}$",
+      "Résonance en $\\omega_r=\\omega_0\\sqrt{1-2\\zeta^2}$ si $\\zeta<\\frac{\\sqrt2}{2}$",
+      "$|H(j\\omega_0)|=2\\zeta K$"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "explication": "En $\\omega_0$ : $1+2\\zeta j-1=2\\zeta j$, donc $|H(j\\omega_0)|=\\frac{K}{2\\zeta}$ (grand si $\\zeta$ petit) et la phase vaut $-90^\\circ$.\nLe dépassement ne dépend **que** de $\\zeta$ ; $t_m$ dépend de la pseudo-pulsation $\\omega_0\\sqrt{1-\\zeta^2}$.",
+     "type": "multiple",
+     "notions": [
+      "Second ordre"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-0-q4",
+     "enonce": "Définition : un transfert continu est **à minimum de phase** si…",
+     "choix": [
+      "Tous ses pôles et tous ses zéros sont à partie réelle strictement négative (et il n'a pas de retard)",
+      "Sa phase est toujours nulle",
+      "Son gain statique est positif",
+      "Il n'a aucun zéro"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "À gain $|H(j\\omega)|$ donné, c'est lui qui a le moins de retard de phase. Tout transfert stable s'écrit (minimum de phase) $\\times$ (passe-tout $\\times$ retard), qui ne modifie que la phase.\nEn discret : zéros dans le disque unité.",
+     "notions": [
+      "Non minimum de phase, retard",
+      "Réponse indicielle, pôles dominants",
+      "Diagramme de Bode"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-0-q5",
+     "enonce": "Principe des **pôles dominants**. Cochez les affirmations vraies.",
+     "choix": [
+      "Les pôles les plus proches de l'axe imaginaire imposent l'essentiel de la dynamique lente (temps de réponse)",
+      "Un pôle réel $-a$ donne un mode qui s'éteint en environ $3/a$",
+      "Les pôles les plus éloignés à gauche sont dominants car ils ont le plus grand module",
+      "Une paire de pôles $-\\sigma\\pm j\\omega$ donne un temps de réponse de l'ordre de $3/\\sigma$"
+     ],
+     "reponses": [
+      0,
+      1,
+      3
+     ],
+     "explication": "Le mode $e^{-\\sigma t}$ décroît d'autant plus lentement que $\\sigma$ est petit. Un pôle lointain s'éteint vite et ne joue qu'au tout début. $\\sigma=\\zeta\\omega_0$, d'où $t_r\\approx\\frac{3}{\\zeta\\omega_0}$.",
+     "type": "multiple",
+     "notions": [
+      "Réponse indicielle, pôles dominants"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-0-q6",
+     "enonce": "Pour un premier ordre $\\frac{K}{1+Tp}$, quelle relation lie la rapidité (temps de réponse $t_r$) et la bande passante (pulsation de coupure $\\omega_c$) ?",
+     "choix": [
+      "$t_r\\,\\omega_c\\approx3$ : plus la bande passante est large, plus le système est rapide",
+      "$t_r=\\omega_c$",
+      "$t_r\\,\\omega_c\\approx0{,}1$",
+      "Elles sont indépendantes"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$\\omega_c=\\frac1T$ et $t_{5\\%}=3T$. Le même compromis rapidité / bande passante se retrouve pour tous les systèmes, et dans le filtre réjecteur ($\\tau\\,\\Delta\\omega=2$).",
+     "notions": [
+      "Premier ordre"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-0-q7",
+     "enonce": "Le **degré relatif** $r=n-m$ d'un transfert à minimum de phase fixe :",
+     "choix": [
+      "La pente asymptotique haute fréquence ($-20r$ dB/déc) et la phase limite ($-90r^\\circ$)",
+      "Le gain statique",
+      "Le dépassement",
+      "La pulsation de résonance"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "En hautes fréquences, $H\\sim c\\,p^{-r}$. Le même $r$ fixe la forme du départ de la réponse indicielle ($r=1$ : pente non nulle ; $r\\ge2$ : départ plat) : aux temps courts correspondent les hautes fréquences.",
+     "notions": [
+      "Non minimum de phase, retard",
+      "Second ordre",
+      "Réponse indicielle, pôles dominants",
+      "Diagramme de Bode"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-0-q8",
+     "enonce": "Que fait un retard pur $e^{-\\tau p}$ sur un diagramme de Bode ?",
+     "choix": [
+      "Gain inchangé ; phase $-\\omega\\tau$ (en radians), qui décroît sans limite",
+      "Il décale le diagramme de gain vers la droite",
+      "Il ajoute une pente $-20$ dB/déc",
+      "Il ajoute $-90^\\circ$ de phase constants"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$|e^{-j\\omega\\tau}|=1$. En échelle log, $-\\omega\\tau$ plonge de plus en plus vite. C'est l'archétype du non minimum de phase, très pénalisant en boucle fermée.",
+     "notions": [
+      "Non minimum de phase, retard",
+      "Diagramme de Bode"
+     ],
+     "page": 5
+    }
+   ]
+  },
+  {
+   "id": "bode-a",
+   "titre": "3.A — Lire et tracer un Bode asymptotique",
+   "page": 5,
+   "notions": [
+    "Diagramme de Bode"
+   ],
+   "questions": [
+    {
+     "id": "bode-a-q1",
+     "enonce": "Sur un diagramme de Bode, une pente « $-1$ » correspond à :",
+     "choix": [
+      "$-20$ dB/décade, soit environ $-6$ dB/octave",
+      "$-10$ dB/décade",
+      "$-6$ dB/décade",
+      "$-40$ dB/décade"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Pente $-1$ : $|H|\\propto\\omega^{-1}$, donc $\\times10$ en pulsation $\\Rightarrow$ $\\div10$ en gain $=-20$ dB. Une octave ($\\times2$) donne $20\\log2\\approx6$ dB.\nPente $-2$ (2e ordre, double intégrateur) : $-40$ dB/déc.",
+     "notions": [
+      "Diagramme de Bode"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-a-q2",
+     "enonce": "$H(p)=\\dfrac{50}{p+10}$. Gain statique et pulsation de cassure ?",
+     "choix": [
+      "Gain statique 5 (14 dB), cassure à 10 rad/s",
+      "Gain statique 50 (34 dB), cassure à 10 rad/s",
+      "Gain statique 5, cassure à 0,1 rad/s",
+      "Gain statique 50, cassure à 1 rad/s"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Toujours **normaliser** : $\\frac{50}{p+10}=\\frac{5}{1+p/10}$. Le gain statique est $H(0)=5$, soit $20\\log5\\approx14$ dB, et la cassure est en $\\omega=10$ rad/s.\nErreur classique : lire 50 directement.",
+     "notions": [
+      "Diagramme de Bode"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-a-q3",
+     "enonce": "Premier ordre $\\dfrac{K}{1+Tp}$. Cochez les affirmations vraies.",
+     "choix": [
+      "En $\\omega=1/T$, le gain réel est 3 dB sous l'asymptote et la phase vaut $-45^\\circ$",
+      "La réponse indicielle atteint 63 % de sa valeur finale en $t=T$",
+      "Le temps de réponse à 5 % vaut $3T$",
+      "Au-delà de la cassure, la pente est de $-40$ dB/déc"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "explication": "$|1+j|=\\sqrt2\\Rightarrow-3$ dB ; $\\arg=-\\arctan1=-45^\\circ$.\n$1-e^{-1}\\approx0{,}63$ et $1-e^{-3}\\approx0{,}95$.\nUn seul pôle donne une pente $-1$, soit $-20$ dB/déc.",
+     "type": "multiple",
+     "notions": [
+      "Premier ordre",
+      "Réponse indicielle, pôles dominants",
+      "Diagramme de Bode"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-a-q4",
+     "enonce": "$H(p)=\\dfrac{5}{p\\,(1+p/5)}$. Cochez les affirmations vraies.",
+     "choix": [
+      "L'asymptote basse fréquence passe par 14 dB en $\\omega=1$",
+      "L'asymptote coupe 0 dB en $\\omega=5$",
+      "Le gain réel en $\\omega=5$ vaut environ $-3$ dB et la phase $-135^\\circ$",
+      "La phase vaut $0^\\circ$ aux basses fréquences"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "explication": "Basses fréquences : $\\frac{5}{p}$, pente $-1$ passant par $20\\log5\\approx14$ dB en $\\omega=1$ ; elle perd 14 dB sur $\\log5\\approx0{,}7$ décade, donc atteint 0 dB en $\\omega=5$, où commence la pente $-2$.\nValeur réelle en 5 : $\\frac{5}{5\\sqrt2}$, soit $-3$ dB. Phase : $-90^\\circ$ (intégrateur) $-45^\\circ$ (cassure) $=-135^\\circ$.\nAvec un intégrateur, la phase basse fréquence vaut $-90^\\circ$, pas $0^\\circ$.",
+     "type": "multiple",
+     "notions": [
+      "Diagramme de Bode"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-a-q5",
+     "enonce": "Quel transfert, à minimum de phase, a le diagramme de gain asymptotique ci-dessous (plateau à 20 dB, cassures en 2 et 50 rad/s) ?",
+     "choix": [
+      "$\\dfrac{10}{(1+p/2)(1+p/50)}$",
+      "$\\dfrac{20}{(1+p/2)(1+p/50)}$",
+      "$\\dfrac{10}{(1+2p)(1+50p)}$",
+      "$\\dfrac{10(1+p/50)}{1+p/2}$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "20 dB $\\Leftrightarrow K=10$. La pente passe de 0 à $-1$ en 2 rad/s puis de $-1$ à $-2$ en 50 rad/s : deux pôles simples, $(1+p/2)$ et $(1+p/50)$.\n$(1+2p)$ aurait sa cassure en $0{,}5$ rad/s. Un zéro ferait **remonter** la pente. « Minimum de phase » est précisé car le gain seul ne distingue pas $1+p/2$ de $1-p/2$.",
+     "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='440' height='250' viewBox='0 0 440 250' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a16' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><line x1='52.0' y1='14' x2='52.0' y2='212' stroke='#ddd'/><line x1='145.0' y1='14' x2='145.0' y2='212' stroke='#ddd'/><line x1='238.0' y1='14' x2='238.0' y2='212' stroke='#ddd'/><line x1='331.0' y1='14' x2='331.0' y2='212' stroke='#ddd'/><line x1='424.0' y1='14' x2='424.0' y2='212' stroke='#ddd'/><line x1='52' y1='212.0' x2='424' y2='212.0' stroke='#ddd'/><line x1='52' y1='168.0' x2='424' y2='168.0' stroke='#ddd'/><line x1='52' y1='124.0' x2='424' y2='124.0' stroke='#ddd'/><line x1='52' y1='80.0' x2='424' y2='80.0' stroke='#ddd'/><line x1='52' y1='36.0' x2='424' y2='36.0' stroke='#ddd'/><rect x='52' y='14' width='372' height='198' fill='none' stroke='#000'/><text x='52.0' y='227.0' text-anchor='middle' font-size='11'>0,1</text><text x='145.0' y='227.0' text-anchor='middle' font-size='11'>1</text><text x='238.0' y='227.0' text-anchor='middle' font-size='11'>10</text><text x='331.0' y='227.0' text-anchor='middle' font-size='11'>100</text><text x='424.0' y='227.0' text-anchor='middle' font-size='11'>1000</text><text x='47.0' y='216.0' text-anchor='end' font-size='11'>−60</text><text x='47.0' y='172.0' text-anchor='end' font-size='11'>−40</text><text x='47.0' y='128.0' text-anchor='end' font-size='11'>−20</text><text x='47.0' y='84.0' text-anchor='end' font-size='11'>0</text><text x='47.0' y='40.0' text-anchor='end' font-size='11'>20</text><text x='238.0' y='245.0' text-anchor='middle' font-size='12'>ω (rad/s), échelle log</text><text x='14.0' y='113.0' text-anchor='middle' font-size='12' transform='rotate(-90 14 113.0)'>gain (dB)</text><line x1='173.0' y1='14' x2='173.0' y2='212' stroke='#555' stroke-dasharray='4,4'/><text x='177.0' y='26.0' text-anchor='start' font-size='11'>2</text><line x1='303.0' y1='14' x2='303.0' y2='212' stroke='#555' stroke-dasharray='4,4'/><text x='307.0' y='26.0' text-anchor='start' font-size='11'>50</text><clipPath id='c17'><rect x='52' y='14' width='372' height='198'/></clipPath><g clip-path='url(#c17)'><path d='M52.0,36.0 L54.3,36.0 L56.7,36.0 L59.0,36.0 L61.3,36.0 L63.6,36.0 L66.0,36.0 L68.3,36.0 L70.6,36.0 L72.9,36.0 L75.2,36.0 L77.6,36.0 L79.9,36.0 L82.2,36.0 L84.5,36.0 L86.9,36.0 L89.2,36.0 L91.5,36.0 L93.8,36.0 L96.2,36.0 L98.5,36.0 L100.8,36.0 L103.2,36.0 L105.5,36.0 L107.8,36.0 L110.1,36.0 L112.5,36.0 L114.8,36.0 L117.1,36.0 L119.4,36.0 L121.8,36.0 L124.1,36.0 L126.4,36.0 L128.7,36.0 L131.1,36.0 L133.4,36.0 L135.7,36.0 L138.0,36.0 L140.4,36.0 L142.7,36.0 L145.0,36.0 L147.3,36.0 L149.7,36.0 L152.0,36.0 L154.3,36.0 L156.6,36.0 L158.9,36.0 L161.3,36.0 L163.6,36.0 L165.9,36.0 L168.2,36.0 L170.6,36.0 L172.9,36.0 L175.2,37.1 L177.6,38.2 L179.9,39.3 L182.2,40.4 L184.5,41.5 L186.8,42.6 L189.2,43.7 L191.5,44.8 L193.8,45.9 L196.2,47.0 L198.5,48.1 L200.8,49.2 L203.1,50.3 L205.4,51.4 L207.8,52.5 L210.1,53.6 L212.4,54.7 L214.8,55.8 L217.1,56.9 L219.4,58.0 L221.7,59.1 L224.1,60.2 L226.4,61.3 L228.7,62.4 L231.0,63.5 L233.3,64.6 L235.7,65.7 L238.0,66.8 L240.3,67.9 L242.6,69.0 L245.0,70.1 L247.3,71.2 L249.6,72.3 L251.9,73.4 L254.3,74.5 L256.6,75.6 L258.9,76.7 L261.2,77.8 L263.6,78.9 L265.9,80.0 L268.2,81.1 L270.6,82.2 L272.9,83.3 L275.2,84.4 L277.5,85.5 L279.9,86.6 L282.2,87.7 L284.5,88.8 L286.8,89.9 L289.1,91.0 L291.5,92.1 L293.8,93.2 L296.1,94.3 L298.4,95.4 L300.8,96.5 L303.1,97.6 L305.4,99.8 L307.8,102.0 L310.1,104.2 L312.4,106.4 L314.7,108.6 L317.1,110.8 L319.4,113.0 L321.7,115.2 L324.0,117.4 L326.4,119.6 L328.7,121.8 L331.0,124.0 L333.3,126.2 L335.6,128.4 L338.0,130.6 L340.3,132.8 L342.6,135.0 L344.9,137.2 L347.3,139.4 L349.6,141.6 L351.9,143.8 L354.2,146.0 L356.6,148.2 L358.9,150.4 L361.2,152.6 L363.6,154.8 L365.9,157.0 L368.2,159.2 L370.5,161.4 L372.9,163.6 L375.2,165.8 L377.5,168.0 L379.8,170.2 L382.1,172.4 L384.5,174.6 L386.8,176.8 L389.1,179.0 L391.4,181.2 L393.8,183.4 L396.1,185.6 L398.4,187.8 L400.8,190.0 L403.1,192.2 L405.4,194.4 L407.7,196.6 L410.1,198.8 L412.4,201.0 L414.7,203.2 L417.0,205.4 L419.4,207.6 L421.7,209.8 L424.0,212.0' fill='none' stroke='#000' stroke-width='2.4'/></g></svg>",
+     "legende": "Gain asymptotique en dB, pulsation en échelle logarithmique.",
+     "notions": [
+      "Non minimum de phase, retard",
+      "Diagramme de Bode"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-a-q6",
+     "enonce": "Pour un transfert à minimum de phase avec $n$ pôles et $m$ zéros ($n>m$), aux hautes fréquences :",
+     "choix": [
+      "La pente vaut $-(n-m)\\times20$ dB/déc et la phase tend vers $-(n-m)\\times90^\\circ$",
+      "La pente vaut $-n\\times20$ dB/déc",
+      "La phase tend vers $-n\\times90^\\circ$",
+      "Le gain tend vers le gain statique"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "En haute fréquence, $H\\sim\\frac{b_m}{a_n}p^{m-n}$ : seul le **degré relatif** $n-m$ compte.\nC'est le même degré relatif qui fixe la tangente à l'origine de la réponse indicielle.",
+     "notions": [
+      "Non minimum de phase, retard",
+      "Réponse indicielle, pôles dominants",
+      "Diagramme de Bode"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-a-q7",
+     "enonce": "Pour un gain statique $K<0$ (ex. $H=\\frac{-2}{1+p}$), la phase basse fréquence vaut :",
+     "choix": [
+      "$\\pm180^\\circ$",
+      "$0^\\circ$",
+      "$-90^\\circ$",
+      "$+90^\\circ$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$-2=2e^{j\\pi}$ : un signe moins ajoute $180^\\circ$ (ou retire, c'est équivalent modulo $360^\\circ$). Le gain en dB n'est pas affecté : $20\\log2$.",
+     "notions": [
+      "Diagramme de Bode"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-a-q8",
+     "enonce": "Un gain de $-6$ dB correspond à une amplitude multipliée par environ :",
+     "choix": [
+      "$0{,}5$",
+      "$0{,}25$",
+      "$0{,}6$",
+      "$0{,}1$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$20\\log_{10}(0{,}5)=-20\\log_{10}2\\approx-6{,}02$ dB. Repères : $\\times\\sqrt2\\leftrightarrow+3$ dB, $\\times2\\leftrightarrow+6$ dB, $\\times10\\leftrightarrow+20$ dB, $\\times0{,}1\\leftrightarrow-20$ dB.",
+     "notions": [
+      "Diagramme de Bode"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-a-q9",
+     "enonce": "$H(p)=\\dfrac{10(1+p)}{p\\,(1+p/100)}$. Décrire l'asymptote de gain.",
+     "choix": [
+      "Pente $-1$ jusqu'à 1 rad/s (20 dB en $\\omega=1$), plateau à 20 dB entre 1 et 100 rad/s, pente $-1$ au-delà",
+      "Plateau à 20 dB jusqu'à 1, pente $-1$ ensuite",
+      "Pente $-1$ partout",
+      "Pente $-1$ jusqu'à 1, pente $-2$ de 1 à 100, pente $-1$ au-delà"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Basses fréquences : $\\frac{10}{p}$, pente $-1$, 20 dB en $\\omega=1$. Le zéro en 1 ajoute $+1$ : pente 0 (plateau à 20 dB). Le pôle en 100 retire 1 : pente $-1$.\nPhase : $-90^\\circ\\to0^\\circ$ (vers 1–100) $\\to-90^\\circ$. C'est la forme d'un correcteur proportionnel-intégral filtré.",
+     "notions": [
+      "Diagramme de Bode"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-a-q10",
+     "enonce": "Premier ordre $\\frac{1}{1+Tp}$ : quelle est la phase réelle en $\\omega=\\frac{10}{T}$ ?",
+     "choix": [
+      "Environ $-84^\\circ$",
+      "Exactement $-90^\\circ$",
+      "$-45^\\circ$",
+      "Environ $-63^\\circ$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$-\\arctan10\\approx-84{,}3^\\circ$. La phase asymptotique saute de $0^\\circ$ à $-90^\\circ$ à la cassure, mais la phase réelle évolue sur environ deux décades : $-6^\\circ$ en $\\frac{0{,}1}{T}$, $-45^\\circ$ en $\\frac1T$, $-84^\\circ$ en $\\frac{10}{T}$.",
+     "notions": [
+      "Premier ordre",
+      "Diagramme de Bode"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-a-num1",
+     "type": "numerique",
+     "enonce": "Gain **réel** (pas asymptotique) de $H(p)=\\dfrac{10}{1+p/2}$ en $\\omega=20$ rad/s, en dB ?",
+     "reponse": -0.04,
+     "explication": "$|H(j20)|=\\frac{10}{|1+10j|}=\\frac{10}{\\sqrt{101}}\\approx0{,}995$, soit $-0{,}04$ dB $\\approx0$ dB.\nContrôle asymptotique : 20 dB jusqu'à 2 rad/s, puis $-20$ dB/déc ; une décade plus loin (20 rad/s) on est à 0 dB. Une décade après la cassure, l'asymptote est quasi exacte.",
+     "tolerance": 0.3,
+     "unite": "dB",
+     "notions": [
+      "Diagramme de Bode",
+      "Premier ordre"
+     ],
+     "page": 5
+    }
+   ]
+  },
+  {
+   "id": "bode-b",
+   "titre": "3.B — Second ordre, pôles dominants, réponses indicielles",
+   "page": 5,
+   "notions": [
+    "Second ordre",
+    "Réponse indicielle"
+   ],
+   "questions": [
+    {
+     "id": "bode-b-q1",
+     "enonce": "Second ordre $\\dfrac{K}{1+2\\zeta\\frac p{\\omega_0}+\\frac{p^2}{\\omega_0^2}}$ avec $\\zeta=0{,}5$. Dépassement indiciel ?",
+     "choix": [
+      "Environ 16 %",
+      "Environ 5 %",
+      "Environ 50 %",
+      "Aucun dépassement"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$D=\\exp\\!\\big(-\\frac{\\pi\\zeta}{\\sqrt{1-\\zeta^2}}\\big)=\\exp\\!\\big(-\\frac{0{,}5\\pi}{0{,}866}\\big)=e^{-1{,}81}\\approx0{,}16$.\nRepères : $\\zeta=0{,}7\\to\\approx5\\,\\%$ ; $\\zeta=0{,}5\\to16\\,\\%$ ; $\\zeta=0{,}2\\to53\\,\\%$ ; $\\zeta\\ge1$ : pas de dépassement.",
+     "notions": [
+      "Second ordre"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-b-q2",
+     "enonce": "$H(p)=\\dfrac{100}{p^2+10p+100}$. Cochez les affirmations vraies.",
+     "choix": [
+      "$\\omega_0=10$ rad/s et $\\zeta=0{,}5$",
+      "Il y a une résonance, en $\\omega_r=10\\sqrt{1-2\\zeta^2}\\approx7{,}1$ rad/s",
+      "$|H(j\\omega_0)|=1$, soit 0 dB",
+      "Temps de réponse à 5 % de l'ordre de $\\frac{3}{\\zeta\\omega_0}=0{,}6$ s",
+      "La phase en $\\omega_0$ vaut $-45^\\circ$"
+     ],
+     "reponses": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "explication": "$\\omega_0^2=100$, $2\\zeta\\omega_0=10\\Rightarrow\\zeta=0{,}5<\\frac{\\sqrt2}2$ : résonance en $\\omega_0\\sqrt{1-2\\cdot0{,}25}=\\frac{10}{\\sqrt2}$.\n$|H(j\\omega_0)|=\\frac{K}{2\\zeta}=1$ : 0 dB (la résonance est un peu avant $\\omega_0$, à $+1{,}25$ dB).\nPour **tout** second ordre, la phase en $\\omega_0$ vaut $-90^\\circ$ (pas $-45^\\circ$, valeur du 1er ordre en sa cassure).",
+     "type": "multiple",
+     "notions": [
+      "Second ordre",
+      "Diagramme de Bode"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-b-q3",
+     "enonce": "À quelle condition un second ordre présente-t-il une **résonance** (maximum de $|H(j\\omega)|$ supérieur au gain statique) ?",
+     "choix": [
+      "$\\zeta<\\frac{\\sqrt2}{2}\\approx0{,}707$",
+      "$\\zeta<1$",
+      "$\\zeta<0{,}5$",
+      "Toujours"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$\\omega_r=\\omega_0\\sqrt{1-2\\zeta^2}$ n'existe que si $1-2\\zeta^2>0$.\nAttention : pour $0{,}707<\\zeta<1$, la réponse indicielle **dépasse** (pôles complexes) mais il n'y a pas de résonance. Dépassement temporel et résonance fréquentielle ne sont pas équivalents.",
+     "notions": [
+      "Second ordre"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-b-q4",
+     "enonce": "Second ordre avec $\\zeta=0{,}1$ et $K=1$. Hauteur du pic de résonance (environ) ?",
+     "choix": [
+      "$+14$ dB",
+      "$+20$ dB",
+      "$+6$ dB",
+      "$+3$ dB"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$|H(j\\omega_0)|=\\frac{1}{2\\zeta}=5$, soit $20\\log5\\approx14$ dB (le maximum vrai, très proche de $\\omega_0$ pour $\\zeta$ faible, est presque identique).\nC'est l'écart $20\\log\\frac{1}{2\\zeta}$ à ajouter à l'asymptote au niveau de la cassure.",
+     "notions": [
+      "Second ordre",
+      "Diagramme de Bode"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-b-q5",
+     "enonce": "Second ordre $\\omega_0=2$ rad/s, $\\zeta=0{,}5$. Instant du premier maximum de la réponse indicielle ?",
+     "choix": [
+      "$t_m=\\dfrac{\\pi}{\\omega_0\\sqrt{1-\\zeta^2}}\\approx1{,}8$ s",
+      "$t_m=\\dfrac{\\pi}{\\omega_0}\\approx1{,}6$ s",
+      "$t_m=\\dfrac{3}{\\zeta\\omega_0}=3$ s",
+      "$t_m=\\dfrac{1}{\\omega_0}=0{,}5$ s"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$\\omega_p=\\omega_0\\sqrt{1-\\zeta^2}=2\\times0{,}866=1{,}73$ rad/s (pseudo-pulsation), et le premier maximum arrive après une demi-pseudo-période : $\\frac{\\pi}{1{,}73}\\approx1{,}81$ s.\n$\\frac3{\\zeta\\omega_0}$ est le temps de réponse, pas l'instant du pic.",
+     "notions": [
+      "Second ordre",
+      "Réponse indicielle, pôles dominants"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-b-q6",
+     "enonce": "Un système a pour pôles $-1\\pm2j$ et $-10$. Cochez les affirmations vraies.",
+     "choix": [
+      "Les pôles dominants sont $-1\\pm2j$",
+      "Le temps de réponse est de l'ordre de 3 s",
+      "Le pôle $-10$ impose un temps de réponse de 0,3 s",
+      "La réponse indicielle présente des oscillations amorties à environ 2 rad/s"
+     ],
+     "reponses": [
+      0,
+      1,
+      3
+     ],
+     "explication": "Les pôles **les plus proches de l'axe imaginaire** s'éteignent le plus lentement : $e^{-t}$ contre $e^{-10t}$.\n$\\zeta\\omega_0=-\\Re(\\text{pôle})=1$, donc $t_r\\approx\\frac3{\\zeta\\omega_0}=3$ s. Partie imaginaire 2 : pseudo-pulsation 2 rad/s.\nLe pôle en $-10$ ne fait qu'arrondir le tout début de la réponse.",
+     "type": "multiple",
+     "notions": [
+      "Réponse indicielle, pôles dominants"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-b-q7",
+     "enonce": "Que dit le **degré relatif** $r=n-m$ d'un transfert sur sa réponse indicielle ?",
+     "choix": [
+      "$r=1$ : tangente à l'origine non nulle ; $r\\ge2$ : tangente horizontale",
+      "$r=1$ : tangente horizontale ; $r\\ge2$ : tangente non nulle",
+      "Il donne le temps de réponse",
+      "Il donne le dépassement"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "La pente initiale vaut $\\lim p^2Y=\\lim pH(p)$ : finie non nulle si $r=1$, nulle si $r\\ge2$. Si $r=0$, la sortie saute dès $t=0^+$.\nLe temps de réponse dépend des pôles dominants, le dépassement de leur amortissement.",
+     "notions": [
+      "Second ordre",
+      "Réponse indicielle, pôles dominants"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-b-q8",
+     "enonce": "$T_a=\\dfrac{p^2+4}{p(p^2+9)}$ et $T_b=\\dfrac{1}{p(p^2+9)}$. Cochez les affirmations vraies sur leurs réponses indicielles.",
+     "choix": [
+      "Les deux divergent (pôle en 0 : intégrateur)",
+      "Les deux contiennent une oscillation non amortie à 3 rad/s",
+      "$T_a$ part avec une tangente non nulle, $T_b$ avec une tangente horizontale",
+      "Les deux contiennent une oscillation à 2 rad/s"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "explication": "Pôle en 0 + échelon $\\Rightarrow$ pôle double en 0 dans $Y$ : rampe. Pôles $\\pm3j$ : oscillation entretenue à 3 rad/s.\nLes zéros $\\pm2j$ de $T_a$ ne créent pas d'oscillation : ils **bloqueraient** une entrée à 2 rad/s.\nDegré relatif : $T_a$ : $3-2=1$ (pente non nulle) ; $T_b$ : 3 (départ très plat).",
+     "type": "multiple",
+     "notions": [
+      "Second ordre",
+      "Réponse indicielle, pôles dominants"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-b-q9",
+     "enonce": "$T(p)=\\dfrac{1}{(0{,}04p^2+0{,}08p+1)(2p+1)}$. Quelle description de la réponse indicielle est la bonne ?",
+     "choix": [
+      "Converge vers 1 en environ 6 s, avec une petite oscillation amortie vers 5 rad/s, et départ à tangente horizontale",
+      "Diverge en rampe",
+      "Converge vers 1 en environ 0,6 s",
+      "Oscillation entretenue à 5 rad/s"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Second ordre : $\\frac1{\\omega_0^2}=0{,}04\\Rightarrow\\omega_0=5$ ; $\\frac{2\\zeta}{\\omega_0}=0{,}08\\Rightarrow\\zeta=0{,}2$ : pôles $-1\\pm4{,}9j$, mode qui s'éteint en $\\approx3$ s.\nPremier ordre : $T=2$ s, pôle $-0{,}5$, le plus proche de l'axe : **dominant**, réponse en $3T\\approx6$ s.\nGain statique 1 ; degré relatif 3 : départ plat.",
+     "notions": [
+      "Second ordre",
+      "Réponse indicielle, pôles dominants"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-b-q10",
+     "enonce": "$H(p)=\\dfrac{p^2+1}{(p+1)^3}$ reçoit $u(t)=\\sin t$. En régime permanent, la sortie vaut :",
+     "choix": [
+      "0",
+      "$\\sin t$",
+      "$\\frac12\\sin t$",
+      "Elle diverge"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Les zéros $\\pm j$ donnent $H(j)=0$ : la composante à 1 rad/s est **complètement bloquée** (filtre réjecteur). Le système étant stable, le transitoire s'éteint et il ne reste rien.",
+     "notions": [
+      "Second ordre"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-b-svg1",
+     "type": "numerique",
+     "enonce": "Le diagramme de gain **réel** ci-dessous est celui d'un second ordre de gain statique 1 et $\\omega_0=10$ rad/s (asymptotes en pointillés). Estimez le coefficient d'amortissement $\\zeta$ à partir du pic.",
+     "reponse": 0.2,
+     "explication": "Le pic dépasse l'asymptote d'environ 8 dB en $\\omega_0$. Or $|H(j\\omega_0)|=\\frac{1}{2\\zeta}$ : $20\\log\\frac1{2\\zeta}=8\\Rightarrow\\frac{1}{2\\zeta}\\approx2{,}5\\Rightarrow\\zeta\\approx0{,}2$.\nRepères : $\\zeta=0{,}5\\to0$ dB, $\\zeta=0{,}25\\to6$ dB, $\\zeta=0{,}1\\to14$ dB.",
+     "tolerance": 0.04,
+     "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='440' height='250' viewBox='0 0 440 250' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a18' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><line x1='52.0' y1='14' x2='52.0' y2='212' stroke='#ddd'/><line x1='176.0' y1='14' x2='176.0' y2='212' stroke='#ddd'/><line x1='300.0' y1='14' x2='300.0' y2='212' stroke='#ddd'/><line x1='424.0' y1='14' x2='424.0' y2='212' stroke='#ddd'/><line x1='52' y1='212.0' x2='424' y2='212.0' stroke='#ddd'/><line x1='52' y1='159.2' x2='424' y2='159.2' stroke='#ddd'/><line x1='52' y1='106.4' x2='424' y2='106.4' stroke='#ddd'/><line x1='52' y1='53.6' x2='424' y2='53.6' stroke='#ddd'/><line x1='52' y1='27.2' x2='424' y2='27.2' stroke='#ddd'/><rect x='52' y='14' width='372' height='198' fill='none' stroke='#000'/><text x='52.0' y='227.0' text-anchor='middle' font-size='11'>1</text><text x='176.0' y='227.0' text-anchor='middle' font-size='11'>10</text><text x='300.0' y='227.0' text-anchor='middle' font-size='11'>100</text><text x='424.0' y='227.0' text-anchor='middle' font-size='11'>1000</text><text x='47.0' y='216.0' text-anchor='end' font-size='11'>−60</text><text x='47.0' y='163.2' text-anchor='end' font-size='11'>−40</text><text x='47.0' y='110.4' text-anchor='end' font-size='11'>−20</text><text x='47.0' y='57.6' text-anchor='end' font-size='11'>0</text><text x='47.0' y='31.2' text-anchor='end' font-size='11'>10</text><text x='238.0' y='245.0' text-anchor='middle' font-size='12'>ω (rad/s), échelle log</text><text x='14.0' y='113.0' text-anchor='middle' font-size='12' transform='rotate(-90 14 113.0)'>gain (dB)</text><clipPath id='c19'><rect x='52' y='14' width='372' height='198'/></clipPath><g clip-path='url(#c19)'><path d='M52.0,53.4 L54.1,53.4 L56.1,53.4 L58.2,53.3 L60.3,53.3 L62.3,53.3 L64.4,53.3 L66.5,53.2 L68.5,53.2 L70.6,53.2 L72.7,53.1 L74.7,53.1 L76.8,53.1 L78.9,53.0 L80.9,53.0 L83.0,52.9 L85.1,52.9 L87.1,52.8 L89.2,52.7 L91.3,52.7 L93.3,52.6 L95.4,52.5 L97.5,52.4 L99.5,52.3 L101.6,52.2 L103.7,52.1 L105.7,52.0 L107.8,51.9 L109.9,51.7 L111.9,51.6 L114.0,51.4 L116.1,51.2 L118.1,51.0 L120.2,50.8 L122.3,50.6 L124.3,50.3 L126.4,50.0 L128.5,49.7 L130.5,49.4 L132.6,49.1 L134.7,48.7 L136.7,48.2 L138.8,47.8 L140.9,47.2 L142.9,46.7 L145.0,46.1 L147.1,45.4 L149.1,44.6 L151.2,43.8 L153.3,42.9 L155.3,41.9 L157.4,40.9 L159.5,39.7 L161.5,38.4 L163.6,37.1 L165.7,35.7 L167.7,34.4 L169.8,33.2 L171.9,32.4 L173.9,32.1 L176.0,32.6 L178.1,33.9 L180.1,35.9 L182.2,38.5 L184.3,41.5 L186.3,44.5 L188.4,47.7 L190.5,50.7 L192.5,53.8 L194.6,56.7 L196.7,59.5 L198.7,62.3 L200.8,64.9 L202.9,67.5 L204.9,70.0 L207.0,72.5 L209.1,74.8 L211.1,77.2 L213.2,79.4 L215.3,81.7 L217.3,83.9 L219.4,86.0 L221.5,88.1 L223.5,90.2 L225.6,92.3 L227.7,94.3 L229.7,96.3 L231.8,98.3 L233.9,100.3 L235.9,102.3 L238.0,104.2 L240.1,106.1 L242.1,108.1 L244.2,110.0 L246.3,111.8 L248.3,113.7 L250.4,115.6 L252.5,117.5 L254.5,119.3 L256.6,121.2 L258.7,123.0 L260.7,124.8 L262.8,126.7 L264.9,128.5 L266.9,130.3 L269.0,132.1 L271.1,133.9 L273.1,135.7 L275.2,137.5 L277.3,139.3 L279.3,141.1 L281.4,142.9 L283.5,144.7 L285.5,146.5 L287.6,148.3 L289.7,150.1 L291.7,151.9 L293.8,153.7 L295.9,155.4 L297.9,157.2 L300.0,159.0 L302.1,160.8 L304.1,162.5 L306.2,164.3 L308.3,166.1 L310.3,167.9 L312.4,169.6 L314.5,171.4 L316.5,173.2 L318.6,174.9 L320.7,176.7 L322.7,178.5 L324.8,180.2 L326.9,182.0 L328.9,183.8 L331.0,185.5 L333.1,187.3 L335.1,189.1 L337.2,190.8 L339.3,192.6 L341.3,194.4 L343.4,196.1 L345.5,197.9 L347.5,199.6 L349.6,201.4 L351.7,203.2 L353.7,204.9 L355.8,206.7 L357.9,208.5 L359.9,210.2 L362.0,212.0 L364.1,213.7 L366.1,215.5 L368.2,217.3 L370.3,219.0 L372.3,220.8 L374.4,222.5 L376.5,224.3 L378.5,226.1 L380.6,227.8 L382.7,229.6 L384.7,231.4 L386.8,233.1 L388.9,234.9 L390.9,236.6 L393.0,238.4 L395.1,240.2 L397.1,241.9 L399.2,243.7 L401.3,245.4 L403.3,247.2 L405.4,249.0 L407.5,250.7 L409.5,252.5 L411.6,254.2 L413.7,256.0 L415.7,257.8 L417.8,259.5 L419.9,261.3 L421.9,263.0 L424.0,264.8' fill='none' stroke='#000' stroke-width='2'/><path d='M52.0,53.6 L176.0,53.6 L424.0,264.8' fill='none' stroke='#000' stroke-width='1.2' stroke-dasharray='5,4'/></g></svg>",
+     "notions": [
+      "Second ordre",
+      "Diagramme de Bode"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-b-svg2",
+     "enonce": "La courbe ci-dessous est la réponse indicielle unitaire d'un système stable. Quel transfert lui correspond ?",
+     "choix": [
+      "$\\dfrac{1-0{,}5p}{(1+p)^2}$",
+      "$\\dfrac{1+0{,}5p}{(1+p)^2}$",
+      "$\\dfrac{1}{(1+p)^2}$",
+      "$\\dfrac{0{,}5p-1}{(1+p)^2}$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "La sortie **part d'abord dans le mauvais sens** (creux vers $-0{,}07$) avant de monter vers 1 : signature d'un zéro à partie réelle positive (non minimum de phase).\nPente initiale : $\\lim p^2Y=\\lim pH=\\frac{-0{,}5p^2}{p^2}\\to-0{,}5$ pour le 1er transfert ; $+0{,}5$ pour le 2e ; 0 pour le 3e (degré relatif 2, départ plat sans creux).\nLe 4e a un gain statique $-1$ : la sortie finirait à $-1$.",
+     "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='440' height='250' viewBox='0 0 440 250' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a20' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><line x1='52.0' y1='14' x2='52.0' y2='212' stroke='#ddd'/><line x1='89.2' y1='14' x2='89.2' y2='212' stroke='#ddd'/><line x1='126.4' y1='14' x2='126.4' y2='212' stroke='#ddd'/><line x1='163.6' y1='14' x2='163.6' y2='212' stroke='#ddd'/><line x1='200.8' y1='14' x2='200.8' y2='212' stroke='#ddd'/><line x1='238.0' y1='14' x2='238.0' y2='212' stroke='#ddd'/><line x1='275.2' y1='14' x2='275.2' y2='212' stroke='#ddd'/><line x1='312.4' y1='14' x2='312.4' y2='212' stroke='#ddd'/><line x1='349.6' y1='14' x2='349.6' y2='212' stroke='#ddd'/><line x1='386.8' y1='14' x2='386.8' y2='212' stroke='#ddd'/><line x1='424.0' y1='14' x2='424.0' y2='212' stroke='#ddd'/><line x1='52' y1='198.8' x2='424' y2='198.8' stroke='#ddd'/><line x1='52' y1='172.4' x2='424' y2='172.4' stroke='#ddd'/><line x1='52' y1='146.0' x2='424' y2='146.0' stroke='#ddd'/><line x1='52' y1='119.6' x2='424' y2='119.6' stroke='#ddd'/><line x1='52' y1='93.2' x2='424' y2='93.2' stroke='#ddd'/><line x1='52' y1='66.8' x2='424' y2='66.8' stroke='#ddd'/><line x1='52' y1='40.4' x2='424' y2='40.4' stroke='#ddd'/><line x1='52' y1='14.0' x2='424' y2='14.0' stroke='#ddd'/><rect x='52' y='14' width='372' height='198' fill='none' stroke='#000'/><text x='52.0' y='227.0' text-anchor='middle' font-size='11'>0</text><text x='89.2' y='227.0' text-anchor='middle' font-size='11'>1</text><text x='126.4' y='227.0' text-anchor='middle' font-size='11'>2</text><text x='163.6' y='227.0' text-anchor='middle' font-size='11'>3</text><text x='200.8' y='227.0' text-anchor='middle' font-size='11'>4</text><text x='238.0' y='227.0' text-anchor='middle' font-size='11'>5</text><text x='275.2' y='227.0' text-anchor='middle' font-size='11'>6</text><text x='312.4' y='227.0' text-anchor='middle' font-size='11'>7</text><text x='349.6' y='227.0' text-anchor='middle' font-size='11'>8</text><text x='386.8' y='227.0' text-anchor='middle' font-size='11'>9</text><text x='424.0' y='227.0' text-anchor='middle' font-size='11'>10</text><text x='47.0' y='202.8' text-anchor='end' font-size='11'>−0,2</text><text x='47.0' y='176.4' text-anchor='end' font-size='11'>0</text><text x='47.0' y='150.0' text-anchor='end' font-size='11'>0,2</text><text x='47.0' y='123.6' text-anchor='end' font-size='11'>0,4</text><text x='47.0' y='97.2' text-anchor='end' font-size='11'>0,6</text><text x='47.0' y='70.8' text-anchor='end' font-size='11'>0,8</text><text x='47.0' y='44.4' text-anchor='end' font-size='11'>1</text><text x='47.0' y='18.0' text-anchor='end' font-size='11'>1,2</text><text x='238.0' y='245.0' text-anchor='middle' font-size='12'>t (s)</text><text x='14.0' y='113.0' text-anchor='middle' font-size='12' transform='rotate(-90 14 113.0)'>y(t)</text><line x1='52' y1='40.4' x2='424' y2='40.4' stroke='#555' stroke-dasharray='6,4'/><line x1='52' y1='172.4' x2='424' y2='172.4' stroke='#555' stroke-dasharray='2,3'/><clipPath id='c21'><rect x='52' y='14' width='372' height='198'/></clipPath><g clip-path='url(#c21)'><path d='M52.0,172.4 L52.7,173.7 L53.5,174.8 L54.2,175.9 L55.0,176.9 L55.7,177.8 L56.5,178.5 L57.2,179.3 L58.0,179.9 L58.7,180.4 L59.4,180.9 L60.2,181.3 L60.9,181.6 L61.7,181.9 L62.4,182.1 L63.2,182.2 L63.9,182.3 L64.6,182.3 L65.4,182.2 L66.1,182.1 L66.9,182.0 L67.6,181.8 L68.4,181.5 L69.1,181.2 L69.9,180.9 L70.6,180.5 L71.3,180.1 L72.1,179.6 L72.8,179.1 L73.6,178.6 L74.3,178.0 L75.1,177.4 L75.8,176.8 L76.6,176.2 L77.3,175.5 L78.0,174.8 L78.8,174.0 L79.5,173.3 L80.3,172.5 L81.0,171.7 L81.8,170.9 L82.5,170.0 L83.2,169.2 L84.0,168.3 L84.7,167.4 L85.5,166.5 L86.2,165.6 L87.0,164.7 L87.7,163.7 L88.5,162.8 L89.2,161.8 L89.9,160.8 L90.7,159.8 L91.4,158.8 L92.2,157.8 L92.9,156.8 L93.7,155.8 L94.4,154.8 L95.2,153.8 L95.9,152.8 L96.6,151.7 L97.4,150.7 L98.1,149.6 L98.9,148.6 L99.6,147.6 L100.4,146.5 L101.1,145.5 L101.8,144.4 L102.6,143.4 L103.3,142.3 L104.1,141.3 L104.8,140.3 L105.6,139.2 L106.3,138.2 L107.1,137.2 L107.8,136.1 L108.5,135.1 L109.3,134.1 L110.0,133.0 L110.8,132.0 L111.5,131.0 L112.3,130.0 L113.0,129.0 L113.8,128.0 L114.5,127.0 L115.2,126.0 L116.0,125.0 L116.7,124.0 L117.5,123.1 L118.2,122.1 L119.0,121.1 L119.7,120.2 L120.4,119.2 L121.2,118.3 L121.9,117.3 L122.7,116.4 L123.4,115.5 L124.2,114.6 L124.9,113.7 L125.7,112.8 L126.4,111.9 L127.1,111.0 L127.9,110.1 L128.6,109.2 L129.4,108.3 L130.1,107.5 L130.9,106.6 L131.6,105.8 L132.4,104.9 L133.1,104.1 L133.8,103.3 L134.6,102.5 L135.3,101.7 L136.1,100.9 L136.8,100.1 L137.6,99.3 L138.3,98.5 L139.0,97.7 L139.8,97.0 L140.5,96.2 L141.3,95.5 L142.0,94.7 L142.8,94.0 L143.5,93.3 L144.3,92.6 L145.0,91.9 L145.7,91.2 L146.5,90.5 L147.2,89.8 L148.0,89.1 L148.7,88.4 L149.5,87.8 L150.2,87.1 L151.0,86.5 L151.7,85.8 L152.4,85.2 L153.2,84.6 L153.9,84.0 L154.7,83.3 L155.4,82.7 L156.2,82.1 L156.9,81.5 L157.6,81.0 L158.4,80.4 L159.1,79.8 L159.9,79.3 L160.6,78.7 L161.4,78.2 L162.1,77.6 L162.9,77.1 L163.6,76.5 L164.3,76.0 L165.1,75.5 L165.8,75.0 L166.6,74.5 L167.3,74.0 L168.1,73.5 L168.8,73.0 L169.6,72.5 L170.3,72.1 L171.0,71.6 L171.8,71.1 L172.5,70.7 L173.3,70.2 L174.0,69.8 L174.8,69.4 L175.5,68.9 L176.2,68.5 L177.0,68.1 L177.7,67.7 L178.5,67.3 L179.2,66.9 L180.0,66.5 L180.7,66.1 L181.5,65.7 L182.2,65.3 L182.9,64.9 L183.7,64.6 L184.4,64.2 L185.2,63.8 L185.9,63.5 L186.7,63.1 L187.4,62.8 L188.2,62.4 L188.9,62.1 L189.6,61.8 L190.4,61.4 L191.1,61.1 L191.9,60.8 L192.6,60.5 L193.4,60.2 L194.1,59.9 L194.8,59.6 L195.6,59.3 L196.3,59.0 L197.1,58.7 L197.8,58.4 L198.6,58.1 L199.3,57.9 L200.1,57.6 L200.8,57.3 L201.5,57.1 L202.3,56.8 L203.0,56.5 L203.8,56.3 L204.5,56.0 L205.3,55.8 L206.0,55.6 L206.8,55.3 L207.5,55.1 L208.2,54.8 L209.0,54.6 L209.7,54.4 L210.5,54.2 L211.2,54.0 L212.0,53.7 L212.7,53.5 L213.4,53.3 L214.2,53.1 L214.9,52.9 L215.7,52.7 L216.4,52.5 L217.2,52.3 L217.9,52.1 L218.7,51.9 L219.4,51.8 L220.1,51.6 L220.9,51.4 L221.6,51.2 L222.4,51.1 L223.1,50.9 L223.9,50.7 L224.6,50.5 L225.4,50.4 L226.1,50.2 L226.8,50.1 L227.6,49.9 L228.3,49.8 L229.1,49.6 L229.8,49.5 L230.6,49.3 L231.3,49.2 L232.0,49.0 L232.8,48.9 L233.5,48.7 L234.3,48.6 L235.0,48.5 L235.8,48.3 L236.5,48.2 L237.3,48.1 L238.0,48.0 L238.7,47.8 L239.5,47.7 L240.2,47.6 L241.0,47.5 L241.7,47.4 L242.5,47.2 L243.2,47.1 L244.0,47.0 L244.7,46.9 L245.4,46.8 L246.2,46.7 L246.9,46.6 L247.7,46.5 L248.4,46.4 L249.2,46.3 L249.9,46.2 L250.6,46.1 L251.4,46.0 L252.1,45.9 L252.9,45.8 L253.6,45.7 L254.4,45.6 L255.1,45.6 L255.9,45.5 L256.6,45.4 L257.3,45.3 L258.1,45.2 L258.8,45.1 L259.6,45.1 L260.3,45.0 L261.1,44.9 L261.8,44.8 L262.6,44.8 L263.3,44.7 L264.0,44.6 L264.8,44.5 L265.5,44.5 L266.3,44.4 L267.0,44.3 L267.8,44.3 L268.5,44.2 L269.2,44.1 L270.0,44.1 L270.7,44.0 L271.5,44.0 L272.2,43.9 L273.0,43.8 L273.7,43.8 L274.5,43.7 L275.2,43.7 L275.9,43.6 L276.7,43.6 L277.4,43.5 L278.2,43.5 L278.9,43.4 L279.7,43.4 L280.4,43.3 L281.2,43.3 L281.9,43.2 L282.6,43.2 L283.4,43.1 L284.1,43.1 L284.9,43.0 L285.6,43.0 L286.4,42.9 L287.1,42.9 L287.8,42.8 L288.6,42.8 L289.3,42.8 L290.1,42.7 L290.8,42.7 L291.6,42.6 L292.3,42.6 L293.1,42.6 L293.8,42.5 L294.5,42.5 L295.3,42.5 L296.0,42.4 L296.8,42.4 L297.5,42.4 L298.3,42.3 L299.0,42.3 L299.8,42.3 L300.5,42.2 L301.2,42.2 L302.0,42.2 L302.7,42.1 L303.5,42.1 L304.2,42.1 L305.0,42.0 L305.7,42.0 L306.4,42.0 L307.2,42.0 L307.9,41.9 L308.7,41.9 L309.4,41.9 L310.2,41.9 L310.9,41.8 L311.7,41.8 L312.4,41.8 L313.1,41.8 L313.9,41.7 L314.6,41.7 L315.4,41.7 L316.1,41.7 L316.9,41.6 L317.6,41.6 L318.4,41.6 L319.1,41.6 L319.8,41.6 L320.6,41.5 L321.3,41.5 L322.1,41.5 L322.8,41.5 L323.6,41.5 L324.3,41.4 L325.0,41.4 L325.8,41.4 L326.5,41.4 L327.3,41.4 L328.0,41.4 L328.8,41.3 L329.5,41.3 L330.3,41.3 L331.0,41.3 L331.7,41.3 L332.5,41.3 L333.2,41.2 L334.0,41.2 L334.7,41.2 L335.5,41.2 L336.2,41.2 L337.0,41.2 L337.7,41.2 L338.4,41.2 L339.2,41.1 L339.9,41.1 L340.7,41.1 L341.4,41.1 L342.2,41.1 L342.9,41.1 L343.6,41.1 L344.4,41.1 L345.1,41.0 L345.9,41.0 L346.6,41.0 L347.4,41.0 L348.1,41.0 L348.9,41.0 L349.6,41.0 L350.3,41.0 L351.1,41.0 L351.8,40.9 L352.6,40.9 L353.3,40.9 L354.1,40.9 L354.8,40.9 L355.6,40.9 L356.3,40.9 L357.0,40.9 L357.8,40.9 L358.5,40.9 L359.3,40.9 L360.0,40.8 L360.8,40.8 L361.5,40.8 L362.2,40.8 L363.0,40.8 L363.7,40.8 L364.5,40.8 L365.2,40.8 L366.0,40.8 L366.7,40.8 L367.5,40.8 L368.2,40.8 L368.9,40.8 L369.7,40.8 L370.4,40.8 L371.2,40.7 L371.9,40.7 L372.7,40.7 L373.4,40.7 L374.2,40.7 L374.9,40.7 L375.6,40.7 L376.4,40.7 L377.1,40.7 L377.9,40.7 L378.6,40.7 L379.4,40.7 L380.1,40.7 L380.8,40.7 L381.6,40.7 L382.3,40.7 L383.1,40.7 L383.8,40.7 L384.6,40.6 L385.3,40.6 L386.1,40.6 L386.8,40.6 L387.5,40.6 L388.3,40.6 L389.0,40.6 L389.8,40.6 L390.5,40.6 L391.3,40.6 L392.0,40.6 L392.8,40.6 L393.5,40.6 L394.2,40.6 L395.0,40.6 L395.7,40.6 L396.5,40.6 L397.2,40.6 L398.0,40.6 L398.7,40.6 L399.4,40.6 L400.2,40.6 L400.9,40.6 L401.7,40.6 L402.4,40.6 L403.2,40.6 L403.9,40.6 L404.7,40.6 L405.4,40.6 L406.1,40.5 L406.9,40.5 L407.6,40.5 L408.4,40.5 L409.1,40.5 L409.9,40.5 L410.6,40.5 L411.4,40.5 L412.1,40.5 L412.8,40.5 L413.6,40.5 L414.3,40.5 L415.1,40.5 L415.8,40.5 L416.6,40.5 L417.3,40.5 L418.0,40.5 L418.8,40.5 L419.5,40.5 L420.3,40.5 L421.0,40.5 L421.8,40.5 L422.5,40.5 L423.3,40.5 L424.0,40.5' fill='none' stroke='#000' stroke-width='2'/></g></svg>",
+     "notions": [
+      "Non minimum de phase, retard",
+      "Réponse indicielle, pôles dominants"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-b-num1",
+     "type": "numerique",
+     "enonce": "Dépassement indiciel (en %) d'un second ordre de coefficient d'amortissement $\\zeta=0{,}3$ ?",
+     "reponse": 37.2,
+     "explication": "$D=\\exp\\!\\big(-\\frac{\\pi\\zeta}{\\sqrt{1-\\zeta^2}}\\big)=\\exp\\!\\big(-\\frac{0{,}3\\pi}{0{,}954}\\big)=e^{-0{,}988}\\approx0{,}372$, soit 37 %.\nLe dépassement ne dépend que de $\\zeta$, pas de $\\omega_0$ ni du gain.",
+     "tolerance": 1.5,
+     "unite": "%",
+     "notions": [
+      "Second ordre"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-b-num2",
+     "type": "numerique",
+     "enonce": "Second ordre de gain statique 1 et $\\zeta=0{,}25$ : gain (en dB) à la pulsation propre $\\omega_0$ ?",
+     "reponse": 6.02,
+     "explication": "$|H(j\\omega_0)|=\\frac{K}{2\\zeta}=\\frac{1}{0{,}5}=2$, soit $20\\log2\\approx6$ dB.\nC'est l'écart à ajouter à l'asymptote (qui vaut 0 dB en $\\omega_0$) pour tracer la courbe réelle.",
+     "tolerance": 0.3,
+     "unite": "dB",
+     "notions": [
+      "Second ordre",
+      "Diagramme de Bode"
+     ],
+     "page": 5
+    }
+   ]
+  },
+  {
+   "id": "bode-c",
+   "titre": "3.C — Non minimum de phase, retard, filtres, Bode numérique",
+   "page": 5,
+   "notions": [
+    "Non minimum de phase, retard"
+   ],
+   "questions": [
+    {
+     "id": "bode-c-q1",
+     "enonce": "Un retard pur $e^{-\\tau p}$ avec $\\tau=0{,}1$ s, à $\\omega=10$ rad/s :",
+     "choix": [
+      "gain 0 dB, phase $-1$ rad $\\approx-57^\\circ$",
+      "gain $-20$ dB, phase $-57^\\circ$",
+      "gain 0 dB, phase $-90^\\circ$",
+      "gain $-3$ dB, phase $-45^\\circ$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$|e^{-j\\omega\\tau}|=1$ : le retard ne change **pas** le gain. Phase $-\\omega\\tau=-1$ rad.\nLa phase décroît linéairement en $\\omega$, donc sans limite : c'est pour cela qu'un retard est si pénalisant en boucle fermée.",
+     "notions": [
+      "Non minimum de phase, retard",
+      "Diagramme de Bode"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-c-q2",
+     "enonce": "Le passe-tout $H(p)=\\dfrac{1-p}{1+p}$. Cochez les affirmations vraies.",
+     "choix": [
+      "$|H(j\\omega)|=1$ pour tout $\\omega$",
+      "La phase passe de $0^\\circ$ à $-180^\\circ$, en valant $-90^\\circ$ en $\\omega=1$",
+      "Il est instable",
+      "C'est un système à non minimum de phase"
+     ],
+     "reponses": [
+      0,
+      1,
+      3
+     ],
+     "explication": "$|1-j\\omega|=|1+j\\omega|$ : gain unité.\nPhase $=-\\arctan\\omega-\\arctan\\omega=-2\\arctan\\omega$ : $-90^\\circ$ en 1, $-180^\\circ$ à l'infini.\nPôle $-1$ : stable. Zéro $+1$ : non minimum de phase. Tout transfert s'écrit « déphasage minimal × passe-tout ».",
+     "type": "multiple",
+     "notions": [
+      "Non minimum de phase, retard",
+      "Diagramme de Bode"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-c-q3",
+     "enonce": "$H_a=\\dfrac{1+p/10}{(1+p)^2}$ et $H_b=\\dfrac{1-p/10}{(1+p)^2}$. Que dire de leurs diagrammes de Bode ?",
+     "choix": [
+      "Mêmes gains ; $H_b$ a $180^\\circ$ de phase en moins en hautes fréquences",
+      "Mêmes gains et mêmes phases",
+      "Gains différents, mêmes phases",
+      "$H_b$ est instable"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$|1+j\\omega/10|=|1-j\\omega/10|$ : gains identiques.\nZéro stable : $+90^\\circ$ ; zéro instable : $-90^\\circ$. En hautes fréquences, $H_a\\to-90^\\circ$ et $H_b\\to-270^\\circ$.\n« La phase tranche » : à gain égal, seule la phase distingue les deux. $H_b$ reste stable (pôles en $-1$).",
+     "svg_explication": "<svg xmlns='http://www.w3.org/2000/svg' width='440' height='250' viewBox='0 0 440 250' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a14' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><line x1='52.0' y1='14' x2='52.0' y2='212' stroke='#ddd'/><line x1='126.4' y1='14' x2='126.4' y2='212' stroke='#ddd'/><line x1='200.8' y1='14' x2='200.8' y2='212' stroke='#ddd'/><line x1='275.2' y1='14' x2='275.2' y2='212' stroke='#ddd'/><line x1='349.6' y1='14' x2='349.6' y2='212' stroke='#ddd'/><line x1='424.0' y1='14' x2='424.0' y2='212' stroke='#ddd'/><line x1='52' y1='194.0' x2='424' y2='194.0' stroke='#ddd'/><line x1='52' y1='140.0' x2='424' y2='140.0' stroke='#ddd'/><line x1='52' y1='86.0' x2='424' y2='86.0' stroke='#ddd'/><line x1='52' y1='32.0' x2='424' y2='32.0' stroke='#ddd'/><rect x='52' y='14' width='372' height='198' fill='none' stroke='#000'/><text x='52.0' y='227.0' text-anchor='middle' font-size='11'>0,01</text><text x='126.4' y='227.0' text-anchor='middle' font-size='11'>0,1</text><text x='200.8' y='227.0' text-anchor='middle' font-size='11'>1</text><text x='275.2' y='227.0' text-anchor='middle' font-size='11'>10</text><text x='349.6' y='227.0' text-anchor='middle' font-size='11'>100</text><text x='424.0' y='227.0' text-anchor='middle' font-size='11'>1000</text><text x='47.0' y='198.0' text-anchor='end' font-size='11'>−270</text><text x='47.0' y='144.0' text-anchor='end' font-size='11'>−180</text><text x='47.0' y='90.0' text-anchor='end' font-size='11'>−90</text><text x='47.0' y='36.0' text-anchor='end' font-size='11'>0</text><text x='238.0' y='245.0' text-anchor='middle' font-size='12'>ω (rad/s)</text><text x='14.0' y='113.0' text-anchor='middle' font-size='12' transform='rotate(-90 14 113.0)'>phase (°)</text><clipPath id='c15'><rect x='52' y='14' width='372' height='198'/></clipPath><g clip-path='url(#c15)'><path d='M52.0,32.7 L53.9,32.7 L55.7,32.7 L57.6,32.8 L59.4,32.8 L61.3,32.9 L63.2,32.9 L65.0,33.0 L66.9,33.0 L68.7,33.1 L70.6,33.2 L72.5,33.2 L74.3,33.3 L76.2,33.4 L78.0,33.5 L79.9,33.5 L81.8,33.6 L83.6,33.7 L85.5,33.8 L87.3,33.9 L89.2,34.1 L91.1,34.2 L92.9,34.3 L94.8,34.5 L96.6,34.6 L98.5,34.8 L100.4,34.9 L102.2,35.1 L104.1,35.3 L105.9,35.5 L107.8,35.7 L109.7,35.9 L111.5,36.1 L113.4,36.4 L115.2,36.6 L117.1,36.9 L119.0,37.2 L120.8,37.5 L122.7,37.8 L124.5,38.1 L126.4,38.5 L128.3,38.9 L130.1,39.3 L132.0,39.7 L133.8,40.2 L135.7,40.7 L137.6,41.2 L139.4,41.7 L141.3,42.3 L143.1,42.9 L145.0,43.5 L146.9,44.2 L148.7,44.9 L150.6,45.6 L152.4,46.4 L154.3,47.2 L156.2,48.1 L158.0,49.0 L159.9,49.9 L161.7,50.9 L163.6,52.0 L165.5,53.1 L167.3,54.2 L169.2,55.4 L171.0,56.7 L172.9,58.0 L174.8,59.3 L176.6,60.8 L178.5,62.2 L180.3,63.7 L182.2,65.3 L184.1,66.9 L185.9,68.5 L187.8,70.2 L189.6,71.9 L191.5,73.7 L193.4,75.4 L195.2,77.2 L197.1,79.0 L198.9,80.8 L200.8,82.6 L202.7,84.3 L204.5,86.1 L206.4,87.8 L208.2,89.5 L210.1,91.2 L212.0,92.8 L213.8,94.4 L215.7,95.9 L217.5,97.3 L219.4,98.7 L221.3,100.0 L223.1,101.3 L225.0,102.5 L226.8,103.5 L228.7,104.6 L230.6,105.5 L232.4,106.3 L234.3,107.1 L236.1,107.8 L238.0,108.4 L239.9,108.9 L241.7,109.4 L243.6,109.8 L245.4,110.1 L247.3,110.3 L249.2,110.4 L251.0,110.5 L252.9,110.5 L254.7,110.4 L256.6,110.3 L258.5,110.1 L260.3,109.8 L262.2,109.5 L264.0,109.2 L265.9,108.8 L267.8,108.3 L269.6,107.8 L271.5,107.3 L273.3,106.7 L275.2,106.1 L277.1,105.5 L278.9,104.9 L280.8,104.3 L282.6,103.6 L284.5,103.0 L286.4,102.3 L288.2,101.7 L290.1,101.0 L291.9,100.4 L293.8,99.7 L295.7,99.1 L297.5,98.5 L299.4,97.9 L301.2,97.4 L303.1,96.8 L305.0,96.3 L306.8,95.8 L308.7,95.3 L310.5,94.8 L312.4,94.4 L314.3,93.9 L316.1,93.5 L318.0,93.1 L319.8,92.7 L321.7,92.4 L323.6,92.0 L325.4,91.7 L327.3,91.4 L329.1,91.1 L331.0,90.8 L332.9,90.6 L334.7,90.3 L336.6,90.1 L338.4,89.9 L340.3,89.6 L342.2,89.4 L344.0,89.2 L345.9,89.1 L347.7,88.9 L349.6,88.7 L351.5,88.6 L353.3,88.4 L355.2,88.3 L357.0,88.2 L358.9,88.1 L360.8,87.9 L362.6,87.8 L364.5,87.7 L366.3,87.6 L368.2,87.5 L370.1,87.5 L371.9,87.4 L373.8,87.3 L375.6,87.2 L377.5,87.2 L379.4,87.1 L381.2,87.0 L383.1,87.0 L384.9,86.9 L386.8,86.9 L388.7,86.8 L390.5,86.8 L392.4,86.7 L394.2,86.7 L396.1,86.7 L398.0,86.6 L399.8,86.6 L401.7,86.5 L403.5,86.5 L405.4,86.5 L407.3,86.5 L409.1,86.4 L411.0,86.4 L412.8,86.4 L414.7,86.4 L416.6,86.3 L418.4,86.3 L420.3,86.3 L422.1,86.3 L424.0,86.3' fill='none' stroke='#000' stroke-width='2'/><path d='M52.0,32.7 L53.9,32.8 L55.7,32.8 L57.6,32.9 L59.4,32.9 L61.3,33.0 L63.2,33.0 L65.0,33.1 L66.9,33.1 L68.7,33.2 L70.6,33.3 L72.5,33.4 L74.3,33.4 L76.2,33.5 L78.0,33.6 L79.9,33.7 L81.8,33.8 L83.6,33.9 L85.5,34.0 L87.3,34.2 L89.2,34.3 L91.1,34.4 L92.9,34.6 L94.8,34.7 L96.6,34.9 L98.5,35.0 L100.4,35.2 L102.2,35.4 L104.1,35.6 L105.9,35.8 L107.8,36.1 L109.7,36.3 L111.5,36.5 L113.4,36.8 L115.2,37.1 L117.1,37.4 L119.0,37.7 L120.8,38.1 L122.7,38.4 L124.5,38.8 L126.4,39.2 L128.3,39.6 L130.1,40.1 L132.0,40.5 L133.8,41.0 L135.7,41.6 L137.6,42.1 L139.4,42.7 L141.3,43.4 L143.1,44.0 L145.0,44.7 L146.9,45.4 L148.7,46.2 L150.6,47.0 L152.4,47.9 L154.3,48.8 L156.2,49.8 L158.0,50.8 L159.9,51.9 L161.7,53.0 L163.6,54.1 L165.5,55.4 L167.3,56.7 L169.2,58.0 L171.0,59.4 L172.9,60.9 L174.8,62.4 L176.6,64.0 L178.5,65.7 L180.3,67.4 L182.2,69.2 L184.1,71.0 L185.9,72.9 L187.8,74.8 L189.6,76.8 L191.5,78.8 L193.4,80.9 L195.2,83.0 L197.1,85.1 L198.9,87.3 L200.8,89.4 L202.7,91.6 L204.5,93.8 L206.4,96.0 L208.2,98.2 L210.1,100.3 L212.0,102.5 L213.8,104.6 L215.7,106.7 L217.5,108.8 L219.4,110.8 L221.3,112.8 L223.1,114.8 L225.0,116.8 L226.8,118.7 L228.7,120.6 L230.6,122.4 L232.4,124.2 L234.3,126.0 L236.1,127.8 L238.0,129.5 L239.9,131.2 L241.7,132.8 L243.6,134.5 L245.4,136.1 L247.3,137.7 L249.2,139.3 L251.0,140.9 L252.9,142.4 L254.7,144.0 L256.6,145.5 L258.5,147.0 L260.3,148.5 L262.2,150.0 L264.0,151.5 L265.9,153.0 L267.8,154.5 L269.6,155.9 L271.5,157.3 L273.3,158.8 L275.2,160.1 L277.1,161.5 L278.9,162.9 L280.8,164.2 L282.6,165.5 L284.5,166.7 L286.4,168.0 L288.2,169.2 L290.1,170.3 L291.9,171.4 L293.8,172.5 L295.7,173.6 L297.5,174.6 L299.4,175.6 L301.2,176.5 L303.1,177.4 L305.0,178.2 L306.8,179.1 L308.7,179.8 L310.5,180.6 L312.4,181.3 L314.3,182.0 L316.1,182.6 L318.0,183.2 L319.8,183.8 L321.7,184.4 L323.6,184.9 L325.4,185.4 L327.3,185.9 L329.1,186.3 L331.0,186.7 L332.9,187.1 L334.7,187.5 L336.6,187.9 L338.4,188.2 L340.3,188.5 L342.2,188.8 L344.0,189.1 L345.9,189.4 L347.7,189.6 L349.6,189.9 L351.5,190.1 L353.3,190.3 L355.2,190.5 L357.0,190.7 L358.9,190.9 L360.8,191.1 L362.6,191.2 L364.5,191.4 L366.3,191.5 L368.2,191.7 L370.1,191.8 L371.9,191.9 L373.8,192.0 L375.6,192.2 L377.5,192.3 L379.4,192.4 L381.2,192.5 L383.1,192.5 L384.9,192.6 L386.8,192.7 L388.7,192.8 L390.5,192.8 L392.4,192.9 L394.2,193.0 L396.1,193.0 L398.0,193.1 L399.8,193.1 L401.7,193.2 L403.5,193.2 L405.4,193.3 L407.3,193.3 L409.1,193.3 L411.0,193.4 L412.8,193.4 L414.7,193.4 L416.6,193.5 L418.4,193.5 L420.3,193.5 L422.1,193.6 L424.0,193.6' fill='none' stroke='#000' stroke-width='2' stroke-dasharray='6,4'/></g><text x='362.7' y='74.0' text-anchor='middle' font-size='12'>Ha (zéro −10)</text><text x='362.7' y='185.0' text-anchor='middle' font-size='12'>Hb (zéro +10)</text></svg>",
+     "notions": [
+      "Non minimum de phase, retard",
+      "Diagramme de Bode"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-c-q4",
+     "enonce": "$H(p)=\\dfrac{20(p+20)}{(p^2+4p+100)(p+40)}$. Cochez les affirmations vraies.",
+     "choix": [
+      "Gain statique $0{,}1$, soit $-20$ dB",
+      "$\\omega_0=10$ rad/s et $\\zeta=0{,}2$",
+      "La résonance dépasse l'asymptote d'environ 8 dB",
+      "L'asymptote de gain vaut $-32$ dB en $\\omega=20$",
+      "Le gain statique vaut 20, soit 26 dB"
+     ],
+     "reponses": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "explication": "Forme normalisée : $H=\\frac{20\\cdot20}{100\\cdot40}\\cdot\\frac{1+p/20}{(1+\\frac{4}{100}p+\\frac{p^2}{100})(1+p/40)}$, $K=0{,}1$.\n$\\omega_0^2=100$ et $2\\zeta\\omega_0=4\\Rightarrow\\zeta=0{,}2$. Pic : $20\\log\\frac{1}{0{,}4}\\approx8$ dB.\nPente $-2$ de 10 à 20 (une octave) : $-20-12=-32$ dB en 20 ; puis pente $-1$ jusqu'à 40, et $-2$ au-delà. Erreur classique : lire 20 sans normaliser.",
+     "type": "multiple",
+     "notions": [
+      "Second ordre",
+      "Diagramme de Bode"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-c-q5",
+     "enonce": "$H_2=\\dfrac{20(-p+20)}{(p^2+4p+100)(p+40)}$ et $H_3=\\dfrac{20(p-20)}{(p^2+4p+100)(p+40)}$. Quels énoncés sur les phases asymptotiques sont vrais ?",
+     "choix": [
+      "$H_2$ : $0^\\circ\\to-180^\\circ$ (en 10) $\\to-270^\\circ$ (en 20) $\\to-360^\\circ$ (en 40)",
+      "$H_3$ part de $\\pm180^\\circ$ car son gain statique est négatif",
+      "$H_2$ : $0^\\circ\\to-180^\\circ\\to-90^\\circ\\to-180^\\circ$",
+      "$H_2$, $H_3$ et $\\frac{20(p+20)}{(p^2+4p+100)(p+40)}$ ont le même diagramme de gain"
+     ],
+     "reponses": [
+      0,
+      1,
+      3
+     ],
+     "explication": "$H_2=0{,}1\\frac{1-p/20}{\\dots}$ : le zéro instable **retire** $90^\\circ$ au lieu d'en ajouter. La 3e proposition est la phase de la version à zéro stable $(p+20)$.\n$H_3=-0{,}1\\frac{1-p/20}{\\dots}$ : $K<0$ (départ à $180^\\circ$) et zéro instable : $180^\\circ\\to0^\\circ\\to-90^\\circ\\to-180^\\circ$.\n$|j\\omega+20|=|20-j\\omega|=|j\\omega-20|$ : même gain pour les trois.",
+     "type": "multiple",
+     "notions": [
+      "Second ordre",
+      "Diagramme de Bode"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-c-q6",
+     "enonce": "Filtre réjecteur $H(p)=\\dfrac{p^2+\\omega_0^2}{p^2+2\\zeta\\omega_0p+\\omega_0^2}$ pour éliminer un parasite à 60 Hz ($\\omega_0\\approx377$ rad/s) avec $\\zeta=0{,}02$. Cochez les affirmations vraies.",
+     "choix": [
+      "La bande coupée a une largeur d'environ $2\\zeta\\omega_0\\approx15$ rad/s (2,4 Hz)",
+      "Le transitoire dure de l'ordre de $\\frac{1}{\\zeta\\omega_0}\\approx0{,}13$ s",
+      "Diviser $\\zeta$ par 10 rend la coupure 10 fois plus fine et le transitoire 10 fois plus long",
+      "Le gain vaut 0 dB à 60 Hz"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "explication": "Compromis $\\tau\\,\\Delta\\omega=\\frac{1}{\\zeta\\omega_0}\\cdot2\\zeta\\omega_0=2$ : **une coupure fine se paie par un transitoire lent**.\nÀ $\\omega_0$ le gain est nul ($-\\infty$ dB), pas 0 dB : les zéros $\\pm j\\omega_0$ sont sur l'axe imaginaire.",
+     "type": "multiple",
+     "notions": [
+      "Filtre réjecteur",
+      "Second ordre",
+      "Diagramme de Bode"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-c-q7",
+     "enonce": "Filtre numérique $y(n)=u(n)+a\\,y(n-1)$, donc $H(z)=\\dfrac{1}{1-az^{-1}}$. Cochez les affirmations vraies.",
+     "choix": [
+      "Pour $a=0{,}8$ : gain 5 (14 dB) en $\\nu=0$ et environ $0{,}56$ en $\\nu=\\frac12$ : passe-bas (lisseur)",
+      "Pour $a=-0{,}5$ : c'est un passe-haut",
+      "On trace la réponse pour $\\nu\\in[0,\\frac12]$ car elle est périodique et symétrique",
+      "Pour $a=0{,}8$, c'est un passe-haut"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "explication": "$H(e^{2\\pi j\\nu})$ : en $\\nu=0$, $z=1$, gain $\\frac1{1-a}$ ; en $\\nu=\\frac12$, $z=-1$, gain $\\frac{1}{1+a}$.\n$a=0{,}8$ : $5$ et $\\frac1{1{,}8}\\approx0{,}56$ : passe-bas. $a=-0{,}5$ : $\\frac1{1{,}5}\\approx0{,}67$ puis $2$ : passe-haut.\nPériodicité de période 1 en $\\nu$ et symétrie hermitienne : $[0,\\frac12]$ suffit.",
+     "type": "multiple",
+     "notions": [
+      "Bode numérique",
+      "Diagramme de Bode"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-c-q8",
+     "enonce": "Un système discret du 2e ordre a ses pôles en $re^{\\pm j\\theta}$ avec $r=0{,}98$ et $\\theta=\\frac\\pi4$. Où se situe (environ) sa résonance en fréquence réduite ?",
+     "choix": [
+      "$\\nu\\approx\\frac18$",
+      "$\\nu\\approx\\frac14$",
+      "$\\nu\\approx\\frac{\\pi}{4}$",
+      "$\\nu=0$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Pour $r$ proche de 1, la résonance est vers $\\nu_0=\\frac{\\theta}{2\\pi}=\\frac{\\pi/4}{2\\pi}=\\frac18$.\nFormule exacte : $\\cos(2\\pi\\nu_{\\max})=\\cos\\theta\\frac{1+r^2}{2r}$, très proche de $\\cos\\theta$ ici. Plus $r$ est proche de 1, plus le pic $\\frac{1}{(1-r^2)\\sin\\theta}$ est élevé.",
+     "notions": [
+      "Bode numérique",
+      "Second ordre",
+      "Réponse indicielle, pôles dominants"
+     ],
+     "page": 5
+    },
+    {
+     "id": "bode-c-q9",
+     "enonce": "Pourquoi la réponse fréquentielle $H(j\\omega)$ d'un système **instable** n'a-t-elle pas d'interprétation physique directe ?",
+     "choix": [
+      "Car le régime permanent sinusoïdal n'est jamais atteint : le transitoire diverge",
+      "Car $H(j\\omega)$ n'est pas définie",
+      "Car le gain est toujours infini",
+      "Elle en a une, comme pour un système stable"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "La relation $y=|H|\\,u_0\\sin(\\omega t+\\arg H)$ suppose que le régime transitoire s'éteint, donc des pôles à $\\Re<0$. Pour un système instable, $H(j\\omega)$ se calcule (sauf sur un pôle) mais le mode instable domine toute mesure.",
+     "notions": [
+      "Non minimum de phase, retard"
+     ]
+    },
+    {
+     "id": "bode-c-num1",
+     "type": "numerique",
+     "enonce": "Phase introduite par un retard pur $e^{-\\tau p}$ avec $\\tau=50$ ms, à $\\omega=20$ rad/s (en degrés) ?",
+     "reponse": -57.3,
+     "explication": "$\\arg e^{-j\\omega\\tau}=-\\omega\\tau=-20\\times0{,}05=-1$ rad $=-57{,}3^\\circ$. Le gain, lui, reste 0 dB.",
+     "tolerance": 1.5,
+     "unite": "°",
+     "notions": [
+      "Non minimum de phase, retard"
+     ],
+     "page": 5
+    }
+   ]
+  }
+ ]
+}

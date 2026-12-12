@@ -1,0 +1,289 @@
+{
+ "format": "qcm-v1",
+ "matiere": "Systèmes électroniques",
+ "titre": "N6 — Machines d'état (Moore et Mealy)",
+ "fiche": "banques/se/Fiches_SE.pdf",
+ "chapitres": [
+  {
+   "id": "n6-cours",
+   "titre": "Questions de cours",
+   "questions": [
+    {
+     "id": "n6-c1",
+     "enonce": "Structure d'une machine d'état synchrone (schéma). Qu'est-ce qui distingue une machine de **Moore** d'une machine de **Mealy** ?",
+     "image": "banques/se/img/n6-c1.svg",
+     "notions": [
+      "Moore et Mealy"
+     ],
+     "page": 38,
+     "choix": [
+      "Moore : $S=g(EP)$, sorties écrites dans les états ; Mealy : $S=g(EP,E)$, sorties sur les transitions",
+      "Moore n'a pas de registre d'état",
+      "Mealy n'a pas d'horloge",
+      "Moore : $S=g(EP,E)$ ; Mealy : $S=g(EP)$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Dans les deux cas : $ES=f(EP,E)$ (logique combinatoire), puis $EP\\leftarrow ES$ au front d'horloge. La différence est la sortie : en **Moore** elle ne dépend que de l'état (stable tout le cycle, mais en retard d'un cycle sur l'entrée) ; en **Mealy** elle dépend aussi de l'entrée (flèche pointillée), d'où une réaction immédiate et souvent moins d'états, mais une sensibilité aux aléas des entrées."
+    },
+    {
+     "id": "n6-c2",
+     "enonce": "Combien de bascules faut-il au minimum pour coder une machine à $n$ états (codage binaire) ?",
+     "notions": [
+      "Codage des états"
+     ],
+     "page": 38,
+     "choix": [
+      "$\\lceil\\log_2 n\\rceil$",
+      "$n$",
+      "$2^n$",
+      "$n-1$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$k$ bascules donnent $2^k$ codes : il faut $2^k\\ge n$. Le codage **one-hot** (une bascule par état, $n$ bascules) est aussi courant sur FPGA (bascules abondantes, logique de décodage plus simple). Les codes inutilisés doivent ramener la machine à un état sûr (`when others`)."
+    },
+    {
+     "id": "n6-c3",
+     "enonce": "Qu'est-ce que l'**état** d'une machine séquentielle ?",
+     "notions": [
+      "États"
+     ],
+     "page": 38,
+     "choix": [
+      "L'information minimale sur le passé qui, avec les entrées présentes, détermine toute l'évolution future",
+      "La valeur des sorties à l'instant présent",
+      "La liste complète des entrées reçues depuis le reset",
+      "Le nombre de fronts d'horloge depuis le démarrage"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "On ne garde du passé que ce qui sert : un détecteur du motif 010 n'a pas besoin de toute l'histoire, seulement de savoir où il en est du motif (rien, « 0 », « 01 »...). Identifier les états, c'est se demander « que faut-il retenir ? »."
+    },
+    {
+     "id": "n6-c4",
+     "enonce": "Dans une machine de **Moore**, quand la sortie réagit-elle à une entrée qui vient de changer ?",
+     "notions": [
+      "Moore et Mealy"
+     ],
+     "page": 38,
+     "choix": [
+      "Après le front d'horloge suivant, une fois l'état mis à jour : un cycle de retard",
+      "Immédiatement, dans le même cycle",
+      "Jamais : les sorties sont constantes",
+      "Au front descendant"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "En Moore, la sortie est fonction de l'état seulement : l'entrée modifie l'état suivant, qui n'est chargé qu'au front. La sortie suit donc avec un cycle de retard, mais elle est stable et sans aléa pendant tout le cycle. Mealy supprime ce retard."
+    },
+    {
+     "id": "n6-c5",
+     "enonce": "Comment organise-t-on une grosse machine numérique (par exemple un processeur simple) ?",
+     "notions": [
+      "Partie opérative et commande"
+     ],
+     "page": 38,
+     "choix": [
+      "Une partie opérative (registres, compteurs, additionneurs) pilotée par une partie commande (machine d'état)",
+      "Une seule machine d'état avec un état par valeur possible des données",
+      "Uniquement de la logique combinatoire",
+      "Des bascules JK sans horloge"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Coder toutes les données dans l'état ferait exploser le nombre d'états. On sépare le **chemin de données** (partie opérative) de la **partie commande**, une machine d'état qui décide à chaque cycle quels registres charger, quelle opération faire, en fonction d'indicateurs (zéro, débordement, fin de comptage)."
+    },
+    {
+     "id": "n6-c6",
+     "enonce": "Une lampe change d'état à chaque appui sur un bouton-poussoir, avec une machine à deux états (allumée, éteinte) et une horloge à 1 MHz. Pourquoi faut-il utiliser le **front** de l'appui et non le niveau du bouton ?",
+     "notions": [
+      "Détection de front"
+     ],
+     "page": 38,
+     "choix": [
+      "Un appui dure des milliers de cycles : avec le niveau, la machine changerait d'état à chaque cycle",
+      "Parce que le bouton ne fournit pas de niveau",
+      "Pour économiser une bascule",
+      "Ce n'est pas nécessaire"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Un appui humain dure environ 100 ms, soit 100 000 cycles à 1 MHz : la lampe basculerait 100 000 fois, avec un état final aléatoire. Il faut d'abord synchroniser le bouton, puis détecter son front ($C=T_r\\bar U$, actif un seul cycle par appui)."
+    }
+   ]
+  },
+  {
+   "id": "n6-exos",
+   "titre": "Exercices",
+   "questions": [
+    {
+     "id": "n6-e1",
+     "enonce": "Combien de bascules faut-il au minimum pour une machine à 7 états, en codage binaire ?",
+     "notions": [
+      "Codage des états"
+     ],
+     "page": 39,
+     "type": "numerique",
+     "reponse": 3,
+     "tolerance": 0,
+     "explication": "$2^2=4<7\\le8=2^3$ : 3 bascules, avec un code inutilisé à renvoyer vers l'état initial (`when others`)."
+    },
+    {
+     "id": "n6-e2",
+     "enonce": "Même machine à 7 états en codage **one-hot**. Combien de bascules ?",
+     "notions": [
+      "Codage des états"
+     ],
+     "page": 39,
+     "type": "numerique",
+     "reponse": 7,
+     "tolerance": 0,
+     "explication": "One-hot : une bascule par état, une seule à 1 à la fois. 7 bascules au lieu de 3, mais les équations de transition et de sortie sont plus simples (on teste une seule bascule)."
+    },
+    {
+     "id": "n6-e3",
+     "enonce": "Machine de Moore ci-dessous (état initial W, entrée $X$, sortie $Q$). Quelle fonction réalise-t-elle ?",
+     "image": "banques/se/img/n6-e3.svg",
+     "notions": [
+      "Analyse d'une machine",
+      "Moore et Mealy"
+     ],
+     "page": 39,
+     "choix": [
+      "$Q=1$ un cycle après que $X$ a présenté le motif 010",
+      "$Q=1$ quand $X$ a reçu deux 1 consécutifs",
+      "$Q=1$ quand $X=0$",
+      "$Q=1$ tous les trois cycles"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Signification des états : W = « rien d'utile » (ou on vient de recevoir 0 après une suite de 1), X1 = « on a reçu 01 », Y = « on a reçu 010 » ($Q=1$), X2 = « au moins deux 1 de suite ». On ne passe par Y qu'après 0, 1, 0 : c'est un détecteur du motif **010**, c'est-à-dire d'une impulsion à 1 d'exactement un cycle. Les motifs peuvent se chevaucher (Y → X1 sur un 1)."
+    },
+    {
+     "id": "n6-e4",
+     "enonce": "Même machine, en partant de W. L'entrée vaut successivement $X=0,1,1,0$ (une valeur par cycle). Dans quel état est-on après ces quatre fronts ?",
+     "image": "banques/se/img/n6-e4.svg",
+     "notions": [
+      "Analyse d'une machine"
+     ],
+     "page": 39,
+     "choix": [
+      "W",
+      "X1",
+      "X2",
+      "Y"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "W --0--> W --1--> X1 --1--> X2 --0--> W. Le motif était 0110 : l'impulsion à 1 a duré deux cycles, ce n'est pas un 010, et on revient en W sans être passé par Y."
+    },
+    {
+     "id": "n6-e5",
+     "enonce": "Même machine, depuis W, avec l'entrée $X=0,1,0,1,0$. Combien de fois la sortie $Q$ passe-t-elle à 1 ?",
+     "image": "banques/se/img/n6-e5.svg",
+     "notions": [
+      "Analyse d'une machine"
+     ],
+     "page": 39,
+     "type": "numerique",
+     "reponse": 2,
+     "tolerance": 0,
+     "explication": "W --0--> W --1--> X1 --0--> **Y** ($Q=1$) --1--> X1 --0--> **Y** ($Q=1$). Deux détections : les motifs 010 se chevauchent (le 0 final du premier est le début du second), et la flèche Y → X1 sur $X=1$ le permet."
+    },
+    {
+     "id": "n6-e6",
+     "enonce": "Version **Mealy** du même détecteur (schéma, étiquettes $X/Q$). Par rapport à la version Moore :",
+     "image": "banques/se/img/n6-e6.svg",
+     "notions": [
+      "Moore et Mealy"
+     ],
+     "page": 39,
+     "choix": [
+      "Elle a 3 états et $Q$ arrive un cycle plus tôt",
+      "Elle a 4 états et $Q$ arrive un cycle plus tard",
+      "Elle a 3 états et $Q$ arrive au même moment",
+      "Elle a 2 états"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "En X1, on sait qu'on a reçu « 01 » : si $X=0$ arrive, Mealy peut mettre $Q=1$ **sur la transition**, dans le même cycle. L'état Y devient inutile (il se comporte comme W). 3 états, et $Q$ en avance d'un cycle ; en contrepartie, $Q$ dépend directement de $X$ et peut avoir des aléas."
+    },
+    {
+     "id": "n6-e7",
+     "enonce": "Portail automatique (graphe ci-dessous) : $C$ = appui détecté, $O$ et $F$ = fins de course ouvert/fermé, $P$ = obstacle. Le portail est en train de se **fermer** (E3) quand un obstacle est détecté. Que se passe-t-il ensuite ?",
+     "image": "banques/se/img/n6-e7.svg",
+     "notions": [
+      "Conception d'une machine"
+     ],
+     "page": 39,
+     "choix": [
+      "Il s'arrête (E0) ; l'appui suivant le rouvre",
+      "Il continue à se fermer",
+      "Il se rouvre immédiatement",
+      "Il passe en E2 et l'appui suivant le ferme"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Transition E3 → E0 sur $C+P+F$ : appui, obstacle ou fin de course arrêtent la fermeture. E0 est l'état « fermé / arrêté » dont l'appui suivant **ouvre** (E0 → E1). Astuce du corrigé : les deux états d'arrêt suffisent, même pour un arrêt en milieu de course. À l'ouverture, en revanche, l'obstacle est ignoré."
+    },
+    {
+     "id": "n6-e8",
+     "enonce": "Même portail (Moore). Dans quels états le moteur tourne-t-il ($M=1$), et dans lequel le sens vaut-il $S=1$ (fermeture) ?",
+     "image": "banques/se/img/n6-e8.svg",
+     "notions": [
+      "Conception d'une machine"
+     ],
+     "page": 39,
+     "choix": [
+      "$M=1$ dans E1 et E3 ; $S=1$ dans E3",
+      "$M=1$ dans E0 et E2 ; $S=1$ dans E2",
+      "$M=1$ partout sauf E0 ; $S=1$ dans E1",
+      "$M=1$ dans E1 seulement"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "E1 (ouverture) et E3 (fermeture) sont les états de mouvement ; E0 et E2 sont des arrêts. Machine de Moore : sorties écrites dans les états, donc $M=1$ en E1 et E3, et $S=1$ en E3 uniquement. Les entrées de la machine : $C$ (synchronisé, détecté par front), $P$, $O$, $F$."
+    },
+    {
+     "id": "n6-e9",
+     "enonce": "Machine de filtrage des cris (graphe), horloge 10 kHz. En entrant dans COMPTAGE, le compteur est mis à 0 ; il augmente de 1 à chaque cycle tant que ACTIF reste à 1, et on passe en CRI_DETECTE dès que cpt > 99. Durée minimale (en ms) d'un cri pour que CRI passe à 1 ?",
+     "image": "banques/se/img/n6-e9.svg",
+     "notions": [
+      "Analyse d'une machine"
+     ],
+     "page": 39,
+     "type": "numerique",
+     "reponse": 10,
+     "tolerance": 0.3,
+     "unite": "ms",
+     "explication": "Il faut que le compteur atteigne 100, soit environ 100 cycles dans COMPTAGE (plus un cycle pour y entrer) : $\\approx100\\times0{,}1\\ \\mathrm{ms}=10$ ms. Un bruit bref (claquement) ne déclenche donc pas la détection : la machine **filtre** les événements trop courts."
+    },
+    {
+     "id": "n6-e10",
+     "enonce": "Un compteur modulo 7 (machine sans entrée, $S=1$ dans le seul état 6) est piloté par une horloge à 7 kHz. Fréquence du signal $S$ (en kHz) ?",
+     "notions": [
+      "Compteur"
+     ],
+     "page": 39,
+     "type": "numerique",
+     "reponse": 1,
+     "tolerance": 0,
+     "unite": "kHz",
+     "explication": "La machine parcourt ses 7 états en anneau : $S$ vaut 1 un cycle sur 7, c'est une impulsion à $7/7=1$ kHz. Un compteur cyclique est un **diviseur de fréquence**."
+    }
+   ]
+  }
+ ]
+}

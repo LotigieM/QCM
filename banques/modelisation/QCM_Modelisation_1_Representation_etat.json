@@ -1,0 +1,1412 @@
+{
+ "format": "qcm-v1",
+ "matiere": "Modélisation",
+ "titre": "Modélisation — 1. Représentation d'état",
+ "chapitres": [
+  {
+   "id": "etat-0",
+   "titre": "1.0 — Questions de cours : théorèmes et critères",
+   "page": 1,
+   "notions": [
+    "Représentation d'état"
+   ],
+   "questions": [
+    {
+     "id": "etat-0-q1",
+     "enonce": "Théorème de linéarisation (première méthode de Lyapunov). Cochez les énoncés **corrects**.",
+     "choix": [
+      "Si le linéarisé tangent est asymptotiquement stable, l'équilibre du système non linéaire est (localement) exponentiellement stable",
+      "Si le linéarisé a une valeur propre à partie réelle strictement positive, l'équilibre est instable",
+      "Si le linéarisé est stable au sens de Lyapunov (valeurs propres imaginaires pures simples), l'équilibre non linéaire l'est aussi",
+      "Les conclusions ne valent que localement, pour des conditions initiales proches de l'équilibre"
+     ],
+     "reponses": [
+      0,
+      1,
+      3
+     ],
+     "explication": "Le théorème ne dit rien quand une valeur propre a une partie réelle **nulle** : les termes non linéaires négligés peuvent stabiliser ou déstabiliser (ex. $\\dot x=-x^3$ et $\\dot x=x^3$ ont le même linéarisé $\\dot x=0$).\nEt la conclusion est **locale** : un équilibre localement stable peut avoir un bassin d'attraction petit.",
+     "type": "multiple",
+     "notions": [
+      "Linéarisation",
+      "Point d'équilibre",
+      "Stabilité",
+      "Classification des systèmes"
+     ],
+     "page": 1
+    },
+    {
+     "id": "etat-0-q2",
+     "enonce": "Critère de stabilité au sens de Lyapunov pour $\\dot x=Ax$ (cas linéaire invariant) :",
+     "choix": [
+      "$\\Re(\\lambda_k)\\le0$ pour tout $k$, et toute valeur propre de partie réelle nulle a une multiplicité algébrique égale à sa multiplicité géométrique $\\dim\\ker(A-\\lambda_kI)$",
+      "$\\Re(\\lambda_k)\\le0$ pour tout $k$",
+      "$\\Re(\\lambda_k)<0$ pour tout $k$",
+      "$|\\lambda_k|\\le1$ pour tout $k$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "La condition sur les multiplicités élimine les blocs de Jordan sur l'axe imaginaire, qui produisent des termes en $t$ non bornés (ex. $\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$).\n$\\Re<0$ partout est la condition de stabilité **asymptotique** ; $|\\lambda|\\le1$ concerne le temps discret.",
+     "notions": [
+      "Stabilité",
+      "Classification des systèmes"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-0-q3",
+     "enonce": "Critère de Routh. Cochez les affirmations vraies.",
+     "choix": [
+      "Tous les coefficients présents et de même signe est une condition **nécessaire** de stabilité, quel que soit le degré",
+      "Pour le degré 2, c'est aussi une condition **suffisante**",
+      "Le nombre de racines à partie réelle positive est égal au nombre de changements de signe de la première colonne du tableau",
+      "Pour le degré 3 avec $a_i>0$, la stabilité équivaut à $a_3a_0>a_2a_1$"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "explication": "Degré 3 : stable $\\Leftrightarrow a_i>0$ et $a_2a_1>a_3a_0$ (le produit des « coefficients du milieu » l'emporte), pas l'inverse.\nAu-delà du degré 2, des coefficients tous positifs peuvent cacher des racines instables : il faut le tableau.",
+     "type": "multiple",
+     "notions": [
+      "Critère de Routh",
+      "Stabilité"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-0-q4",
+     "enonce": "On fait un changement de variables $x=Tz$ ($T$ inversible) dans $\\dot x=Ax+Bu$, $y=Cx+Du$. Cochez les affirmations vraies.",
+     "choix": [
+      "Le nouveau modèle est $\\dot z=T^{-1}AT\\,z+T^{-1}B\\,u$, $y=CT\\,z+D\\,u$",
+      "Les valeurs propres (donc la stabilité) sont inchangées",
+      "La fonction de transfert est inchangée",
+      "La matrice $D$ devient $T^{-1}DT$"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "explication": "$\\dot z=T^{-1}\\dot x=T^{-1}(ATz+Bu)$. $T^{-1}AT$ est semblable à $A$ : même polynôme caractéristique.\n$CT(pI-T^{-1}AT)^{-1}T^{-1}B=C(pI-A)^{-1}B$ : le transfert ne dépend pas du choix de l'état. $D$ relie directement $u$ à $y$ : inchangée. C'est pourquoi une même fonction de transfert a une infinité de représentations d'état.",
+     "type": "multiple",
+     "notions": [
+      "Stabilité"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-0-q5",
+     "enonce": "Pourquoi peut-on toujours écrire $e^{At}=\\alpha_0(t)I+\\alpha_1(t)A+\\dots+\\alpha_{n-1}(t)A^{n-1}$ (base des méthodes de Sylvester) ?",
+     "choix": [
+      "Par le théorème de Cayley-Hamilton : $A$ annule son polynôme caractéristique, donc $A^n$ et toutes les puissances supérieures s'expriment avec $I,\\dots,A^{n-1}$",
+      "Parce que la série de $e^{At}$ s'arrête toujours au rang $n$",
+      "Parce que $A$ est toujours diagonalisable",
+      "Parce que $e^{At}$ est une matrice triangulaire"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "La série ne s'arrête que pour une matrice nilpotente. Mais Cayley-Hamilton permet de **réduire** chaque $A^k$ ($k\\ge n$) : la série entière devient un polynôme de degré $\\le n-1$ en $A$ à coefficients fonctions de $t$.\nCes coefficients s'obtiennent en écrivant la même relation sur les valeurs propres ($e^{\\lambda_it}=\\sum\\alpha_k\\lambda_i^k$), et sur les dérivées en cas de valeur propre multiple.",
+     "notions": [
+      "Exponentielle de matrice"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-0-q6",
+     "enonce": "Propriétés de l'exponentielle de matrice. Cochez celles qui sont **toujours** vraies.",
+     "choix": [
+      "$e^{A(t+s)}=e^{At}e^{As}$",
+      "$\\big(e^{At}\\big)^{-1}=e^{-At}$",
+      "$e^{(A+B)t}=e^{At}e^{Bt}$",
+      "$\\frac{\\mathrm d}{\\mathrm dt}e^{At}=Ae^{At}=e^{At}A$"
+     ],
+     "reponses": [
+      0,
+      1,
+      3
+     ],
+     "explication": "$e^{(A+B)t}=e^{At}e^{Bt}$ exige que $A$ et $B$ **commutent** ($AB=BA$). C'est pour cela qu'on a pu écrire $e^{(-2I+N)t}=e^{-2t}e^{Nt}$ : $I$ commute avec tout.\nConséquence de la 2e : $e^{At}$ est toujours inversible, donc un système continu ne ramène jamais l'état exactement à 0 en temps fini.",
+     "type": "multiple",
+     "notions": [
+      "Exponentielle de matrice"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-0-q7",
+     "enonce": "Système linéaire $\\dot x=Ax+Bu$ avec une entrée constante $\\bar u$. Que dire de ses équilibres ?",
+     "choix": [
+      "Si $A$ est inversible, il existe un unique équilibre $\\bar x=-A^{-1}B\\bar u$",
+      "Si $A$ est singulière, il n'y a aucun équilibre ou une infinité",
+      "Il y a toujours exactement un équilibre",
+      "Les équilibres ne dépendent pas de $\\bar u$"
+     ],
+     "reponses": [
+      0,
+      1
+     ],
+     "explication": "Équilibre : $A\\bar x=-B\\bar u$, système linéaire. $A$ inversible : solution unique. $A$ singulière ($0$ valeur propre, intégrateur) : soit $-B\\bar u\\notin\\mathrm{Im}A$ (aucune solution, l'état dérive), soit une droite (ou plus) de solutions.\nContraste avec le non linéaire, où l'on peut avoir un nombre fini quelconque d'équilibres.",
+     "type": "multiple",
+     "notions": [
+      "Point d'équilibre",
+      "Classification des systèmes"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-0-q8",
+     "enonce": "Lien entre valeurs propres de $A$ et **modes** de la réponse libre. Cochez les affirmations vraies.",
+     "choix": [
+      "Une valeur propre réelle $\\lambda$ donne un mode $e^{\\lambda t}$",
+      "Une paire $\\sigma\\pm j\\omega$ donne des modes $e^{\\sigma t}\\cos\\omega t$ et $e^{\\sigma t}\\sin\\omega t$",
+      "Une valeur propre double non diagonalisable donne aussi un mode $te^{\\lambda t}$",
+      "La partie imaginaire d'une valeur propre fixe la vitesse de décroissance"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "explication": "La **partie réelle** fixe la décroissance (ou croissance) ; la **partie imaginaire** fixe la pulsation d'oscillation.\nChaque composante de $x(t)$ en régime libre est une combinaison de ces modes : c'est ce qui relie stabilité et valeurs propres.",
+     "type": "multiple",
+     "notions": [
+      "Stabilité"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-0-q9",
+     "enonce": "Principe de superposition pour un système linéaire avec condition initiale. La réponse à $(x_0,u)$ est :",
+     "choix": [
+      "La somme de la réponse libre à $(x_0, u=0)$ et de la réponse forcée à $(x(0)=0,u)$",
+      "La réponse forcée seulement : la condition initiale s'efface toujours",
+      "Le produit de la réponse libre et de la réponse forcée",
+      "La réponse libre seulement"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "La linéarité s'applique au couple (condition initiale, entrée) : $x(t)=\\underbrace{e^{At}x_0}_{\\text{libre}}+\\underbrace{\\int_0^te^{A(t-\\tau)}Bu(\\tau)\\,\\mathrm d\\tau}_{\\text{forcé}}$.\nLa condition initiale ne s'efface que si le système est asymptotiquement stable.",
+     "notions": [
+      "Classification des systèmes",
+      "Résolution de l'état"
+     ],
+     "page": 1
+    },
+    {
+     "id": "etat-0-q10",
+     "enonce": "Combien faut-il de variables d'état pour un système décrit par une équation différentielle d'ordre $n$ en $y$, $a_n y^{(n)}+\\dots+a_0y=b_0u$ ?",
+     "choix": [
+      "$n$ : par exemple $y,\\dot y,\\dots,y^{(n-1)}$",
+      "$n+1$ : $y,\\dots,y^{(n)}$",
+      "1 : la sortie $y$",
+      "$2n$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Il faut connaître $y(t_0),\\dots,y^{(n-1)}(t_0)$ pour résoudre l'équation : ce sont les $n$ conditions initiales, donc $n$ états. $y^{(n)}$ s'exprime ensuite par l'équation elle-même.\nC'est aussi le nombre de stockages d'énergie indépendants du système physique.",
+     "notions": [
+      "Choix de l'état"
+     ],
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "etat-a",
+   "titre": "1.A — Classer un système, choisir l'état",
+   "page": 1,
+   "notions": [
+    "Classification des systèmes",
+    "Choix de l'état"
+   ],
+   "questions": [
+    {
+     "id": "etat-a-q1",
+     "enonce": "Un modulateur d'amplitude réalise $y(t)=u(t)\\cos(\\omega_0 t)$. Cochez les propriétés vraies.",
+     "choix": [
+      "Linéaire",
+      "Invariant dans le temps",
+      "Causal",
+      "Statique (sans mémoire)"
+     ],
+     "reponses": [
+      0,
+      2,
+      3
+     ],
+     "explication": "**Linéaire** : $(\\lambda u_1+\\mu u_2)\\cos\\omega_0t=\\lambda y_1+\\mu y_2$.\n**Pas invariant** : l'entrée retardée $u(t-\\tau)$ donne $u(t-\\tau)\\cos(\\omega_0t)$, alors que la sortie retardée vaut $u(t-\\tau)\\cos(\\omega_0(t-\\tau))$. Le coefficient dépend explicitement du temps.\n**Causal et statique** : $y(t)$ ne dépend que de $u(t)$.\nMême famille que $y=t\\,u(t)$ de la fiche : un coefficient variable dans le temps casse l'invariance, pas la linéarité.",
+     "notions": [
+      "Classification des systèmes"
+     ],
+     "page": 1
+    },
+    {
+     "id": "etat-a-q2",
+     "enonce": "On considère le système à temps discret $y(k)=u(k+2)-u(k-1)$. Cochez les propriétés vraies.",
+     "choix": [
+      "Linéaire",
+      "Invariant",
+      "Causal",
+      "Statique"
+     ],
+     "reponses": [
+      0,
+      1
+     ],
+     "explication": "La sortie à l'instant $k$ utilise l'entrée **future** $u(k+2)$ : non causal (il faudrait connaître l'avenir). Un seul terme futur suffit à perdre la causalité, même si un autre terme est passé.\nElle dépend d'instants autres que $k$ : dynamique, pas statique.\nCombinaison linéaire de décalages à coefficients constants : linéaire et invariant.",
+     "type": "multiple",
+     "notions": [
+      "Classification des systèmes"
+     ],
+     "page": 1
+    },
+    {
+     "id": "etat-a-q3",
+     "enonce": "Le système $y(t)=u(t)+1$ est-il linéaire ?",
+     "choix": [
+      "Oui : c'est une droite",
+      "Non : la réponse à $u=0$ vaut 1, la superposition échoue",
+      "Oui, mais seulement pour $u\\ge 0$",
+      "Cela dépend de la condition initiale"
+     ],
+     "reponses": [
+      1
+     ],
+     "explication": "Test rapide : un système linéaire répond **0 à une entrée nulle** (et à conditions initiales nulles). Ici $u=0$ donne $y=1$.\nAutre test : $u_1+u_2$ donne $u_1+u_2+1\\ne y_1+y_2=u_1+u_2+2$.\nUn tel système est **affine**. On le rend linéaire en travaillant en **variables d'écart** autour d'un point de fonctionnement ($\\delta y=\\delta u$).",
+     "notions": [
+      "Classification des systèmes",
+      "Résolution de l'état"
+     ],
+     "page": 1
+    },
+    {
+     "id": "etat-a-q4",
+     "enonce": "Le modèle $\\dot x=-x+u+2$, $y=x$ :",
+     "choix": [
+      "est linéaire au sens strict",
+      "est affine ; en variables d'écart autour de l'équilibre $\\bar x=\\bar u+2$, il devient $\\delta\\dot x=-\\delta x+\\delta u$, linéaire",
+      "n'a aucun point d'équilibre",
+      "est non causal"
+     ],
+     "reponses": [
+      1
+     ],
+     "explication": "Le terme constant $+2$ casse la superposition (entrée nulle $\\Rightarrow$ $x$ tend vers 2, pas vers 0).\nÉquilibre : $0=-\\bar x+\\bar u+2$, soit $\\bar x=\\bar u+2$. En posant $\\delta x=x-\\bar x$, $\\delta u=u-\\bar u$ : $\\delta\\dot x=-\\delta x+\\delta u$.\nC'est exactement le rôle du **linéarisé tangent** : se ramener à un modèle linéaire en écarts.",
+     "notions": [
+      "Point d'équilibre",
+      "Classification des systèmes"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-a-q5",
+     "enonce": "Parmi ces modèles, lesquels sont **dynamiques** (avec mémoire) ?",
+     "choix": [
+      "$y(t)=u(t)^2$",
+      "$\\dot y=-y+u$",
+      "$y(t)=\\int_0^t u(\\tau)\\,\\mathrm d\\tau$",
+      "$y(t)=3u(t)-\\sin(u(t))$",
+      "$y(k)=u(k)+u(k-1)$"
+     ],
+     "reponses": [
+      1,
+      2,
+      4
+     ],
+     "explication": "Un système est **statique** si $y(t)$ ne dépend que de $u(t)$ au même instant. $u^2$ et $3u-\\sin u$ sont statiques (non linéaires).\nL'équation différentielle, l'intégrale et la moyenne glissante dépendent du **passé** : dynamiques.",
+     "type": "multiple",
+     "notions": [
+      "Classification des systèmes"
+     ],
+     "page": 1
+    },
+    {
+     "id": "etat-a-q6",
+     "enonce": "Quelles affirmations sur les types de modèles sont vraies ?",
+     "choix": [
+      "Un modèle de connaissance (boîte blanche) a des paramètres physiquement interprétables",
+      "Un modèle de comportement (boîte noire) est construit à partir de données entrée/sortie",
+      "Un modèle de connaissance est valide quelle que soit l'amplitude des entrées",
+      "Un modèle boîte grise combine des lois physiques et des paramètres identifiés sur données"
+     ],
+     "reponses": [
+      0,
+      1,
+      3
+     ],
+     "explication": "Le modèle de connaissance repose sur des lois physiques, mais il a un **domaine de validité limité** (hypothèses : petits angles, frottement linéaire, masse constante…). La 3e proposition est donc fausse.\nExemple du cours : le pont de pesage dont la masse varie pendant la montée du véhicule sort du modèle $m\\ddot x+c\\dot x+kx=P$.",
+     "type": "multiple",
+     "notions": [
+      "Classification des systèmes"
+     ],
+     "page": 1
+    },
+    {
+     "id": "etat-a-q7",
+     "enonce": "Que représente **l'état** $x(t_0)$ d'un système ?",
+     "choix": [
+      "Le plus petit ensemble de grandeurs qui, avec l'entrée sur $[t_0,t]$, permet de prédire toute l'évolution future",
+      "L'ensemble de toutes les grandeurs physiques mesurables du système",
+      "La sortie du système à l'instant $t_0$",
+      "L'entrée appliquée à l'instant $t_0$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "L'état est la **mémoire minimale** du système : il résume tout le passé utile. Variables naturelles : ce qui stocke de l'énergie (position et vitesse d'une masse, tension d'un condensateur, courant d'une bobine, niveau d'un réservoir).\nLa sortie n'en est qu'une fonction : $y=g(x,u,t)$.",
+     "notions": [
+      "Choix de l'état"
+     ],
+     "page": 1
+    },
+    {
+     "id": "etat-a-q8",
+     "enonce": "Circuit RLC série alimenté par une tension $e(t)$. Quel est le nombre minimal de variables d'état, et lesquelles sont « naturelles » ?",
+     "choix": [
+      "1 : la tension $v_C$",
+      "2 : le courant $i_L$ et la tension $v_C$",
+      "3 : $i$, $v_C$ et $v_R$",
+      "2 : $v_R$ et $v_L$"
+     ],
+     "reponses": [
+      1
+     ],
+     "explication": "Deux éléments stockent de l'énergie : la bobine ($\\frac12Li^2$) et le condensateur ($\\frac12Cv_C^2$). D'où 2 états : $i_L$ et $v_C$.\n$v_R=Ri$ et $v_L=e-v_C-Ri$ sont des fonctions algébriques de l'état et de l'entrée : ils n'apportent aucune mémoire.",
+     "notions": [
+      "Choix de l'état"
+     ],
+     "page": 1
+    },
+    {
+     "id": "etat-a-q9",
+     "enonce": "Moteur à courant continu entraînant un disque (pas de gravité) : $J\\dot\\Omega=K_tI-f\\Omega$, $L\\dot I=u-K_e\\Omega-RI$, et $\\dot\\theta=\\Omega$. Si la **sortie mesurée est la vitesse** $\\Omega$ (et non la position), quelle est la dimension minimale de l'état ?",
+     "choix": [
+      "2 : $(\\Omega, I)$",
+      "3 : $(\\theta,\\Omega,I)$",
+      "1 : $\\Omega$",
+      "4"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Les équations de $\\Omega$ et $I$ ne font **jamais** intervenir $\\theta$ (pas de ressort, pas de gravité). Si l'on ne s'intéresse qu'à $\\Omega$, $\\theta$ est une simple intégrale de la sortie, inutile pour prédire $\\Omega$ : état $(\\Omega,I)$, dimension 2.\nSi la sortie était la position, il faudrait ajouter $\\theta$ (dimension 3). Et si l'on négligeait $L$, $I=\\frac{u-K_e\\Omega}{R}$ deviendrait algébrique et on descendrait encore d'un état.\nLe choix de l'état dépend donc aussi de la sortie qu'on veut prédire.",
+     "notions": [
+      "Choix de l'état"
+     ],
+     "page": 1
+    },
+    {
+     "id": "etat-a-q10",
+     "enonce": "Un hélicoptère est modélisé avec $n=4$ états, $m=2$ entrées (deux commandes) et $p=3$ sorties mesurées. Les dimensions de $(A,B,C,D)$ sont :",
+     "choix": [
+      "$A:4\\times4$, $B:4\\times2$, $C:3\\times4$, $D:3\\times2$",
+      "$A:4\\times4$, $B:2\\times4$, $C:4\\times3$, $D:2\\times3$",
+      "$A:4\\times4$, $B:4\\times2$, $C:4\\times3$, $D:3\\times3$",
+      "$A:3\\times3$, $B:3\\times2$, $C:3\\times4$, $D:3\\times2$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$\\dot x=Ax+Bu$ : $A$ est $n\\times n$, $B$ transforme $u\\in\\mathbb R^m$ en vecteur de $\\mathbb R^n$ : $n\\times m$.\n$y=Cx+Du$ : $C$ est $p\\times n$, $D$ est $p\\times m$.\nMoyen mnémotechnique : **lignes = ce qui sort, colonnes = ce qui entre**.",
+     "notions": [
+      "Choix de l'état"
+     ],
+     "page": 1
+    },
+    {
+     "id": "etat-a-q11",
+     "enonce": "On veut une représentation d'état de $\\dddot y+2\\ddot y+\\dot y=u$. Avec $x=(y,\\dot y,\\ddot y)^{\\mathsf T}$, la matrice $A$ vaut :",
+     "choix": [
+      "$\\begin{pmatrix}0&1&0\\\\0&0&1\\\\0&-1&-2\\end{pmatrix}$",
+      "$\\begin{pmatrix}0&1&0\\\\0&0&1\\\\0&1&2\\end{pmatrix}$",
+      "$\\begin{pmatrix}0&1&0\\\\0&0&1\\\\-1&-2&0\\end{pmatrix}$",
+      "$\\begin{pmatrix}-2&-1&0\\\\1&0&0\\\\0&1&0\\end{pmatrix}$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$\\dot x_1=x_2$, $\\dot x_2=x_3$, et $\\dot x_3=\\dddot y=-2\\ddot y-\\dot y+u=-x_2-2x_3+u$.\nDernière ligne : $(-a_0,\\,-a_1,\\,-a_2)=(0,-1,-2)$ : **forme compagnon de commande**, avec les coefficients **changés de signe**, $a_0$ en premier.\nLa 4e proposition est une forme compagnon valide mais pour l'état $(\\ddot y,\\dot y,y)$, pas celui demandé.",
+     "notions": [
+      "Classification des systèmes",
+      "Choix de l'état"
+     ]
+    },
+    {
+     "id": "etat-a-q12",
+     "enonce": "Véhicule sur une route dont la pente $\\alpha(t)$ est une **fonction connue du temps** : $m\\dot v=u-cv^2-mg\\sin\\alpha(t)$, entrée $u$ (force motrice), sortie $v$. Ce modèle est :",
+     "choix": [
+      "Non linéaire et non invariant",
+      "Linéaire et invariant",
+      "Non linéaire et invariant",
+      "Linéaire et non invariant"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Le terme $cv^2$ rend le modèle **non linéaire**.\nLe temps apparaît **explicitement** via $\\alpha(t)$ : un même essai fait une heure plus tard ne donne pas le même résultat, donc **non invariant**.\nSi la pente était une seconde entrée (perturbation) au lieu d'une fonction imposée du temps, le modèle redeviendrait invariant : le classement dépend de ce qu'on appelle entrée.",
+     "notions": [
+      "Classification des systèmes"
+     ],
+     "page": 1
+    },
+    {
+     "id": "etat-a-q13",
+     "enonce": "Pourquoi ne peut-on pas prendre comme entrées d'un modèle à la fois une tension $v$ **et** sa dérivée $\\dot v$ ?",
+     "choix": [
+      "Parce que les composantes du vecteur d'entrée doivent pouvoir être choisies indépendamment",
+      "Parce qu'une entrée ne peut jamais être dérivée",
+      "Parce que cela rendrait le système non causal",
+      "On le peut, c'est même recommandé"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Si $u=(v,\\dot v)$, la seconde composante est entièrement déterminée par la première : on ne peut pas les imposer séparément. Les entrées doivent être des grandeurs **indépendantes** (piège de la fiche).\nSi le modèle fait apparaître $\\dot v$, on augmente l'état ou on réécrit le modèle (forme compagnon avec numérateur).",
+     "notions": [
+      "Classification des systèmes"
+     ],
+     "page": 1
+    },
+    {
+     "id": "etat-a-svg1",
+     "enonce": "Quel modèle réalise le schéma-bloc ci-dessous ?",
+     "choix": [
+      "$\\dot x=Ax+Bu$, $y=Cx+Du$",
+      "$\\dot x=Ax+Bu$, $y=Cx$",
+      "$\\dot x=Bu-Ax$, $y=Cx+Du$",
+      "$x=A\\dot x+Bu$, $y=C\\dot x+Du$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Le sommateur de gauche forme $\\dot x=Bu+Ax$ (deux entrées « + »), l'intégrateur donne $x$, et le sommateur de droite forme $y=Cx+Du$. La branche du haut, qui part directement de $u$, est la **transmission directe** $D$.\nC'est le schéma de la fiche : un intégrateur par composante de l'état.",
+     "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='530' height='190' viewBox='0 0 530 190' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a6' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><path d='M34,100 L80,100' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a6)'/><path d='M128,100 L164,100' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a6)'/><path d='M186,100 L236,100' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a6)'/><text x='211.0' y='92.0' text-anchor='middle' font-size='13'>ẋ</text><path d='M283,100 L346,100' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a6)'/><text x='322.0' y='92.0' text-anchor='middle' font-size='13'>x</text><path d='M393,100 L439,100' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a6)'/><path d='M461,100 L500,100' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a6)'/><path d='M310,100 L310,160 L283,160' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a6)'/><path d='M237,160 L175,160 L175,111' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a6)'/><path d='M55,100 L55,40 L237,40' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a6)'/><path d='M283,40 L450,40 L450,89' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a6)'/><text x='22.0' y='105.0' text-anchor='middle' font-size='13'>u</text><rect x='82.0' y='84.0' width='46' height='32' fill='#fff' stroke='#000' stroke-width='1.8'/><text x='105.0' y='105.0' text-anchor='middle' font-size='14'>B</text><circle cx='175' cy='100' r='11' fill='#fff' stroke='#000' stroke-width='1.8'/><text x='168.0' y='86.0' text-anchor='middle' font-size='12' font-weight='bold'>+</text><text x='161.0' y='118.0' text-anchor='middle' font-size='12' font-weight='bold'>+</text><rect x='237.0' y='84.0' width='46' height='32' fill='#fff' stroke='#000' stroke-width='1.8'/><text x='260.0' y='105.0' text-anchor='middle' font-size='14'>∫</text><circle cx='310' cy='100' r='3' fill='#000'/><rect x='347.0' y='84.0' width='46' height='32' fill='#fff' stroke='#000' stroke-width='1.8'/><text x='370.0' y='105.0' text-anchor='middle' font-size='14'>C</text><circle cx='450' cy='100' r='11' fill='#fff' stroke='#000' stroke-width='1.8'/><text x='443.0' y='86.0' text-anchor='middle' font-size='12' font-weight='bold'>+</text><text x='436.0' y='118.0' text-anchor='middle' font-size='12' font-weight='bold'>+</text><text x='510.0' y='105.0' text-anchor='middle' font-size='13'>y</text><rect x='237.0' y='144.0' width='46' height='32' fill='#fff' stroke='#000' stroke-width='1.8'/><text x='260.0' y='165.0' text-anchor='middle' font-size='14'>A</text><circle cx='55' cy='100' r='3' fill='#000'/><rect x='237.0' y='24.0' width='46' height='32' fill='#fff' stroke='#000' stroke-width='1.8'/><text x='260.0' y='45.0' text-anchor='middle' font-size='14'>D</text></svg>",
+     "notions": [
+      "Représentation d'état",
+      "Schéma-bloc"
+     ],
+     "page": 1
+    },
+    {
+     "id": "etat-a-svg2",
+     "enonce": "Avec l'état $x=(x_1,x_2)^{\\mathsf T}$ indiqué sur le schéma-bloc (gains 3 et 2 en contre-réaction), quelle représentation d'état obtient-on ?",
+     "choix": [
+      "$A=\\begin{pmatrix}0&1\\\\-2&-3\\end{pmatrix}$, $B=\\begin{pmatrix}0\\\\1\\end{pmatrix}$, $C=(1\\ \\ 0)$",
+      "$A=\\begin{pmatrix}0&1\\\\2&3\\end{pmatrix}$, $B=\\begin{pmatrix}0\\\\1\\end{pmatrix}$, $C=(1\\ \\ 0)$",
+      "$A=\\begin{pmatrix}0&1\\\\-3&-2\\end{pmatrix}$, $B=\\begin{pmatrix}0\\\\1\\end{pmatrix}$, $C=(1\\ \\ 0)$",
+      "$A=\\begin{pmatrix}-3&1\\\\-2&0\\end{pmatrix}$, $B=\\begin{pmatrix}1\\\\0\\end{pmatrix}$, $C=(0\\ \\ 1)$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Chaque intégrateur porte un état : sa sortie est l'état, son entrée la dérivée. Le second intégrateur donne $\\dot x_1=x_2$. Le premier reçoit la sortie du sommateur : $\\dot x_2=u-3x_2-2x_1$ (signes « − » des retours).\nDonc la ligne 2 de $A$ est $(-2,\\ -3)$ : attention à l'ordre ($x_1$ puis $x_2$) et aux signes. Équation équivalente : $\\ddot y+3\\dot y+2y=u$, $H(p)=\\frac{1}{p^2+3p+2}$.",
+     "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='430' height='205' viewBox='0 0 430 205' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a7' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><path d='M32,80 L79,80' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a7)'/><path d='M101,80 L146,80' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a7)'/><path d='M193,80 L266,80' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a7)'/><text x='228.0' y='72.0' text-anchor='middle' font-size='13'>x₂</text><path d='M313,80 L390,80' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a7)'/><text x='350.0' y='72.0' text-anchor='middle' font-size='13'>x₁</text><path d='M228,80 L228,135 L183,135' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a7)'/><path d='M138,135 L96,135 L96,91' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a7)'/><path d='M350,80 L350,180 L183,180' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a7)'/><path d='M138,180 L84,180 L84,91' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a7)'/><text x='22.0' y='85.0' text-anchor='middle' font-size='13'>u</text><circle cx='90' cy='80' r='11' fill='#fff' stroke='#000' stroke-width='1.8'/><text x='76.0' y='68.0' text-anchor='middle' font-size='12' font-weight='bold'>+</text><text x='72.0' y='100.0' text-anchor='middle' font-size='12' font-weight='bold'>−</text><text x='108.0' y='100.0' text-anchor='middle' font-size='12' font-weight='bold'>−</text><rect x='147.0' y='64.0' width='46' height='32' fill='#fff' stroke='#000' stroke-width='1.8'/><text x='170.0' y='85.0' text-anchor='middle' font-size='14'>∫</text><circle cx='228' cy='80' r='3' fill='#000'/><rect x='267.0' y='64.0' width='46' height='32' fill='#fff' stroke='#000' stroke-width='1.8'/><text x='290.0' y='85.0' text-anchor='middle' font-size='14'>∫</text><circle cx='350' cy='80' r='3' fill='#000'/><text x='405.0' y='85.0' text-anchor='start' font-size='13'>y</text><rect x='138.0' y='120.0' width='44' height='30' fill='#fff' stroke='#000' stroke-width='1.8'/><text x='160.0' y='140.0' text-anchor='middle' font-size='14'>3</text><rect x='138.0' y='165.0' width='44' height='30' fill='#fff' stroke='#000' stroke-width='1.8'/><text x='160.0' y='185.0' text-anchor='middle' font-size='14'>2</text></svg>",
+     "notions": [
+      "Schéma-bloc",
+      "Forme compagnon",
+      "Choix de l'état"
+     ],
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "etat-b",
+   "titre": "1.B — Équilibres et linéarisation",
+   "page": 2,
+   "notions": [
+    "Point d'équilibre",
+    "Linéarisation"
+   ],
+   "questions": [
+    {
+     "id": "etat-b-q1",
+     "enonce": "Un point $(\\bar x,\\bar u)$ est un **point d'équilibre** de $\\dot x=f(x,u)$ si :",
+     "choix": [
+      "$f(\\bar x,\\bar u)=0$",
+      "$\\frac{\\partial f}{\\partial x}(\\bar x,\\bar u)=0$",
+      "$\\bar x=0$",
+      "Les valeurs propres de la jacobienne sont à partie réelle négative"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Équilibre = l'état ne bouge plus quand on maintient l'entrée constante : $\\dot x=0$.\nLa jacobienne sert ensuite à étudier la **stabilité** de cet équilibre ; un équilibre peut tout à fait être instable (pendule inversé).",
+     "notions": [
+      "Linéarisation",
+      "Point d'équilibre",
+      "Stabilité"
+     ],
+     "page": 1
+    },
+    {
+     "id": "etat-b-q2",
+     "enonce": "Oscillateur non linéaire non amorti $\\ddot x=-x+x^3$, état $(x,\\dot x)$. Quels sont ses points d'équilibre ?",
+     "choix": [
+      "$(0,0)$, $(1,0)$ et $(-1,0)$",
+      "$(0,0)$ seulement",
+      "$(1,0)$ et $(-1,0)$ seulement",
+      "Tous les points $(x,0)$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Avec $x_1=x$, $x_2=\\dot x$ : $\\dot x_1=x_2$, $\\dot x_2=-x_1+x_1^3$.\nÉquilibre : $x_2=0$ et $x_1(x_1^2-1)=0$, d'où trois équilibres. Ne pas oublier les solutions « non triviales » : un système non linéaire peut avoir plusieurs équilibres.",
+     "notions": [
+      "Point d'équilibre",
+      "Classification des systèmes"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-b-q3",
+     "enonce": "Oscillateur $\\ddot x=-x+x^3$ (état $(x,\\dot x)$). Que donne l'étude par linéarisation de ses équilibres $(0,0)$ et $(\\pm1,0)$ ?",
+     "choix": [
+      "En $(\\pm1,0)$ : $\\lambda^2=2$, une valeur propre $+\\sqrt2$, équilibres instables ; en $(0,0)$ : $\\lambda=\\pm j$, on ne peut pas conclure par linéarisation",
+      "Les trois équilibres sont stables",
+      "$(0,0)$ est asymptotiquement stable",
+      "$(\\pm1,0)$ sont stables au sens de Lyapunov"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$A=\\begin{pmatrix}0&1\\\\-1+3\\bar x^2&0\\end{pmatrix}$, polynôme $\\lambda^2+1-3\\bar x^2$.\n• $\\bar x=0$ : $\\lambda^2+1$, valeurs propres $\\pm j$ (partie réelle nulle) : **pas de conclusion** par le théorème de linéarisation, même si l'intuition dit « centre ».\n• $\\bar x=\\pm1$ : $\\lambda^2-2$, racine $+\\sqrt2>0$ : instables, quels que soient les termes non linéaires.",
+     "notions": [
+      "Linéarisation",
+      "Point d'équilibre",
+      "Stabilité"
+     ],
+     "page": 1
+    },
+    {
+     "id": "etat-b-q4",
+     "enonce": "Pendule actionné par un couple constant : $J\\ddot\\theta=-mgl\\sin\\theta-b\\dot\\theta+\\Gamma$, avec $b>0$ et $\\bar\\Gamma=\\frac{mgl}{2}$. Équilibres dans $]-\\pi,\\pi]$ et stabilité ?",
+     "choix": [
+      "Deux : $\\frac\\pi6$ (stable) et $\\frac{5\\pi}6$ (instable)",
+      "Un seul : $\\frac\\pi6$, stable",
+      "Deux, tous deux stables",
+      "Deux : $\\frac\\pi6$ (instable) et $\\frac{5\\pi}6$ (stable)"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$\\sin\\bar\\theta=\\frac{\\bar\\Gamma}{mgl}=\\frac12$ : $\\frac\\pi6$ et l'équilibre **miroir** $\\pi-\\frac\\pi6$.\nLinéarisé : $J\\lambda^2+b\\lambda+mgl\\cos\\bar\\theta$. Degré 2 : stable $\\Leftrightarrow$ coefficients de même signe $\\Leftrightarrow\\cos\\bar\\theta>0$.\n$\\cos\\frac\\pi6>0$ : stable ; $\\cos\\frac{5\\pi}6<0$ : instable. Physiquement, au-delà de l'horizontale la gravité éloigne au lieu de ramener.",
+     "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='240' height='220' viewBox='0 0 240 220' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a1' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><line x1='70' y1='70' x2='170' y2='70' stroke='#000' stroke-width='2'/><line x1='74' y1='70' x2='68' y2='62' stroke='#000'/><line x1='85' y1='70' x2='79' y2='62' stroke='#000'/><line x1='96' y1='70' x2='90' y2='62' stroke='#000'/><line x1='107' y1='70' x2='101' y2='62' stroke='#000'/><line x1='118' y1='70' x2='112' y2='62' stroke='#000'/><line x1='129' y1='70' x2='123' y2='62' stroke='#000'/><line x1='140' y1='70' x2='134' y2='62' stroke='#000'/><line x1='151' y1='70' x2='145' y2='62' stroke='#000'/><line x1='162' y1='70' x2='156' y2='62' stroke='#000'/><line x1='120' y1='70' x2='120' y2='190' stroke='#777' stroke-dasharray='5,4'/><line x1='120' y1='70' x2='183.1' y2='160.1' stroke='#000' stroke-width='3'/><circle cx='183.1' cy='160.1' r='13' fill='#000'/><circle cx='120' cy='70' r='5' fill='#fff' stroke='#000' stroke-width='2'/><path d='M120.0,125.0 A55,55 0 0 0 151.5,115.1' fill='none' stroke='#000' marker-end='url(#a1)'/><text x='142.0' y='140.0' text-anchor='middle'>θ</text><path d='M98,82 A25,25 0 1 0 142,82' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a1)'/><text x='82.0' y='48.0' text-anchor='middle'>Γ</text><text x='201.1' y='165.1' text-anchor='start'>m</text><text x='161.5' y='115.1' text-anchor='start'>l</text><line x1='183.1' y1='176.1' x2='183.1' y2='206.1' stroke='#000' stroke-width='1.6' marker-end='url(#a1)'/><text x='191.1' y='202.1' text-anchor='start'>g</text></svg>",
+     "legende": "Pendule actionné : couple $\\Gamma$ au pivot, angle $\\theta$ compté depuis la verticale descendante.",
+     "notions": [
+      "Stabilité"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-b-q5",
+     "enonce": "Pendule actionné $J\\ddot\\theta=-mgl\\sin\\theta-b\\dot\\theta+\\Gamma$ avec un couple constant $\\bar\\Gamma>mgl$. Combien d'équilibres ?",
+     "choix": [
+      "Aucun : le couple dépasse le couple de gravité maximal, le pendule tourne indéfiniment",
+      "Un seul, en $\\frac\\pi2$",
+      "Deux, tous deux stables",
+      "Une infinité"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Il faudrait $\\sin\\bar\\theta=\\frac{\\bar\\Gamma}{mgl}>1$ : impossible. D'où l'importance de noter les **conditions d'existence** et le **nombre** d'équilibres (étape 4 de la méthode).\nEn régime permanent, la vitesse se stabilise autour d'une valeur moyenne où le frottement absorbe l'excès de couple.",
+     "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='240' height='220' viewBox='0 0 240 220' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a2' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><line x1='70' y1='70' x2='170' y2='70' stroke='#000' stroke-width='2'/><line x1='74' y1='70' x2='68' y2='62' stroke='#000'/><line x1='85' y1='70' x2='79' y2='62' stroke='#000'/><line x1='96' y1='70' x2='90' y2='62' stroke='#000'/><line x1='107' y1='70' x2='101' y2='62' stroke='#000'/><line x1='118' y1='70' x2='112' y2='62' stroke='#000'/><line x1='129' y1='70' x2='123' y2='62' stroke='#000'/><line x1='140' y1='70' x2='134' y2='62' stroke='#000'/><line x1='151' y1='70' x2='145' y2='62' stroke='#000'/><line x1='162' y1='70' x2='156' y2='62' stroke='#000'/><line x1='120' y1='70' x2='120' y2='190' stroke='#777' stroke-dasharray='5,4'/><line x1='120' y1='70' x2='183.1' y2='160.1' stroke='#000' stroke-width='3'/><circle cx='183.1' cy='160.1' r='13' fill='#000'/><circle cx='120' cy='70' r='5' fill='#fff' stroke='#000' stroke-width='2'/><path d='M120.0,125.0 A55,55 0 0 0 151.5,115.1' fill='none' stroke='#000' marker-end='url(#a2)'/><text x='142.0' y='140.0' text-anchor='middle'>θ</text><path d='M98,82 A25,25 0 1 0 142,82' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a2)'/><text x='82.0' y='48.0' text-anchor='middle'>Γ</text><text x='201.1' y='165.1' text-anchor='start'>m</text><text x='161.5' y='115.1' text-anchor='start'>l</text><line x1='183.1' y1='176.1' x2='183.1' y2='206.1' stroke='#000' stroke-width='1.6' marker-end='url(#a2)'/><text x='191.1' y='202.1' text-anchor='start'>g</text></svg>",
+     "legende": "Pendule actionné : couple $\\Gamma$ au pivot, angle $\\theta$ compté depuis la verticale descendante.",
+     "notions": [
+      "Point d'équilibre",
+      "Stabilité"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-b-q6",
+     "enonce": "Pendule actionné $J\\ddot\\theta=-mgl\\sin\\theta-b\\dot\\theta+\\Gamma$, cas limite $\\bar\\Gamma=mgl$ : équilibre unique en $\\bar\\theta=\\frac\\pi2$. Le linéarisé a pour polynôme $\\lambda(J\\lambda+b)$. Que conclure ?",
+     "choix": [
+      "On ne peut pas conclure par linéarisation",
+      "L'équilibre est stable au sens de Lyapunov",
+      "L'équilibre est instable",
+      "L'équilibre est asymptotiquement stable"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$\\cos\\frac\\pi2=0$ : valeurs propres $0$ et $-\\frac bJ$.\nThéorème de linéarisation :\n• linéarisé asymptotiquement stable $\\Rightarrow$ équilibre exponentiellement stable ;\n• une valeur propre à $\\Re>0$ $\\Rightarrow$ instable ;\n• valeur propre à $\\Re=0$ (autres à $\\Re<0$) $\\Rightarrow$ **pas de conclusion**, les termes d'ordre supérieur décident.\n(Ici, une analyse plus fine montre que l'équilibre est instable d'un côté : un léger dépassement fait basculer.)",
+     "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='240' height='220' viewBox='0 0 240 220' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a3' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><line x1='70' y1='70' x2='170' y2='70' stroke='#000' stroke-width='2'/><line x1='74' y1='70' x2='68' y2='62' stroke='#000'/><line x1='85' y1='70' x2='79' y2='62' stroke='#000'/><line x1='96' y1='70' x2='90' y2='62' stroke='#000'/><line x1='107' y1='70' x2='101' y2='62' stroke='#000'/><line x1='118' y1='70' x2='112' y2='62' stroke='#000'/><line x1='129' y1='70' x2='123' y2='62' stroke='#000'/><line x1='140' y1='70' x2='134' y2='62' stroke='#000'/><line x1='151' y1='70' x2='145' y2='62' stroke='#000'/><line x1='162' y1='70' x2='156' y2='62' stroke='#000'/><line x1='120' y1='70' x2='120' y2='190' stroke='#777' stroke-dasharray='5,4'/><line x1='120' y1='70' x2='183.1' y2='160.1' stroke='#000' stroke-width='3'/><circle cx='183.1' cy='160.1' r='13' fill='#000'/><circle cx='120' cy='70' r='5' fill='#fff' stroke='#000' stroke-width='2'/><path d='M120.0,125.0 A55,55 0 0 0 151.5,115.1' fill='none' stroke='#000' marker-end='url(#a3)'/><text x='142.0' y='140.0' text-anchor='middle'>θ</text><path d='M98,82 A25,25 0 1 0 142,82' fill='none' stroke='#000' stroke-width='1.6' marker-end='url(#a3)'/><text x='82.0' y='48.0' text-anchor='middle'>Γ</text><text x='201.1' y='165.1' text-anchor='start'>m</text><text x='161.5' y='115.1' text-anchor='start'>l</text><line x1='183.1' y1='176.1' x2='183.1' y2='206.1' stroke='#000' stroke-width='1.6' marker-end='url(#a3)'/><text x='191.1' y='202.1' text-anchor='start'>g</text></svg>",
+     "legende": "Pendule actionné : couple $\\Gamma$ au pivot, angle $\\theta$ compté depuis la verticale descendante.",
+     "notions": [
+      "Linéarisation",
+      "Point d'équilibre",
+      "Stabilité"
+     ],
+     "page": 1
+    },
+    {
+     "id": "etat-b-q7",
+     "enonce": "Soit $\\dot x_1=-x_1+x_2^2$, $\\dot x_2=-x_2+u$. Pour $\\bar u=1$, l'équilibre et la matrice $A$ du linéarisé sont :",
+     "choix": [
+      "$\\bar x=(1,1)$, $A=\\begin{pmatrix}-1&2\\\\0&-1\\end{pmatrix}$",
+      "$\\bar x=(1,1)$, $A=\\begin{pmatrix}-1&1\\\\0&-1\\end{pmatrix}$",
+      "$\\bar x=(1,1)$, $A=\\begin{pmatrix}-1&2x_2\\\\0&-1\\end{pmatrix}$",
+      "$\\bar x=(1,1)$, $A=\\begin{pmatrix}-1&0\\\\2&-1\\end{pmatrix}$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Équilibre : $\\bar x_2=\\bar u=1$ puis $\\bar x_1=\\bar x_2^2=1$.\nLigne $i$ de $A$ = dérivées de $f_i$ par rapport à $x_1,x_2$ : $\\frac{\\partial f_1}{\\partial x}=(-1,\\ 2x_2)$, $\\frac{\\partial f_2}{\\partial x}=(0,\\ -1)$.\nPuis **on évalue** en $\\bar x$ : $2\\bar x_2=2$. Erreurs classiques : oublier le facteur 2, ne pas évaluer, transposer.",
+     "notions": [
+      "Linéarisation",
+      "Point d'équilibre"
+     ],
+     "page": 1
+    },
+    {
+     "id": "etat-b-q8",
+     "enonce": "Soit $\\dot x_1=-x_1+x_2^2$, $\\dot x_2=-x_2+u$, avec la sortie $y=x_1x_2$. L'équilibre pour $\\bar u=1$ est $\\bar x=(1,1)$. Que valent $C$ et $D$ du linéarisé ?",
+     "choix": [
+      "$C=(1\\ \\ 1)$, $D=0$",
+      "$C=(x_2\\ \\ x_1)$, $D=0$",
+      "$C=(1\\ \\ 0)$, $D=1$",
+      "$C=(2\\ \\ 2)$, $D=0$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$\\frac{\\partial g}{\\partial x}=(x_2\\ \\ x_1)$ évalué en $(1,1)$ donne $(1\\ \\ 1)$. $g$ ne dépend pas de $u$ : $D=0$.\nLinéarisé : $\\delta y=\\delta x_1+\\delta x_2$, avec $\\delta y=y-\\bar y$ et $\\bar y=1$.",
+     "notions": [
+      "Linéarisation",
+      "Point d'équilibre"
+     ],
+     "page": 1
+    },
+    {
+     "id": "etat-b-q9",
+     "enonce": "Réservoir : $S\\dot h=q-k\\sqrt h$ (débit d'entrée $q$). Autour de l'équilibre $\\bar h$, le linéarisé tangent s'écrit :",
+     "choix": [
+      "$\\delta\\dot h=-\\dfrac{k}{2S\\sqrt{\\bar h}}\\,\\delta h+\\dfrac1S\\,\\delta q$",
+      "$\\delta\\dot h=-\\dfrac{k}{S}\\sqrt{\\bar h}\\,\\delta h+\\dfrac1S\\,\\delta q$",
+      "$\\delta\\dot h=-\\dfrac{k}{2S\\sqrt{h}}\\,\\delta h+\\dfrac1S\\,\\delta q$",
+      "$\\delta\\dot h=\\dfrac1S\\,\\delta q$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$\\frac{\\partial}{\\partial h}\\big(-\\frac kS\\sqrt h\\big)=-\\frac{k}{2S\\sqrt h}$, à évaluer en $\\bar h$ (la 3e proposition n'est pas évaluée).\nÀ l'équilibre $\\bar q=k\\sqrt{\\bar h}$, donc $\\bar h=(\\bar q/k)^2$.",
+     "notions": [
+      "Linéarisation",
+      "Point d'équilibre"
+     ],
+     "page": 1
+    },
+    {
+     "id": "etat-b-q10",
+     "enonce": "Réservoir $S\\dot h=q-k\\sqrt h$. Quelles affirmations sont vraies pour le linéarisé ?",
+     "choix": [
+      "La constante de temps vaut $\\tau=\\dfrac{2S\\sqrt{\\bar h}}{k}=\\dfrac{2S\\bar h}{\\bar q}$",
+      "Plus le niveau d'équilibre est haut, plus la réponse est lente",
+      "L'équilibre est instable",
+      "La constante de temps ne dépend pas du point de fonctionnement"
+     ],
+     "reponses": [
+      0,
+      1
+     ],
+     "explication": "$\\delta\\dot h=-\\frac1\\tau\\delta h+\\dots$ avec $\\frac1\\tau=\\frac{k}{2S\\sqrt{\\bar h}}$. Avec $k\\sqrt{\\bar h}=\\bar q$ : $\\tau=\\frac{2S\\bar h}{\\bar q}$.\n$\\tau$ croît avec $\\sqrt{\\bar h}$ : un modèle linéarisé **dépend du point de fonctionnement**, c'est toute la limite du linéaire tangent. Pôle $-1/\\tau<0$ : équilibre stable.",
+     "type": "multiple",
+     "notions": [
+      "Linéarisation",
+      "Point d'équilibre",
+      "Stabilité"
+     ],
+     "page": 1
+    },
+    {
+     "id": "etat-b-q11",
+     "enonce": "$\\dot x=u-x^2$, $y=x$. Pour $\\bar u=4$, quels énoncés sont vrais ?",
+     "choix": [
+      "Il y a deux équilibres : $\\bar x=2$ et $\\bar x=-2$",
+      "En $\\bar x=2$, le linéarisé est $\\delta\\dot x=-4\\,\\delta x+\\delta u$ : stable",
+      "En $\\bar x=-2$, le linéarisé est $\\delta\\dot x=4\\,\\delta x+\\delta u$ : instable",
+      "Les deux équilibres sont stables car $-x^2\\le0$"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "explication": "$\\bar x^2=4\\Rightarrow\\bar x=\\pm2$. Jacobienne $-2\\bar x$ : $-4$ en $2$, $+4$ en $-2$.\nIntuition : en $x=-2$, si $x$ descend un peu, $-x^2$ devient plus négatif et l'accélère vers le bas. Le signe de $-x^2$ ne dit rien de la stabilité : c'est la **pente** de $f$ en l'équilibre qui compte.",
+     "type": "multiple",
+     "notions": [
+      "Linéarisation",
+      "Point d'équilibre",
+      "Stabilité"
+     ],
+     "page": 1
+    },
+    {
+     "id": "etat-b-q12",
+     "enonce": "Pour $\\dot x=-x^3$, l'équilibre $\\bar x=0$ :",
+     "choix": [
+      "est asymptotiquement stable mais pas exponentiellement stable ; le linéarisé ($A=0$) ne permettait pas de conclure",
+      "est exponentiellement stable car le linéarisé est stable",
+      "est instable car $A=0$",
+      "est stable au sens de Lyapunov seulement"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Linéarisé : $\\frac{\\partial}{\\partial x}(-x^3)=-3x^2=0$ en 0 : valeur propre nulle, **aucune conclusion**.\nRésolution exacte : $x(t)=\\frac{x_0}{\\sqrt{1+2x_0^2t}}\\to0$, mais comme $1/\\sqrt t$, plus lentement que toute exponentielle. Avec $\\dot x=+x^3$, le linéarisé est identique et pourtant l'équilibre est instable (explosion en temps fini) : preuve qu'on ne peut rien conclure.",
+     "notions": [
+      "Linéarisation",
+      "Point d'équilibre",
+      "Stabilité"
+     ],
+     "page": 1
+    },
+    {
+     "id": "etat-b-q13",
+     "enonce": "Lévitation magnétique : une bille de masse $m$ à la distance $y$ sous un électroaimant parcouru par le courant $i$ obéit à $m\\ddot y=mg-k\\dfrac{i^2}{y^2}$ ($y$ compté vers le bas). Pour une position d'équilibre $\\bar y$ voulue, quel courant faut-il ?",
+     "choix": [
+      "$\\bar i=\\bar y\\sqrt{\\dfrac{mg}{k}}$",
+      "$\\bar i=\\dfrac{mg}{k}\\,\\bar y^2$",
+      "$\\bar i=\\sqrt{\\dfrac{mg}{k\\bar y}}$",
+      "Aucun : il n'y a pas d'équilibre"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Équilibre : $\\ddot y=0\\Rightarrow mg=k\\frac{\\bar i^2}{\\bar y^2}$, donc $\\bar i^2=\\frac{mg}{k}\\bar y^2$.\nIl existe un équilibre pour chaque $\\bar y>0$ ; reste à étudier sa stabilité, par linéarisation.",
+     "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a4' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><rect x='60' y='20' width='100' height='40' fill='#fff' stroke='#000' stroke-width='2'/><path d='M70,60 a7,7 0 0 1 14,0' fill='none' stroke='#000'/><path d='M84,60 a7,7 0 0 1 14,0' fill='none' stroke='#000'/><path d='M98,60 a7,7 0 0 1 14,0' fill='none' stroke='#000'/><path d='M112,60 a7,7 0 0 1 14,0' fill='none' stroke='#000'/><path d='M126,60 a7,7 0 0 1 14,0' fill='none' stroke='#000'/><path d='M140,60 a7,7 0 0 1 14,0' fill='none' stroke='#000'/><text x='110.0' y='45.0' text-anchor='middle' font-size='11'>électroaimant</text><line x1='60' y1='30' x2='25' y2='30' stroke='#000'/><line x1='25' y1='30' x2='25' y2='60' stroke='#000' marker-end='url(#a4)'/><text x='18.0' y='80.0' text-anchor='middle'>i</text><circle cx='110' cy='150' r='18' fill='#000'/><text x='140.0' y='155.0' text-anchor='start'>m</text><line x1='180' y1='60' x2='180' y2='150' stroke='#000' marker-end='url(#a4)'/><line x1='172' y1='60' x2='188' y2='60' stroke='#000'/><text x='190.0' y='110.0' text-anchor='start'>y</text><line x1='110' y1='172' x2='110' y2='205' stroke='#000' stroke-width='1.6' marker-end='url(#a4)'/><text x='118.0' y='203.0' text-anchor='start'>mg</text><line x1='95' y1='128' x2='95' y2='88' stroke='#000' stroke-width='1.6' marker-end='url(#a4)'/><text x='88.0' y='100.0' text-anchor='end'>F</text></svg>",
+     "legende": "Lévitation magnétique : $y$ compté vers le bas depuis l'électroaimant, force attractive $F=k\\,i^2/y^2$.",
+     "notions": [
+      "Point d'équilibre"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-b-q14",
+     "enonce": "Lévitation magnétique $m\\ddot y=mg-k\\dfrac{i^2}{y^2}$, état $(y,\\dot y)$, entrée $i$, à l'équilibre $(\\bar y,\\bar i)$ où $k\\bar i^2=mg\\bar y^2$. Le linéarisé et sa stabilité :",
+     "choix": [
+      "$\\delta\\ddot y=\\dfrac{2g}{\\bar y}\\,\\delta y-\\dfrac{2g}{\\bar i}\\,\\delta i$ : une valeur propre $+\\sqrt{2g/\\bar y}$, équilibre instable",
+      "$\\delta\\ddot y=-\\dfrac{2g}{\\bar y}\\,\\delta y-\\dfrac{2g}{\\bar i}\\,\\delta i$ : oscillations entretenues",
+      "$\\delta\\ddot y=-\\dfrac{2g}{\\bar i}\\,\\delta i$ : double intégrateur",
+      "$\\delta\\ddot y=\\dfrac{2g}{\\bar y}\\,\\delta y$ : stable car $g>0$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$\\frac{\\partial}{\\partial y}\\big(-\\frac km\\frac{i^2}{y^2}\\big)=\\frac{2k}{m}\\frac{i^2}{y^3}$, évalué : $\\frac{2}{m\\bar y}\\cdot\\frac{k\\bar i^2}{\\bar y^2}=\\frac{2g}{\\bar y}$.\n$\\frac{\\partial}{\\partial i}\\big(-\\frac km\\frac{i^2}{y^2}\\big)=-\\frac{2k\\bar i}{m\\bar y^2}=-\\frac{2g}{\\bar i}$.\nPolynôme $\\lambda^2-\\frac{2g}{\\bar y}$ : racines $\\pm\\sqrt{2g/\\bar y}$, instable. Intuition : si la bille monte, l'attraction augmente et elle monte encore plus. Il faut un asservissement du courant.",
+     "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a5' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><rect x='60' y='20' width='100' height='40' fill='#fff' stroke='#000' stroke-width='2'/><path d='M70,60 a7,7 0 0 1 14,0' fill='none' stroke='#000'/><path d='M84,60 a7,7 0 0 1 14,0' fill='none' stroke='#000'/><path d='M98,60 a7,7 0 0 1 14,0' fill='none' stroke='#000'/><path d='M112,60 a7,7 0 0 1 14,0' fill='none' stroke='#000'/><path d='M126,60 a7,7 0 0 1 14,0' fill='none' stroke='#000'/><path d='M140,60 a7,7 0 0 1 14,0' fill='none' stroke='#000'/><text x='110.0' y='45.0' text-anchor='middle' font-size='11'>électroaimant</text><line x1='60' y1='30' x2='25' y2='30' stroke='#000'/><line x1='25' y1='30' x2='25' y2='60' stroke='#000' marker-end='url(#a5)'/><text x='18.0' y='80.0' text-anchor='middle'>i</text><circle cx='110' cy='150' r='18' fill='#000'/><text x='140.0' y='155.0' text-anchor='start'>m</text><line x1='180' y1='60' x2='180' y2='150' stroke='#000' marker-end='url(#a5)'/><line x1='172' y1='60' x2='188' y2='60' stroke='#000'/><text x='190.0' y='110.0' text-anchor='start'>y</text><line x1='110' y1='172' x2='110' y2='205' stroke='#000' stroke-width='1.6' marker-end='url(#a5)'/><text x='118.0' y='203.0' text-anchor='start'>mg</text><line x1='95' y1='128' x2='95' y2='88' stroke='#000' stroke-width='1.6' marker-end='url(#a5)'/><text x='88.0' y='100.0' text-anchor='end'>F</text></svg>",
+     "legende": "Lévitation magnétique : $y$ compté vers le bas depuis l'électroaimant, force attractive $F=k\\,i^2/y^2$.",
+     "notions": [
+      "Linéarisation",
+      "Point d'équilibre",
+      "Stabilité"
+     ],
+     "page": 1
+    },
+    {
+     "id": "etat-b-q15",
+     "enonce": "Quelles affirmations sur la linéarisation sont **fausses** ?",
+     "choix": [
+      "On peut linéariser autour de n'importe quel point, même s'il n'est pas un équilibre, et en déduire la stabilité",
+      "Il faut calculer les jacobiennes puis les évaluer au point d'équilibre",
+      "Le modèle linéarisé n'est valable que pour de petites variations autour de l'équilibre",
+      "La matrice $D$ vaut toujours 0 après linéarisation"
+     ],
+     "reponses": [
+      0,
+      3
+     ],
+     "explication": "• Linéariser hors équilibre n'a pas de sens pour la stabilité : le terme constant $f(x_0,u_0)\\ne0$ fait dériver l'état (piège de la fiche).\n• $D=\\frac{\\partial g}{\\partial u}$ est non nul si la sortie dépend directement de l'entrée (ex. $y=x+u^2$ donne $D=2\\bar u$).\nLes deux autres affirmations sont la méthode du cours.",
+     "type": "multiple",
+     "notions": [
+      "Linéarisation",
+      "Point d'équilibre",
+      "Stabilité"
+     ],
+     "page": 1
+    },
+    {
+     "id": "etat-b-num1",
+     "type": "numerique",
+     "enonce": "Lévitation magnétique $m\\ddot y=mg-k\\dfrac{i^2}{y^2}$ ($y$ compté vers le bas). Le linéarisé autour de l'équilibre $\\bar y$ a les valeurs propres $\\pm\\sqrt{2g/\\bar y}$. Que vaut la valeur propre instable pour $\\bar y=2$ cm et $g=9{,}81$ m/s² ?",
+     "reponse": 31.3,
+     "explication": "$\\sqrt{\\frac{2\\times9{,}81}{0{,}02}}=\\sqrt{981}\\approx31{,}3$ s$^{-1}$ : l'écart à l'équilibre est multiplié par $e$ toutes les 32 ms environ. Il faut donc un asservissement du courant nettement plus rapide que cela.\nAttention aux unités : $\\bar y$ en mètres.",
+     "tolerance_rel": 0.02,
+     "unite": "s⁻¹",
+     "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220' font-family='Helvetica,Arial,sans-serif' font-size='13'><defs><marker id='a8' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0,1 L9,5 L0,9 z' fill='#000'/></marker></defs><rect x='60' y='20' width='100' height='40' fill='#fff' stroke='#000' stroke-width='2'/><path d='M70,60 a7,7 0 0 1 14,0' fill='none' stroke='#000'/><path d='M84,60 a7,7 0 0 1 14,0' fill='none' stroke='#000'/><path d='M98,60 a7,7 0 0 1 14,0' fill='none' stroke='#000'/><path d='M112,60 a7,7 0 0 1 14,0' fill='none' stroke='#000'/><path d='M126,60 a7,7 0 0 1 14,0' fill='none' stroke='#000'/><path d='M140,60 a7,7 0 0 1 14,0' fill='none' stroke='#000'/><text x='110.0' y='45.0' text-anchor='middle' font-size='11'>électroaimant</text><line x1='60' y1='30' x2='25' y2='30' stroke='#000'/><line x1='25' y1='30' x2='25' y2='60' stroke='#000' marker-end='url(#a8)'/><text x='18.0' y='80.0' text-anchor='middle'>i</text><circle cx='110' cy='150' r='18' fill='#000'/><text x='140.0' y='155.0' text-anchor='start'>m</text><line x1='180' y1='60' x2='180' y2='150' stroke='#000' marker-end='url(#a8)'/><line x1='172' y1='60' x2='188' y2='60' stroke='#000'/><text x='190.0' y='110.0' text-anchor='start'>y</text><line x1='110' y1='172' x2='110' y2='205' stroke='#000' stroke-width='1.6' marker-end='url(#a8)'/><text x='118.0' y='203.0' text-anchor='start'>mg</text><line x1='95' y1='128' x2='95' y2='88' stroke='#000' stroke-width='1.6' marker-end='url(#a8)'/><text x='88.0' y='100.0' text-anchor='end'>F</text></svg>",
+     "notions": [
+      "Linéarisation",
+      "Stabilité"
+     ],
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "etat-c",
+   "titre": "1.C — Stabilité (valeurs propres, Lyapunov, Routh)",
+   "page": 2,
+   "notions": [
+    "Stabilité"
+   ],
+   "questions": [
+    {
+     "id": "etat-c-q1",
+     "enonce": "$\\dot x=Ax$ avec $A=\\begin{pmatrix}-1&5\\\\0&2\\end{pmatrix}$. Le système est :",
+     "choix": [
+      "Instable",
+      "Asymptotiquement stable",
+      "Stable au sens de Lyapunov seulement",
+      "Impossible à dire sans calculer $e^{At}$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$A$ est triangulaire : ses valeurs propres sont sur la diagonale, $-1$ et $2$. Une valeur propre à $\\Re>0$ suffit à rendre le système instable (le mode $e^{2t}$ diverge).\nLe terme hors diagonale (5) ne change pas les valeurs propres.",
+     "notions": [
+      "Exponentielle de matrice",
+      "Stabilité"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-c-q2",
+     "enonce": "$A=\\begin{pmatrix}-2&1\\\\0&-2\\end{pmatrix}$ (valeur propre $-2$ double, un seul vecteur propre). Le système $\\dot x=Ax$ est :",
+     "choix": [
+      "Asymptotiquement (et exponentiellement) stable",
+      "Instable car $A$ n'est pas diagonalisable",
+      "Stable au sens de Lyapunov seulement",
+      "Instable car la multiplicité algébrique dépasse la géométrique"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "La condition sur les multiplicités ne concerne que les valeurs propres de **partie réelle nulle**. Ici $\\Re(\\lambda)=-2<0$ : asymptotiquement stable.\nLa non-diagonalisabilité donne un terme $t e^{-2t}$, qui tend quand même vers 0 (l'exponentielle l'emporte).",
+     "notions": [
+      "Stabilité"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-c-q3",
+     "enonce": "Cochez les affirmations vraies.",
+     "choix": [
+      "$A=\\begin{pmatrix}0&0\\\\0&0\\end{pmatrix}$ : stable au sens de Lyapunov, pas asymptotiquement",
+      "$A=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$ : instable",
+      "$A=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$ : stable au sens de Lyapunov car $\\Re(\\lambda)=0$",
+      "$A=\\begin{pmatrix}0&1\\\\-4&0\\end{pmatrix}$ : stable au sens de Lyapunov, pas asymptotiquement"
+     ],
+     "reponses": [
+      0,
+      1,
+      3
+     ],
+     "explication": "• $A=0$ : valeur propre 0 double, $\\dim\\ker A=2$ : multiplicités égales $\\Rightarrow$ Lyapunov. L'état reste constant : on reste proche, on ne revient pas.\n• $\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$ : 0 double mais $\\dim\\ker=1$. Solution $x_1(t)=x_1(0)+t\\,x_2(0)$ : **non bornée**, instable.\n• $\\begin{pmatrix}0&1\\\\-4&0\\end{pmatrix}$ : $\\lambda^2+4=0$, $\\lambda=\\pm2j$ simples : oscillation entretenue, bornée.",
+     "type": "multiple",
+     "notions": [
+      "Stabilité"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-c-q4",
+     "enonce": "Classez les implications vraies entre définitions de stabilité (pour un équilibre).",
+     "choix": [
+      "Exponentielle $\\Rightarrow$ asymptotique",
+      "Asymptotique $\\Rightarrow$ Lyapunov",
+      "Lyapunov $\\Rightarrow$ asymptotique",
+      "Pour un système linéaire invariant, asymptotique $\\Leftrightarrow$ exponentielle"
+     ],
+     "reponses": [
+      0,
+      1,
+      3
+     ],
+     "explication": "Asymptotique = Lyapunov **et** convergence ; exponentielle = convergence au moins aussi rapide que $Me^{-\\alpha t}$.\nLyapunov n'implique pas la convergence (ex. $\\dot x=0$).\nEn linéaire invariant, les solutions sont des combinaisons de $t^ke^{\\lambda t}$ : si elles tendent vers 0, c'est exponentiellement. Contre-exemple non linéaire : $\\dot x=-x^3$ (asymptotique, pas exponentielle).",
+     "type": "multiple",
+     "notions": [
+      "Point d'équilibre",
+      "Stabilité",
+      "Classification des systèmes"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-c-q5",
+     "enonce": "Pour quelles valeurs de $K$ le polynôme $p^3+4p^2+5p+K$ a-t-il toutes ses racines à partie réelle strictement négative ?",
+     "choix": [
+      "$0<K<20$",
+      "$K>0$",
+      "$K<20$",
+      "$0<K<5$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Degré 3 : $a_i>0$ et $a_2a_1>a_3a_0$, soit $K>0$ et $4\\cdot5>1\\cdot K$.\nTableau de Routh : première colonne $1,\\ 4,\\ \\frac{4\\cdot5-1\\cdot K}{4}=\\frac{20-K}{4},\\ K$ : positive $\\Leftrightarrow0<K<20$.",
+     "notions": [
+      "Critère de Routh"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-c-q6",
+     "enonce": "Polynôme $p^3+4p^2+5p+K$. Que se passe-t-il pour $K=20$ ?",
+     "choix": [
+      "La ligne $p^1$ du tableau de Routh est nulle : racines $\\pm j\\sqrt5$, oscillation entretenue à $\\sqrt5$ rad/s",
+      "Une racine en $p=0$",
+      "Deux racines à partie réelle positive",
+      "Toutes les racines sont réelles négatives"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "À la limite, la ligne $p^1$ s'annule. Le polynôme auxiliaire se lit sur la ligne $p^2$ : $4p^2+20=0\\Rightarrow p=\\pm j\\sqrt5$.\nVérification : $p^3+4p^2+5p+20=(p+4)(p^2+5)$.",
+     "notions": [
+      "Critère de Routh"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-c-q7",
+     "enonce": "Combien de racines à partie réelle positive possède $D(p)=p^3+p^2+2p+8$ ?",
+     "choix": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ],
+     "reponses": [
+      2
+     ],
+     "explication": "Tous les coefficients sont positifs, mais $a_2a_1=2<a_3a_0=8$ : instable.\nRouth : ligne $p^3$ : $1,\\ 2$ ; ligne $p^2$ : $1,\\ 8$ ; ligne $p^1$ : $\\frac{1\\cdot2-1\\cdot8}{1}=-6$ ; ligne $p^0$ : $8$.\nPremière colonne $1,\\,1,\\,-6,\\,8$ : **deux** changements de signe, donc deux racines à $\\Re>0$ (une paire complexe conjuguée).",
+     "type": "multiple",
+     "notions": [
+      "Critère de Routh"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-c-q8",
+     "enonce": "Que peut-on dire de $D(p)=p^3+3p+2$ sans calcul ?",
+     "choix": [
+      "Il a au moins une racine à partie réelle positive ou nulle",
+      "Il est stable car tous les coefficients présents sont positifs",
+      "Il est stable si $3>2$",
+      "On ne peut rien dire sans Routh"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Condition **nécessaire** de stabilité : **tous** les coefficients présents et de même signe. Le coefficient de $p^2$ est nul : la somme des racines vaut $-a_2/a_3=0$, impossible si toutes avaient $\\Re<0$.\n(Routh confirme : 2 racines à $\\Re>0$.)",
+     "notions": [
+      "Critère de Routh",
+      "Stabilité"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-c-q9",
+     "enonce": "Le polynôme $-p^2-3p-2$ est-il stable (racines à partie réelle négative) ?",
+     "choix": [
+      "Oui : en degré 2, il suffit que les coefficients soient tous de même signe",
+      "Non : les coefficients sont négatifs",
+      "Non : il faut $a_2>0$",
+      "On ne peut pas conclure"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Multiplier un polynôme par $-1$ ne change pas ses racines : $-(p^2+3p+2)=-(p+1)(p+2)$, racines $-1$ et $-2$.\nLe critère est « même signe », pas « positifs ».",
+     "notions": [
+      "Critère de Routh",
+      "Stabilité"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-c-q10",
+     "type": "numerique",
+     "enonce": "Tableau de Routh de $D(p)=p^4+2p^3+3p^2+4p+5$. Combien de racines à partie réelle strictement positive ?",
+     "reponse": 2,
+     "explication": "Lignes : $p^4$ : $1,\\ 3,\\ 5$ ; $p^3$ : $2,\\ 4$.\n$p^2$ : $\\frac{2\\cdot3-1\\cdot4}{2}=1$ et $\\frac{2\\cdot5-1\\cdot0}{2}=5$.\n$p^1$ : $\\frac{1\\cdot4-2\\cdot5}{1}=-6$. $p^0$ : $5$.\nPremière colonne $1,2,1,-6,5$ : **deux** changements de signe, donc deux racines instables, alors que tous les coefficients sont positifs. La condition « tous les $a_i>0$ » n'est que **nécessaire**.",
+     "tolerance": 0,
+     "notions": [
+      "Critère de Routh"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-c-q11",
+     "enonce": "Pour quelles valeurs du paramètre $a$ le polynôme $p^3+ap^2+2p+4$ est-il stable (racines à $\\Re<0$) ?",
+     "choix": [
+      "$a>2$",
+      "$a>0$",
+      "$0<a<2$",
+      "$a>4$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Conditions de degré 3 : $a>0$, $2>0$, $4>0$ et $a\\cdot2>1\\cdot4$, soit $a>2$.\nEn $a=2$ : $p^3+2p^2+2p+4=(p+2)(p^2+2)$, racines $\\pm j\\sqrt2$ : limite de stabilité.",
+     "notions": [
+      "Critère de Routh",
+      "Stabilité"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-c-q12",
+     "enonce": "Le linéarisé d'un système non linéaire en un équilibre a pour valeurs propres $-1$, $-3$ et $+0{,}01$. L'équilibre du système non linéaire est :",
+     "choix": [
+      "Instable",
+      "Stable, car $0{,}01$ est négligeable",
+      "On ne peut pas conclure",
+      "Stable au sens de Lyapunov"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Une seule valeur propre à $\\Re>0$, même petite, suffit : instable. Le mode $e^{0{,}01t}$ diverge lentement mais sûrement.\nLe cas « pas de conclusion » est réservé à $\\Re(\\lambda)=0$ (et les autres $<0$).",
+     "notions": [
+      "Linéarisation",
+      "Point d'équilibre",
+      "Stabilité",
+      "Classification des systèmes"
+     ],
+     "page": 1
+    },
+    {
+     "id": "etat-c-q13",
+     "enonce": "Comment étudie-t-on la stabilité d'une **trajectoire** $\\Phi_{x_0}(t)$ (et non d'un point fixe) ?",
+     "choix": [
+      "On pose $z(t)=x(t)-\\Phi_{x_0}(t)$ et on étudie la stabilité de l'équilibre $z=0$",
+      "On étudie les valeurs propres de $A$ au point de départ $x_0$",
+      "Une trajectoire est toujours stable si elle est bornée",
+      "On ne peut étudier que les points d'équilibre"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "La définition est la même qu'avec un équilibre, en comparant deux trajectoires voisines. Le changement de variable $z=x-\\Phi_{x_0}$ ramène à l'étude de $z=0$, qui est un équilibre du système en $z$ (en général non invariant).",
+     "notions": [
+      "Point d'équilibre",
+      "Stabilité"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-c-q14",
+     "enonce": "Stabilité EBSB (entrée bornée, sortie bornée) et stabilité interne. Cochez les affirmations vraies.",
+     "choix": [
+      "Si $A$ a toutes ses valeurs propres à $\\Re<0$, le système est EBSB-stable",
+      "Un système EBSB-stable a forcément toutes les valeurs propres de $A$ à $\\Re<0$",
+      "L'intégrateur $\\dot x=u$, $y=x$ est stable au sens de Lyapunov mais pas EBSB-stable",
+      "Pour la stabilité EBSB, la borne de sortie doit être indépendante de $t_0$"
+     ],
+     "reponses": [
+      0,
+      2,
+      3
+     ],
+     "explication": "• Asymptotique $\\Rightarrow$ EBSB (les pôles de $H$ sont parmi les valeurs propres de $A$).\n• La réciproque est fausse : un mode instable peut être caché par une simplification pôle/zéro (non commandable ou non observable).\n• Intégrateur : avec $u=1$ (borné), $y=t$ diverge. Pourtant $\\dot x=0$ en régime libre est Lyapunov-stable.",
+     "type": "multiple",
+     "notions": [
+      "Stabilité EBSB",
+      "Stabilité"
+     ],
+     "page": 3
+    },
+    {
+     "id": "etat-c-num1",
+     "type": "numerique",
+     "enonce": "Valeur **critique** de $K$ au-delà de laquelle $p^3+3p^2+3p+K$ a des racines à partie réelle positive ?",
+     "reponse": 9,
+     "explication": "Degré 3, coefficients positifs : stable $\\Leftrightarrow a_2a_1>a_3a_0$, soit $3\\cdot3>K$. Pour $K>9$ deux racines passent à droite.\n(Pour $K=1$, on reconnaît $(p+1)^3$ : triple pôle stable.)",
+     "tolerance": 0,
+     "notions": [
+      "Critère de Routh"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-c-num2",
+     "type": "numerique",
+     "enonce": "Pour $K=9$, le polynôme $p^3+3p^2+3p+K$ a une paire de racines imaginaires pures $\\pm j\\omega$. Que vaut $\\omega$ (en rad/s) ?",
+     "reponse": 1.732,
+     "explication": "À la limite, la ligne $p^1$ du tableau de Routh est nulle ; le polynôme auxiliaire se lit sur la ligne $p^2$ : $3p^2+9=0$, donc $p=\\pm j\\sqrt3$.\nVérification : $p^3+3p^2+3p+9=(p+3)(p^2+3)$. C'est la pulsation de l'oscillation entretenue à la limite de stabilité.",
+     "tolerance": 0.01,
+     "unite": "rad/s",
+     "notions": [
+      "Critère de Routh",
+      "Stabilité"
+     ],
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "etat-d",
+   "titre": "1.D — Résolution, exponentielle de matrice",
+   "page": 2,
+   "notions": [
+    "Exponentielle de matrice"
+   ],
+   "questions": [
+    {
+     "id": "etat-d-q1",
+     "enonce": "Solution générale de $\\dot x=Ax+Bu$ :",
+     "choix": [
+      "$x(t)=e^{A(t-t_0)}x(t_0)+\\int_{t_0}^te^{A(t-\\tau)}Bu(\\tau)\\,\\mathrm d\\tau$",
+      "$x(t)=e^{At}x(t_0)+\\int_{t_0}^te^{A\\tau}Bu(\\tau)\\,\\mathrm d\\tau$",
+      "$x(t)=e^{A(t-t_0)}\\big(x(t_0)+Bu(t)\\big)$",
+      "$x(t)=x(t_0)+\\int_{t_0}^tAx(\\tau)\\,\\mathrm d\\tau$ seulement"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "**Régime libre** (dû à l'état initial) + **régime forcé** (convolution de l'entrée avec $e^{At}B$).\nLe noyau est $e^{A(t-\\tau)}$ : l'entrée appliquée à l'instant $\\tau$ agit pendant $t-\\tau$. La 4e proposition est vraie mais ne donne pas la solution explicite.",
+     "notions": [
+      "Exponentielle de matrice",
+      "Résolution de l'état"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-d-q2",
+     "enonce": "Calculez $e^{At}$ pour $A=\\begin{pmatrix}0&1&0\\\\0&0&1\\\\0&0&0\\end{pmatrix}$.",
+     "choix": [
+      "$\\begin{pmatrix}1&t&t^2/2\\\\0&1&t\\\\0&0&1\\end{pmatrix}$",
+      "$\\begin{pmatrix}1&t&0\\\\0&1&t\\\\0&0&1\\end{pmatrix}$",
+      "$\\begin{pmatrix}1&t&t^2\\\\0&1&t\\\\0&0&1\\end{pmatrix}$",
+      "$\\begin{pmatrix}e^t&t&t^2/2\\\\0&e^t&t\\\\0&0&e^t\\end{pmatrix}$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$A$ est **nilpotente** : $A^2=\\begin{pmatrix}0&0&1\\\\0&0&0\\\\0&0&0\\end{pmatrix}$, $A^3=0$. La série s'arrête : $e^{At}=I+At+\\frac{A^2t^2}{2}$.\nInterprétation : triple intégrateur, $x_1(t)=x_1(0)+tx_2(0)+\\frac{t^2}2x_3(0)$ (mouvement à accélération constante). Oublier le $\\frac12$ est l'erreur classique.",
+     "notions": [
+      "Exponentielle de matrice"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-d-q3",
+     "enonce": "Calculez $e^{At}$ pour $A=\\begin{pmatrix}-2&1\\\\0&-2\\end{pmatrix}$.",
+     "choix": [
+      "$\\begin{pmatrix}e^{-2t}&te^{-2t}\\\\0&e^{-2t}\\end{pmatrix}$",
+      "$\\begin{pmatrix}e^{-2t}&e^{-2t}\\\\0&e^{-2t}\\end{pmatrix}$",
+      "$\\begin{pmatrix}e^{-2t}&\\frac12te^{-2t}\\\\0&e^{-2t}\\end{pmatrix}$",
+      "$\\begin{pmatrix}e^{-2t}&-te^{-2t}\\\\0&e^{-2t}\\end{pmatrix}$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$A=-2I+N$ avec $N=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$ ; $-2I$ et $N$ commutent : $e^{At}=e^{-2t}(I+Nt)$.\nPar interpolation de Sylvester : $e^{At}=\\alpha I+\\beta A$ avec $\\alpha+\\beta\\lambda=e^{\\lambda t}$ et (dérivée en $\\lambda$) $\\beta=te^{\\lambda t}$, $\\lambda=-2$ : $\\beta=te^{-2t}$, $\\alpha=(1+2t)e^{-2t}$, et le coefficient (1,2) vaut $\\beta=te^{-2t}$.\nLa 2e proposition échoue au test $e^{A\\cdot0}=I$.",
+     "notions": [
+      "Exponentielle de matrice"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-d-q4",
+     "enonce": "Calculez $e^{At}$ pour $A=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$.",
+     "choix": [
+      "$\\begin{pmatrix}\\cos t&\\sin t\\\\-\\sin t&\\cos t\\end{pmatrix}$",
+      "$\\begin{pmatrix}\\cos t&-\\sin t\\\\\\sin t&\\cos t\\end{pmatrix}$",
+      "$\\begin{pmatrix}e^{t}&0\\\\0&e^{-t}\\end{pmatrix}$",
+      "$\\begin{pmatrix}1&t\\\\-t&1\\end{pmatrix}$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$\\dot x_1=x_2$, $\\dot x_2=-x_1$ : oscillateur harmonique, valeurs propres $\\pm j$.\n$x_1(t)=x_1(0)\\cos t+x_2(0)\\sin t$, $x_2=\\dot x_1=-x_1(0)\\sin t+x_2(0)\\cos t$ : première ligne $(\\cos t,\\ \\sin t)$.\nTest de la dérivée en 0 : $\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}=A$. La 2e proposition donne $-A$ : c'est $e^{-At}$.",
+     "notions": [
+      "Exponentielle de matrice"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-d-q5",
+     "enonce": "Formule de Sylvester pour $A=\\begin{pmatrix}0&1\\\\-2&-3\\end{pmatrix}$ (valeurs propres $-1$ et $-2$). Quelle est la **première ligne** de $e^{At}$ ?",
+     "choix": [
+      "$\\big(2e^{-t}-e^{-2t},\\ \\ e^{-t}-e^{-2t}\\big)$",
+      "$\\big(e^{-t},\\ \\ e^{-2t}\\big)$",
+      "$\\big(-e^{-t}+2e^{-2t},\\ \\ e^{-t}-e^{-2t}\\big)$",
+      "$\\big(2e^{-t}-e^{-2t},\\ \\ -2e^{-t}+2e^{-2t}\\big)$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$e^{At}=e^{-t}\\frac{A+2I}{-1+2}+e^{-2t}\\frac{A+I}{-2+1}$, avec $A+2I=\\begin{pmatrix}2&1\\\\-2&-1\\end{pmatrix}$ et $A+I=\\begin{pmatrix}1&1\\\\-2&-2\\end{pmatrix}$.\nPremière ligne : $2e^{-t}-e^{-2t}$ et $e^{-t}-e^{-2t}$.\nContrôles : en $t=0$, $(1,\\ 0)$ ✓ ; dérivée en 0 : $(-2+2,\\ -1+2)=(0,\\ 1)$ = première ligne de $A$ ✓.",
+     "notions": [
+      "Exponentielle de matrice",
+      "Stabilité"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-d-q6",
+     "enonce": "Un camarade propose, pour une certaine matrice $A$ de valeurs propres $-1$ et $-2$ : $e^{At}=\\begin{pmatrix}e^{-t}&e^{-2t}\\\\0&e^{-2t}\\end{pmatrix}$. Que dire ?",
+     "choix": [
+      "C'est forcément faux : en $t=0$ on n'obtient pas $I$",
+      "C'est juste si $A$ est triangulaire supérieure",
+      "On ne peut pas savoir sans connaître $A$",
+      "C'est juste car les exposants sont bien les valeurs propres"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Pour toute matrice, $e^{A\\cdot0}=I$. Ici le coefficient (1,2) vaut $e^0=1\\ne0$. Le test $e^{A\\cdot0}=I$, puis $\\frac{\\mathrm d}{\\mathrm dt}e^{At}\\big|_0=A$, élimine beaucoup d'erreurs en quelques secondes.",
+     "notions": [
+      "Exponentielle de matrice",
+      "Stabilité"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-d-q7",
+     "enonce": "Système $\\dot x=Ax+Bu$ avec $A=\\begin{pmatrix}-3&1\\\\1&-3\\end{pmatrix}$, $B=\\begin{pmatrix}1\\\\0\\end{pmatrix}$, soumis à un échelon unité depuis $x(0)=0$. Quelles affirmations sont vraies ?",
+     "choix": [
+      "Les valeurs propres sont $-2$ et $-4$",
+      "L'état final vaut $x_\\infty=-A^{-1}B=\\big(\\frac38,\\ \\frac18\\big)^{\\mathsf T}$",
+      "Le temps de réponse à 5 % est d'environ 1,5 s, imposé par la valeur propre $-2$",
+      "Le temps de réponse est imposé par la valeur propre $-4$, la plus grande en module"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "explication": "$\\det(\\lambda I-A)=(\\lambda+3)^2-1=(\\lambda+2)(\\lambda+4)$.\nRégime permanent : $0=Ax_\\infty+B\\Rightarrow x_\\infty=-A^{-1}B$, avec $A^{-1}=\\frac18\\begin{pmatrix}-3&-1\\\\-1&-3\\end{pmatrix}$ (car $\\det A=8$), d'où $(\\frac38,\\frac18)$.\nLe mode **le plus lent** ($e^{-2t}$, constante de temps 0,5 s) domine : $3\\times0{,}5=1{,}5$ s.",
+     "type": "multiple",
+     "notions": [
+      "Stabilité",
+      "Résolution de l'état"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-d-q8",
+     "enonce": "Système $\\dot x=Ax+Bu$ soumis à un échelon unité à $t=0$ ; l'entrée est **coupée** ($u=0$) à $t=5$ s. Comment calcule-t-on $x(t)$ pour $t>5$ s ?",
+     "choix": [
+      "$x(t)=e^{A(t-5)}\\,x(5)$ (régime libre depuis l'état atteint)",
+      "$x(t)=e^{At}\\,x(0)$",
+      "On garde la formule de la réponse indicielle",
+      "$x(t)=e^{A(t-5)}B$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Piège de la fiche : on **décale l'origine des temps** en $t'=t-5$ et on repart de l'état $x(5)$ donné par la réponse indicielle. L'entrée étant nulle, il ne reste que le régime libre.\nVariante équivalente par superposition : réponse à un échelon moins réponse à un échelon retardé de 5 s.",
+     "notions": [
+      "Exponentielle de matrice",
+      "Choix de l'état",
+      "Résolution de l'état"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-d-q9",
+     "enonce": "Système scalaire $\\dot x=-ax+bu$ ($a>0$), $x(0)=x_0$, échelon $u=1$. Que vaut $x(t)$ ?",
+     "choix": [
+      "$x_0e^{-at}+\\dfrac ba\\big(1-e^{-at}\\big)$",
+      "$x_0e^{-at}+b\\,t\\,e^{-at}$",
+      "$\\dfrac ba+x_0$",
+      "$(x_0+b)e^{-at}$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Régime libre $x_0e^{-at}$ + régime forcé $\\int_0^te^{-a(t-\\tau)}b\\,\\mathrm d\\tau=\\frac ba(1-e^{-at})$.\nContrôles : $x(0)=x_0$ et $x(\\infty)=\\frac ba$ (obtenu aussi par $0=-a\\bar x+b$).",
+     "notions": [
+      "Résolution de l'état"
+     ],
+     "page": 1
+    },
+    {
+     "id": "etat-d-q10",
+     "enonce": "Matrice de transition $\\Phi(t,t_0)$ de $\\dot x=A(t)x$. Cochez les propriétés vraies.",
+     "choix": [
+      "$\\Phi(t,t)=I$",
+      "$\\Phi(t_2,t_0)=\\Phi(t_2,t_1)\\,\\Phi(t_1,t_0)$",
+      "$\\Phi(t_2,t_1)=\\Phi(t_1,t_2)^{-1}$",
+      "Toujours $\\Phi(t,t_0)=\\exp\\!\\big(\\int_{t_0}^tA(s)\\,\\mathrm ds\\big)$"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "explication": "Les trois premières viennent de $x(t)=\\Phi(t,t_0)x(t_0)$ : aller de $t_0$ à $t_1$ puis à $t_2$ revient à aller directement de $t_0$ à $t_2$ ; et revenir en arrière inverse.\nLa 4e n'est vraie que si les $A(s)$ commutent entre elles (en particulier si $A$ est constante : $e^{A(t-t_0)}$).",
+     "type": "multiple",
+     "notions": [
+      "Exponentielle de matrice"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-d-q11",
+     "enonce": "Pour $A$ diagonalisable, $A=PDP^{-1}$. Alors :",
+     "choix": [
+      "$e^{At}=Pe^{Dt}P^{-1}$, où $e^{Dt}$ est diagonale de termes $e^{\\lambda_it}$",
+      "$e^{At}=e^{Pt}e^{Dt}e^{-Pt}$",
+      "$e^{At}=P^{-1}e^{Dt}P$",
+      "$e^{At}$ est diagonale"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$A^k=PD^kP^{-1}$, donc la série $\\sum\\frac{A^kt^k}{k!}=P\\big(\\sum\\frac{D^kt^k}{k!}\\big)P^{-1}$.\nAttention à l'ordre de $P$ et $P^{-1}$ : il faut le même que dans $A=PDP^{-1}$. $e^{At}$ n'est diagonale que si $A$ l'est.",
+     "notions": [
+      "Exponentielle de matrice"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-d-q12",
+     "enonce": "Question de synthèse. Système $\\dot x=Ax+Bu$ avec $A=\\begin{pmatrix}-1&0\\\\0&2\\end{pmatrix}$, $B=\\begin{pmatrix}1\\\\0\\end{pmatrix}$, $x(0)=\\begin{pmatrix}0\\\\\\varepsilon\\end{pmatrix}$ avec $\\varepsilon$ très petit mais non nul. Quelles affirmations sont vraies ?",
+     "choix": [
+      "$x_2(t)=\\varepsilon e^{2t}$ diverge, quelle que soit l'entrée",
+      "L'entrée ne peut pas agir sur $x_2$",
+      "Si $x(0)=0$ exactement, $x_2$ reste nul",
+      "Le système est stable car l'entrée n'excite que le mode stable"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "explication": "$B$ n'a pas de composante sur $x_2$ : $\\dot x_2=2x_2$ est **non commandable**. Toute perturbation initiale, même infime, est amplifiée en $e^{2t}$.\nLa stabilité est une propriété de $A$ (valeur propre $2>0$) : instable. Le fait qu'une entrée « bien choisie » n'excite pas le mode instable ne protège pas des conditions initiales et du bruit.",
+     "type": "multiple",
+     "notions": [
+      "Stabilité"
+     ],
+     "page": 2
+    },
+    {
+     "id": "etat-d-num1",
+     "type": "numerique",
+     "enonce": "$\\dot x=Ax+Bu$ avec $A=\\begin{pmatrix}-1&0\\\\0&-0{,}25\\end{pmatrix}$, $B=\\begin{pmatrix}1\\\\1\\end{pmatrix}$, $y=x_1+x_2$. Temps de réponse à 5 % de la réponse indicielle (ordre de grandeur, en s) ?",
+     "reponse": 12,
+     "explication": "Deux modes : $e^{-t}$ (constante de temps 1 s) et $e^{-0{,}25t}$ (constante de temps 4 s). Le mode **le plus lent** impose le temps de réponse : $\\approx3\\times4=12$ s.\nLe mode rapide est éteint bien avant (3 s).",
+     "tolerance": 1.5,
+     "unite": "s",
+     "notions": [
+      "Résolution de l'état",
+      "Stabilité"
+     ],
+     "page": 1
+    }
+   ]
+  }
+ ]
+}

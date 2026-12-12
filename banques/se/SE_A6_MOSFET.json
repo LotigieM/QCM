@@ -1,0 +1,327 @@
+{
+ "format": "qcm-v1",
+ "matiere": "Systèmes électroniques",
+ "titre": "A6 — Le transistor MOSFET",
+ "fiche": "banques/se/Fiches_SE.pdf",
+ "chapitres": [
+  {
+   "id": "a6-cours",
+   "titre": "Questions de cours",
+   "questions": [
+    {
+     "id": "a6-c1",
+     "enonce": "Pour un NMOS ($K_N=\\mu_NC_{ox}W/L$, seuil $V_{TN}>0$), quelles affirmations sont vraies ?",
+     "image": "banques/se/img/a6-c1.svg",
+     "notions": [
+      "Régimes du MOS"
+     ],
+     "page": 18,
+     "choix": [
+      "Bloqué si $V_{GS}<V_{TN}$",
+      "Ohmique si $V_{GS}>V_{TN}$ et $V_{DS}<V_{GS}-V_{TN}$",
+      "Saturé si $V_{GS}>V_{TN}$ et $V_{DS}\\ge V_{GS}-V_{TN}$",
+      "Saturé dès que $V_{DS}>V_{TN}$",
+      "En saturation, $I_{DS}$ est proportionnel à $V_{DS}$"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "type": "multiple",
+     "explication": "Les trois régimes :\n- **bloqué** ($V_{GS}<V_{TN}$) : $I_{DS}=0$, interrupteur ouvert ;\n- **ohmique** ($V_{DS}<V_{GS}-V_{TN}$) : $I_{DS}=K_N\\big[(V_{GS}-V_{TN})V_{DS}-\\frac{V_{DS}^2}{2}\\big]$, résistance commandée ;\n- **saturé** ($V_{DS}\\ge V_{GS}-V_{TN}$, canal pincé) : $I_{DS}=\\frac{K_N}{2}(V_{GS}-V_{TN})^2$, **indépendant de $V_{DS}$** : source de courant.\nLa frontière ohmique/saturé dépend de $V_{GS}-V_{TN}$, pas de $V_{TN}$ seul."
+    },
+    {
+     "id": "a6-c2",
+     "enonce": "Pourquoi le courant de grille d'un MOSFET est-il nul ($I_G=0$) ?",
+     "notions": [
+      "MOSFET"
+     ],
+     "page": 18,
+     "choix": [
+      "La grille est isolée du canal par une couche d'oxyde",
+      "Parce que la grille est reliée à la masse",
+      "Parce que $V_{GS}<V_{TN}$",
+      "Il n'est nul qu'en régime saturé"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "La grille forme un condensateur avec le canal (Metal-Oxide-Semiconductor) : l'oxyde est un isolant, aucun courant continu ne la traverse, quel que soit le régime. Avantage majeur : un étage MOS ne charge pas l'étage qui le commande (en statique), et une porte CMOS ne consomme presque rien au repos."
+    },
+    {
+     "id": "a6-c3",
+     "enonce": "En régime ohmique, pour $V_{DS}\\ll V_{GS}-V_{TN}$, le MOS se comporte comme une résistance $r_{DS}$. Laquelle ?",
+     "notions": [
+      "Résistance commandée"
+     ],
+     "page": 18,
+     "choix": [
+      "$r_{DS}\\approx\\dfrac{1}{K_N(V_{GS}-V_{TN})}$",
+      "$r_{DS}\\approx K_N(V_{GS}-V_{TN})$",
+      "$r_{DS}\\approx\\dfrac{2}{K_N(V_{GS}-V_{TN})^2}$",
+      "$r_{DS}\\approx\\dfrac{V_{DS}}{K_N}$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$\\dfrac{\\partial I_{DS}}{\\partial V_{DS}}=K_N(V_{GS}-V_{TN}-V_{DS})\\approx K_N(V_{GS}-V_{TN})$ quand $V_{DS}$ est petit, d'où $r_{DS}=\\big(\\frac{\\partial I_{DS}}{\\partial V_{DS}}\\big)^{-1}\\approx\\frac{1}{K_N(V_{GS}-V_{TN})}$.\nC'est une **résistance commandée par $V_{GS}$** : plus $V_{GS}$ est grand, plus le MOS est « fermé ». La proposition B est la transconductance $g_m$ en saturation."
+    },
+    {
+     "id": "a6-c4",
+     "enonce": "En régime **saturé**, le MOSFET se comporte comme :",
+     "notions": [
+      "Régimes du MOS",
+      "Source de courant"
+     ],
+     "page": 18,
+     "choix": [
+      "une source de courant commandée par $V_{GS}$, $I_D=\\frac{K_N}{2}(V_{GS}-V_{TN})^2$",
+      "une résistance commandée par $V_{GS}$",
+      "un interrupteur fermé",
+      "une source de tension commandée par $V_{DS}$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Canal pincé : le courant ne dépend plus de $V_{DS}$, seulement de $V_{GS}$, avec une loi **quadratique**. On l'utilise pour amplifier (gain $-g_mR_D$) et pour les multiplieurs « quadratiques » via $(x+y)^2-(x-y)^2=4xy$.\nAttention à la convention : dans ce cours $I_D=\\frac{K_N}{2}(V_{GS}-V_T)^2$ (certains sujets écrivent $0{,}5K_N$, d'autres absorbent le $\\frac12$ dans $K$)."
+    },
+    {
+     "id": "a6-c5",
+     "enonce": "Porte CMOS ci-dessous (deux PMOS en parallèle vers $V_{DD}$, deux NMOS en série vers la masse). Quelle fonction réalise-t-elle ?",
+     "image": "banques/se/img/a6-c5.svg",
+     "notions": [
+      "CMOS",
+      "Portes logiques"
+     ],
+     "page": 18,
+     "choix": [
+      "NAND : $Y=\\overline{AB}$",
+      "NOR : $Y=\\overline{A+B}$",
+      "ET : $Y=AB$",
+      "OU exclusif"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Les NMOS en **série** ne tirent $Y$ à 0 que si $A=1$ **et** $B=1$ : $\\bar Y=AB$. Les PMOS en **parallèle** tirent $Y$ à 1 dès que $A=0$ ou $B=0$. Les deux réseaux sont **duals** (série ↔ parallèle) : un seul conduit à la fois.\nTable : $Y=1,1,1,0$ pour $AB=00,01,10,11$ : NAND. Une porte CMOS simple est toujours inverseuse ; pour un ET il faut ajouter un inverseur."
+    },
+    {
+     "id": "a6-c6",
+     "enonce": "Échantillonneur (schéma) : le MOS sert d'interrupteur entre $V_{\\mathrm{in}}$ et $C_h$. Quelle tension grille-source faut-il utiliser pour calculer $r_{DS}$ quand $V_{\\mathrm{clk}}=5$ V ?",
+     "image": "banques/se/img/a6-c6.svg",
+     "notions": [
+      "Interrupteur",
+      "Résistance commandée"
+     ],
+     "page": 18,
+     "choix": [
+      "$V_{GS}=V_{\\mathrm{clk}}-V_{\\mathrm{in}}$",
+      "$V_{GS}=V_{\\mathrm{clk}}=5$ V",
+      "$V_{GS}=V_{\\mathrm{in}}$",
+      "$V_{GS}=0$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "La source du MOS n'est pas à la masse : elle est au potentiel du signal (le condensateur suit $V_{\\mathrm{in}}$ quand l'interrupteur est fermé). Donc $V_{GS}=V_{\\mathrm{clk}}-V_{\\mathrm{in}}$ : pour $V_{\\mathrm{in}}\\approx2{,}5$ V, $V_{GS}\\approx2{,}5$ V seulement. $r_{DS}$ varie donc avec le signal (source de distorsion). Piège classique du cours."
+    },
+    {
+     "id": "a6-c7",
+     "enonce": "Transconductance d'un NMOS saturé, et gain petit signal d'un étage source commune avec une résistance de drain $R_D$ ?",
+     "notions": [
+      "Petit signal",
+      "Amplification"
+     ],
+     "page": 18,
+     "choix": [
+      "$g_m=K_N(V_{GS}-V_{TN})$ ; gain $-g_mR_D$",
+      "$g_m=\\frac{K_N}{2}(V_{GS}-V_{TN})^2$ ; gain $g_mR_D$",
+      "$g_m=\\frac{1}{K_N(V_{GS}-V_{TN})}$ ; gain $-R_D/g_m$",
+      "$g_m=K_N$ ; gain $-K_NR_D$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$g_m=\\dfrac{\\partial I_D}{\\partial V_{GS}}=K_N(V_{GS}-V_{TN})$ (dérivée de la loi quadratique). Une petite variation $v_{gs}$ donne $i_d=g_mv_{gs}$, qui traverse $R_D$ : $v_{\\mathrm{out}}=-R_Di_d$ (la tension de drain baisse quand le courant augmente), d'où le gain $-g_mR_D$."
+    }
+   ]
+  },
+  {
+   "id": "a6-exos",
+   "titre": "Exercices",
+   "questions": [
+    {
+     "id": "a6-e1",
+     "enonce": "NMOS en régime ohmique : $K_N=7{,}5\\ \\mathrm{mA/V^2}$, $V_{TN}=0{,}74$ V, $V_{GS}=1{,}94$ V, $V_{DS}$ très petit. Résistance $r_{DS}$ (en Ω) ?",
+     "notions": [
+      "Résistance commandée"
+     ],
+     "page": 19,
+     "type": "numerique",
+     "reponse": 111.1,
+     "tolerance_rel": 0.02,
+     "unite": "Ω",
+     "explication": "$r_{DS}\\approx\\dfrac{1}{K_N(V_{GS}-V_{TN})}=\\dfrac{1}{7{,}5\\cdot10^{-3}\\times1{,}2}=\\dfrac{1}{9\\cdot10^{-3}}\\approx111\\ \\Omega$."
+    },
+    {
+     "id": "a6-e2",
+     "enonce": "Échantillonneur (schéma) : condensateur de maintien $C_h=400\\ \\mathrm{pF}$. On veut une bande passante d'au moins 2 MHz pendant la phase de suivi. Valeur maximale de $r_{DS}$ (en Ω) ?",
+     "image": "banques/se/img/a6-e2.svg",
+     "notions": [
+      "Interrupteur"
+     ],
+     "page": 19,
+     "type": "numerique",
+     "reponse": 199,
+     "tolerance_rel": 0.02,
+     "unite": "Ω",
+     "explication": "Fermé, le MOS et $C_h$ forment un passe-bas RC de coupure $f_c=\\frac{1}{2\\pi r_{DS}C_h}$. Il faut $f_c\\ge2$ MHz :\n$$r_{DS}\\le\\frac{1}{2\\pi\\times2\\cdot10^6\\times400\\cdot10^{-12}}\\approx199\\ \\Omega$$"
+    },
+    {
+     "id": "a6-e3",
+     "enonce": "Suite : $\\mu_nC_{ox}=750\\ \\mathrm{\\mu A/V^2}$, $V_{th}=0{,}74$ V, $V_{\\mathrm{clk}}=5$ V, signal centré sur 2,5 V, $L=1\\ \\mathrm{\\mu m}$. Quelle largeur $W$ (en µm) donne $r_{DS}=200\\ \\Omega$ ?",
+     "notions": [
+      "Interrupteur",
+      "Résistance commandée"
+     ],
+     "page": 19,
+     "type": "numerique",
+     "reponse": 3.79,
+     "tolerance_rel": 0.03,
+     "unite": "µm",
+     "explication": "$V_{GS}=V_{\\mathrm{clk}}-V_{\\mathrm{in}}\\approx5-2{,}5=2{,}5$ V (la source suit le signal), donc $V_{GS}-V_{th}=1{,}76$ V.\n$\\dfrac WL=\\dfrac{1}{r_{DS}\\,\\mu_nC_{ox}(V_{GS}-V_{th})}=\\dfrac{1}{200\\times750\\cdot10^{-6}\\times1{,}76}\\approx3{,}8$, soit $W\\approx3{,}8\\ \\mathrm{\\mu m}$.\nEn prenant à tort $V_{GS}=5$ V on trouverait un transistor deux fois trop petit."
+    },
+    {
+     "id": "a6-e4",
+     "enonce": "Multiplieur (schéma) : non inverseur dont la résistance vers la masse est le MOS en ohmique. $R=1\\ \\mathrm{k\\Omega}$, $\\mu_nC_{ox}W/L=7{,}5\\ \\mathrm{mA/V^2}$, $V_{th}=0{,}74$ V. Quelle tension $V_2$ (en V) donne un gain $V_s/V_1=10$ ?",
+     "image": "banques/se/img/a6-e4.svg",
+     "notions": [
+      "Résistance commandée",
+      "Multiplieur"
+     ],
+     "page": 19,
+     "type": "numerique",
+     "reponse": 1.94,
+     "tolerance": 0.02,
+     "unite": "V",
+     "explication": "Non inverseur : $H=1+\\dfrac{R}{r_{DS}}=10\\Rightarrow r_{DS}=\\dfrac{R}{9}\\approx111\\ \\Omega$.\n$r_{DS}=\\dfrac{1}{K(V_2-V_{th})}\\Rightarrow V_2=V_{th}+\\dfrac{1}{Kr_{DS}}=0{,}74+\\dfrac{1}{7{,}5\\cdot10^{-3}\\times111}\\approx1{,}94$ V.\nEn développant, $V_s=\\big(1+RK(V_2-V_{th})\\big)V_1=\\alpha V_1V_2+\\beta V_1$ : le montage **multiplie** $V_1$ et $V_2$. Il faut $V_1=V_{DS}\\le V_2-V_{th}$ pour rester ohmique."
+    },
+    {
+     "id": "a6-e5",
+     "enonce": "NMOS avec $K_N=2\\ \\mathrm{mA/V^2}$, $V_{TN}=1$ V, $V_{GS}=3$ V et $V_{DS}=5$ V. Courant $I_{DS}$ (en mA) ?",
+     "notions": [
+      "Régimes du MOS"
+     ],
+     "page": 19,
+     "type": "numerique",
+     "reponse": 4,
+     "tolerance_rel": 0.01,
+     "unite": "mA",
+     "explication": "Vérification du régime : $V_{GS}-V_{TN}=2$ V et $V_{DS}=5\\ \\mathrm{V}\\ge2$ V : **saturé**.\n$I_{DS}=\\frac{K_N}{2}(V_{GS}-V_{TN})^2=1\\times4=4$ mA."
+    },
+    {
+     "id": "a6-e6",
+     "enonce": "Même NMOS ($K_N=2\\ \\mathrm{mA/V^2}$, $V_{TN}=1$ V, $V_{GS}=3$ V) mais avec $V_{DS}=1$ V. Courant $I_{DS}$ (en mA) ?",
+     "notions": [
+      "Régimes du MOS"
+     ],
+     "page": 19,
+     "type": "numerique",
+     "reponse": 3,
+     "tolerance_rel": 0.01,
+     "unite": "mA",
+     "explication": "$V_{DS}=1\\ \\mathrm{V}<V_{GS}-V_{TN}=2$ V : régime **ohmique** (la formule de saturation donnerait 4 mA, faux).\n$I_{DS}=K_N\\big[(V_{GS}-V_{TN})V_{DS}-\\frac{V_{DS}^2}{2}\\big]=2\\times[2\\times1-0{,}5]=3$ mA.\nToujours vérifier le régime avant d'appliquer une formule."
+    },
+    {
+     "id": "a6-e7",
+     "enonce": "Inverseur NMOS à charge résistive (schéma) : $V_{DD}=5$ V, $R_1=10\\ \\mathrm{k\\Omega}$, et le MOS passant a $r_{ds}=100\\ \\Omega$. Niveau bas de $V_{\\mathrm{out}}$ (en mV) ?",
+     "image": "banques/se/img/a6-e7.svg",
+     "notions": [
+      "Interrupteur",
+      "Portes logiques"
+     ],
+     "page": 19,
+     "type": "numerique",
+     "reponse": 49.5,
+     "tolerance_rel": 0.02,
+     "unite": "mV",
+     "explication": "MOS passant : pont diviseur $V_{\\mathrm{out}}=V_{DD}\\dfrac{r_{ds}}{r_{ds}+R_1}=5\\times\\dfrac{100}{10\\,100}\\approx49{,}5$ mV.\nNiveau haut (MOS bloqué) : $V_{DD}=5$ V. La caractéristique est décroissante : c'est un **inverseur logique**."
+    },
+    {
+     "id": "a6-e8",
+     "enonce": "Même inverseur, avec $C_1=10\\ \\mathrm{nF}$ en sortie. On estime chaque transition à $5\\tau$. Durées de la montée (MOS qui se bloque) et de la descente (MOS qui conduit) ?",
+     "image": "banques/se/img/a6-e8.svg",
+     "notions": [
+      "Interrupteur",
+      "CMOS"
+     ],
+     "page": 19,
+     "choix": [
+      "Montée $\\approx500\\ \\mathrm{\\mu s}$, descente $\\approx5\\ \\mathrm{\\mu s}$",
+      "Montée $\\approx5\\ \\mathrm{\\mu s}$, descente $\\approx500\\ \\mathrm{\\mu s}$",
+      "Les deux $\\approx500\\ \\mathrm{\\mu s}$",
+      "Les deux $\\approx5\\ \\mathrm{\\mu s}$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "**Montée** : MOS bloqué, $C_1$ se charge à travers $R_1$ : $5R_1C_1=5\\times10^4\\times10^{-8}=500\\ \\mathrm{\\mu s}$.\n**Descente** : MOS passant, $C_1$ se décharge à travers $r_{ds}\\parallel R_1\\approx99\\ \\Omega$ : $5\\times99\\times10^{-8}\\approx5\\ \\mathrm{\\mu s}$.\nCette asymétrie (et la consommation permanente quand le MOS conduit) explique pourquoi on a remplacé $R_1$ par un PMOS : c'est le **CMOS**."
+    },
+    {
+     "id": "a6-e9",
+     "enonce": "Le même NMOS ($K=3{,}3\\ \\mathrm{mA/V^2}$, $V_{th}=2$ V) est polarisé en saturation avec $V_{GS}=2{,}5$ V, $R_1=10\\ \\mathrm{k\\Omega}$. Gain petit signal basse fréquence $v_{\\mathrm{out}}/v_{\\mathrm{in}}$ ?",
+     "notions": [
+      "Petit signal",
+      "Amplification"
+     ],
+     "page": 19,
+     "type": "numerique",
+     "reponse": -16.5,
+     "tolerance": 0.6,
+     "explication": "$g_m=K(V_{GS}-V_{th})=3{,}3\\cdot10^{-3}\\times0{,}5=1{,}65$ mS. Source commune : $\\dfrac{v_{\\mathrm{out}}}{v_{\\mathrm{in}}}=-g_mR_1=-1{,}65\\cdot10^{-3}\\times10^4\\approx-16{,}5$.\n(Le corrigé arrondit à $-17$ avec $K=1/300$ A/V².)"
+    },
+    {
+     "id": "a6-e10",
+     "enonce": "Multiplieur à MOS saturés (schéma, deux opérateurs identiques). On calcule $s_3-s_4$ avec $e_{10}=V_0+e_a+e_b$ et $e_{11}=V_0+e_a-e_b$, sachant que $s_3=V_A-\\frac{R_{17}K_N}{2}(e_{10}-V_T)^2$. Quelle identité fait apparaître le produit $e_ae_b$ ?",
+     "image": "banques/se/img/a6-e10.svg",
+     "notions": [
+      "Multiplieur",
+      "Source de courant"
+     ],
+     "page": 19,
+     "choix": [
+      "$(x+y)^2-(x-y)^2=4xy$",
+      "$(x+y)^2+(x-y)^2=2(x^2+y^2)$",
+      "$x^2-y^2=(x-y)(x+y)$ avec $x=e_a$, $y=e_b$",
+      "$\\sin a-\\sin b=2\\cos\\frac{a+b}2\\sin\\frac{a-b}2$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Avec $x=e_a+V_0-V_T$ et $y=e_b$ : $s_3-s_4=-\\frac{R_{17}K_N}{2}\\big[(x+y)^2-(x-y)^2\\big]=-2R_{17}K_N\\,x\\,y=-2R_{17}K_N(e_a+V_0-V_T)e_b$.\nOn retire ensuite le terme parasite $-2R_{17}K_N(V_0-V_T)e_b$ pour garder $Ae_ae_b$ avec $A=-2R_{17}K_N$. Cette identité est le cœur de tout multiplieur quadratique."
+    },
+    {
+     "id": "a6-e11",
+     "enonce": "Porte CMOS ci-dessous (PMOS en série vers $V_{DD}$, NMOS en parallèle vers la masse). Fonction réalisée ?",
+     "image": "banques/se/img/a6-e11.svg",
+     "notions": [
+      "CMOS",
+      "Portes logiques"
+     ],
+     "page": 19,
+     "choix": [
+      "NOR : $Y=\\overline{A+B}$",
+      "NAND : $Y=\\overline{AB}$",
+      "OU : $Y=A+B$",
+      "ET : $Y=AB$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "NMOS en **parallèle** : $Y$ est tiré à 0 dès que $A=1$ ou $B=1$, donc $\\bar Y=A+B$. PMOS en **série** : $Y$ ne monte à 1 que si $A=0$ et $B=0$. C'est la NOR. Pour obtenir un OU, on ajoute un inverseur CMOS (1 PMOS + 1 NMOS)."
+    }
+   ]
+  }
+ ]
+}

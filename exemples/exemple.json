@@ -1,0 +1,81 @@
+{
+  "format": "qcm-v1",
+  "matiere": "Exemple",
+  "titre": "QCM d'exemple — maths",
+  "chapitres": [
+    {
+      "id": "proba",
+      "titre": "Chapitre 1 — Probabilités",
+      "questions": [
+        {
+          "enonce": "Soit $X \\sim \\mathcal{N}(0,1)$. Que vaut $\\mathbb{E}[X^2]$ ?",
+          "choix": ["$0$", "$1$", "$\\frac{1}{2}$", "$\\sqrt{2\\pi}$"],
+          "reponses": [1],
+          "explication": "$\\mathbb{E}[X^2] = \\operatorname{Var}(X) + \\mathbb{E}[X]^2 = 1 + 0 = 1$."
+        },
+        {
+          "enonce": "Parmi les propriétés suivantes, lesquelles sont vraies pour deux événements **indépendants** $A$ et $B$ ?",
+          "choix": [
+            "$P(A \\cap B) = P(A)\\,P(B)$",
+            "$P(A \\cup B) = P(A) + P(B)$",
+            "$A$ et $\\bar{B}$ sont indépendants",
+            "$A \\cap B = \\emptyset$"
+          ],
+          "reponses": ["A", "C"],
+          "explication": "L'indépendance donne la factorisation et se transmet aux complémentaires. Elle n'implique pas l'incompatibilité (c'est même presque le contraire)."
+        },
+        {
+          "enonce": "La loi de Poisson de paramètre $\\lambda$ a pour espérance :",
+          "choix": ["$\\lambda$", "$\\lambda^2$", "$1/\\lambda$", "Aucune des réponses ci-dessus"],
+          "reponses": [0],
+          "melanger": false,
+          "explication": "Pour $X \\sim \\mathcal{P}(\\lambda)$ : $\\mathbb{E}[X] = \\operatorname{Var}(X) = \\lambda$.\n(`melanger: false` garde la dernière proposition en dernier.)"
+        },
+        {
+          "type": "multiple",
+          "enonce": "Cochez **toutes** les affirmations vraies (il peut n'y en avoir qu'une).",
+          "choix": [
+            "Une densité de probabilité est toujours inférieure ou égale à 1.",
+            "Une fonction de répartition est croissante.",
+            "Une variance peut être négative."
+          ],
+          "reponses": [1],
+          "explication": "Une densité peut dépasser 1 (ex. uniforme sur $[0, \\tfrac12]$ : densité 2). Une variance est toujours $\\geq 0$."
+        }
+      ]
+    },
+    {
+      "id": "algebre",
+      "titre": "Chapitre 2 — Algèbre linéaire",
+      "questions": [
+        {
+          "enonce": "Soit $A \\in \\mathcal{M}_n(\\mathbb{R})$ symétrique. Alors :",
+          "choix": [
+            "$A$ est diagonalisable dans une base orthonormée",
+            "$A$ est inversible",
+            "Les valeurs propres de $A$ sont réelles",
+            "$A$ est définie positive"
+          ],
+          "reponses": [0, 2],
+          "explication": "Théorème spectral : $A = P D P^\\top$ avec $P$ orthogonale et $D$ réelle diagonale. Rien n'impose l'inversibilité ni la positivité."
+        },
+        {
+          "enonce": "Le déterminant de $\\begin{pmatrix} 2 & 1 \\\\ 4 & 3 \\end{pmatrix}$ vaut :",
+          "choix": ["$2$", "$10$", "$-2$", "$6$"],
+          "reponses": [0],
+          "explication": "$2 \\times 3 - 1 \\times 4 = 2$."
+        },
+        {
+          "enonce": "Formule du rang pour $f : E \\to F$ linéaire, $E$ de dimension finie :\n$$\\dim E = \\;?$$",
+          "choix": [
+            "$\\dim \\ker f + \\operatorname{rg} f$",
+            "$\\dim F - \\dim \\ker f$",
+            "$\\dim \\operatorname{Im} f$"
+          ],
+          "reponses": ["A"],
+          "explication": "$\\dim E = \\dim \\ker f + \\dim \\operatorname{Im} f$."
+        }
+      ]
+    }
+  ]
+}
