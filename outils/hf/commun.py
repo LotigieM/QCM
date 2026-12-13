@@ -98,6 +98,7 @@ PREAMBULE = r"""\documentclass[border=5pt]{standalone}
 \usepackage{amsmath,amssymb}
 \usepackage[european,straightvoltages]{circuitikz}
 \usepackage{tikz-timing}
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
 \usetikzlibrary{calc,arrows.meta,automata,positioning,shapes.geometric,decorations.pathreplacing,patterns}
 \ctikzset{bipoles/length=0.85cm}
 \tikzset{every picture/.append style={font=\small}}

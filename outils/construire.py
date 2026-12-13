@@ -9,7 +9,7 @@ Usage : python3 outils/construire.py   (après outils/construire_se.py si les QC
 Ajouter une matière : créer banques/<dossier>/ avec ses .json (format qcm-v1, voir FORMAT.md),
 puis l'ajouter dans outils/matieres.json et relancer ce script.
 """
-import hashlib, json, pathlib, re
+import re, hashlib, json, pathlib
 
 R = pathlib.Path(__file__).resolve().parent.parent
 h = lambda b: hashlib.sha1(b).hexdigest()[:10]
@@ -18,7 +18,7 @@ cat = {"format": "qcm-catalogue-v1", "matieres": []}
 for m in json.loads((R / "outils/matieres.json").read_text()):
     dossier = R / "banques" / m["dossier"]
     fichiers = []
-    for f in sorted(dossier.glob("*.json")):
+    for f in sorted(dossier.glob("*.json"), key=lambda p: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", p.name)]):
         d = json.loads(f.read_text())
         nq = sum(len(c.get("questions", [])) for c in d.get("chapitres", [])) or len(d.get("questions", []))
         fichiers.append({"fichier": f.name, "chemin": f"banques/{m['dossier']}/{f.name}", "titre": d.get("titre", f.stem),

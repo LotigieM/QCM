@@ -1,0 +1,383 @@
+{
+ "format": "qcm-v1",
+ "matiere": "Ingénierie hyperfréquences",
+ "titre": "H9 — Ondes dans la matière, interfaces et radar de sol",
+ "fiche": "banques/hf/Fiches_HF.pdf",
+ "chapitres": [
+  {
+   "id": "h9-cours",
+   "titre": "9.0 Questions de cours",
+   "questions": [
+    {
+     "id": "h9-c1",
+     "enonce": "Une onde plane en incidence normale sur un empilement de milieux se traite comme une **ligne de transmission**. Quelle analogie est correcte ?",
+     "notions": [
+      "Onde plane dans un milieu",
+      "Interfaces"
+     ],
+     "page": 23,
+     "choix": [
+      "$E\\leftrightarrow V$, $H\\leftrightarrow I$, impédance d'onde $\\zeta\\leftrightarrow Z_c$, nombre d'onde $k\\leftrightarrow$ constante de propagation",
+      "$E\\leftrightarrow I$, $H\\leftrightarrow V$, $\\zeta\\leftrightarrow1/Z_c$",
+      "$\\varepsilon_r\\leftrightarrow Z_c$",
+      "Aucune analogie n'est possible car l'onde n'est pas guidée"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Les équations de Maxwell pour $E_x(z)$ et $H_y(z)$ ont exactement la forme des équations des télégraphistes. Toute la boîte à outils des lignes s'applique : $\\Gamma=\\frac{\\zeta_2-\\zeta_1}{\\zeta_2+\\zeta_1}$ à une interface, impédance ramenée à travers une couche, adaptation par couche quart d'onde (radômes, traitements antireflets), petites réflexions multiples."
+    },
+    {
+     "id": "h9-c2",
+     "enonce": "Incidence normale d'un milieu 1 vers un milieu 2 (non magnétiques, sans pertes). Quelles affirmations sont vraies ?",
+     "notions": [
+      "Interfaces"
+     ],
+     "page": 23,
+     "choix": [
+      "$\\zeta=\\zeta_0/\\sqrt{\\varepsilon_r}$ et $\\Gamma=\\dfrac{\\sqrt{\\varepsilon_{r1}}-\\sqrt{\\varepsilon_{r2}}}{\\sqrt{\\varepsilon_{r1}}+\\sqrt{\\varepsilon_{r2}}}$",
+      "Vers un milieu plus dense ($\\varepsilon_{r2}>\\varepsilon_{r1}$), $\\Gamma<0$",
+      "Le coefficient de transmission vaut $\\tau=1+\\Gamma$",
+      "Vers un milieu plus dense, $\\Gamma>0$",
+      "$\\Gamma$ dépend de l'épaisseur du milieu 2 même s'il est semi-infini"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "type": "multiple",
+     "explication": "$\\Gamma=\\frac{\\zeta_2-\\zeta_1}{\\zeta_2+\\zeta_1}$ avec $\\zeta\\propto1/\\sqrt{\\varepsilon_r}$ : en remplaçant, les $\\zeta_0$ se simplifient. Un milieu plus dense a une impédance plus faible (comme une charge plus petite que $Z_c$) : $\\Gamma<0$, l'écho change de signe.\nContinuité du champ tangentiel : $E_t=E_i+E_r$, d'où $\\tau=1+\\Gamma$ (qui peut dépasser 1 pour $\\Gamma>0$ sans violer la conservation de l'énergie : les impédances diffèrent)."
+    },
+    {
+     "id": "h9-c3",
+     "enonce": "Que vaut approximativement le coefficient de réflexion sur un **bon conducteur**, et sur un milieu très **peu dense** vu depuis un milieu très dense ?",
+     "notions": [
+      "Interfaces",
+      "Effet de peau"
+     ],
+     "page": 23,
+     "choix": [
+      "Conducteur : $\\Gamma\\simeq-1$ (mur électrique, PEC) ; milieu peu dense vu d'un milieu très dense : $\\Gamma\\simeq+1$ (mur magnétique, PMC)",
+      "Conducteur : $\\Gamma\\simeq+1$ ; milieu peu dense : $\\Gamma\\simeq-1$",
+      "$\\Gamma\\simeq0$ dans les deux cas",
+      "Conducteur : $\\Gamma=0$ car il absorbe l'onde"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Dans un conducteur, $\\zeta=\\sqrt{j\\omega\\mu/\\sigma}$ est minuscule (quelques mΩ pour le cuivre) : comme un court-circuit, $\\Gamma\\simeq-1+(1+j)k_0\\delta$.\nDepuis l'eau ($\\varepsilon_r=80$) vers l'air, $\\zeta_2\\gg\\zeta_1$ : comme un circuit ouvert, $\\Gamma\\to+1$. Le métal réfléchit sans absorber (presque toute la puissance repart), c'est pourquoi il fait écran."
+    },
+    {
+     "id": "h9-c4",
+     "enonce": "Quelles affirmations sur la propagation dans un **bon conducteur** ($\\sigma\\gg\\omega\\varepsilon$) sont vraies ?",
+     "notions": [
+      "Effet de peau"
+     ],
+     "page": 23,
+     "choix": [
+      "L'onde décroît sur l'épaisseur de peau $\\delta=1/\\sqrt{\\pi f\\mu\\sigma}$",
+      "$\\delta$ diminue quand la fréquence augmente",
+      "$k\\simeq(1-j)/\\delta$ : l'amplitude est divisée par $e$ à chaque $\\delta$",
+      "$\\delta$ augmente avec la conductivité",
+      "L'onde traverse un conducteur sans atténuation"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "type": "multiple",
+     "explication": "$\\delta\\propto1/\\sqrt{f\\sigma}$ : quelques micromètres pour le cuivre au GHz. Les courants HF circulent en surface : d'où l'argenture des guides, et l'efficacité des blindages minces.\nPour atténuer de $A$ dB par absorption, il faut une épaisseur $s=\\frac{A}{8{,}686}\\delta$ (40 dB : $4{,}6\\delta$), et la réflexion ajoute encore de l'atténuation."
+    },
+    {
+     "id": "h9-c5",
+     "enonce": "Incidence **oblique** sur une interface entre deux diélectriques (schéma). Quelles affirmations sont vraies ?",
+     "image": "banques/hf/img/h9-c5.svg",
+     "notions": [
+      "Incidence oblique",
+      "Brewster"
+     ],
+     "page": 23,
+     "choix": [
+      "On décompose l'onde en polarisations TE (E perpendiculaire au plan d'incidence) et TM (H perpendiculaire)",
+      "Seule la polarisation TM présente un angle de Brewster ($\\tan\\vartheta_B=\\sqrt{\\varepsilon_{r2}/\\varepsilon_{r1}}$) où $\\Gamma=0$",
+      "En incidence rasante, $|\\Gamma|\\to1$ pour les deux polarisations",
+      "La loi de Snell s'écrit $\\sqrt{\\varepsilon_{r1}}\\cos\\vartheta_i=\\sqrt{\\varepsilon_{r2}}\\cos\\vartheta_t$",
+      "TE et TM ont toujours le même coefficient de réflexion"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "type": "multiple",
+     "explication": "Chaque polarisation voit une impédance d'onde différente : $\\zeta^{TE}=\\zeta/\\cos\\vartheta$, $\\zeta^{TM}=\\zeta\\cos\\vartheta$. En TM, elles deviennent égales des deux côtés à l'angle de Brewster ; en TE, jamais.\nSnell : $k_1\\sin\\vartheta_i=k_2\\sin\\vartheta_t$ (continuité de la phase le long de l'interface), avec des **sinus**. En incidence normale, TE et TM coïncident ; ils se séparent nettement au-delà de 60° environ : l'interface polarise l'onde réfléchie (lunettes polarisantes)."
+    },
+    {
+     "id": "h9-c6",
+     "enonce": "Le graphe donne $|\\Gamma(\\vartheta_i)|$ de l'air vers un diélectrique $\\varepsilon_r=4$, pour les deux polarisations (a) et (b). Lequel est TM et à quel angle s'annule-t-il ?",
+     "image": "banques/hf/img/h9-c6.svg",
+     "notions": [
+      "Brewster",
+      "Incidence oblique"
+     ],
+     "page": 23,
+     "choix": [
+      "(b) est TM, il s'annule à $\\arctan2\\simeq63{,}4°$",
+      "(a) est TM, il s'annule à 45°",
+      "(b) est TE, il s'annule à $63{,}4°$",
+      "Aucune courbe ne s'annule"
+     ],
+     "reponses": [
+      0
+     ],
+     "melanger": false,
+     "explication": "En incidence normale, les deux valent $|\\Gamma|=\\frac{2-1}{2+1}=\\frac13$. La courbe TE (a) croît de façon monotone jusqu'à 1 ; la courbe TM (b) s'annule à l'angle de Brewster $\\tan\\vartheta_B=\\sqrt{4/1}=2$, soit $63{,}4°$, puis remonte vers 1 en incidence rasante."
+    },
+    {
+     "id": "h9-c7",
+     "enonce": "Un radar de sol (GPR) mesure un retard $\\tau$ entre l'émission et un écho. Quelles affirmations sont vraies ?",
+     "notions": [
+      "Radar de sol"
+     ],
+     "page": 24,
+     "choix": [
+      "La profondeur apparente vaut $d=v\\tau/2$ avec $v=c/\\sqrt{\\varepsilon_r}$ **supposée**",
+      "La résolution en profondeur est d'environ $v/BW$ : plus de bande donne une meilleure résolution",
+      "Basse fréquence : pénétration plus profonde ; haute fréquence : meilleure résolution mais portée réduite",
+      "La profondeur se mesure directement, sans hypothèse sur le sol",
+      "La conductivité du sol ne joue aucun rôle"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "type": "multiple",
+     "explication": "Le radar ne mesure qu'un temps : la profondeur dépend de la vitesse qu'on **suppose** ($\\varepsilon_r$ du sol). Si l'onde traverse une cavité d'air plus rapide, le fond apparaît trop haut.\nLa résolution est fixée par la durée de l'impulsion, donc par la bande. L'atténuation $\\alpha\\simeq\\sigma\\zeta_0/(2\\sqrt{\\varepsilon_r})$ croît avec $\\sigma$, qui augmente avec la fréquence et l'humidité : compromis portée/résolution."
+    },
+    {
+     "id": "h9-c8",
+     "enonce": "Plasma ionosphérique : $\\varepsilon_r\\simeq1-\\omega_p^2/\\omega^2$. Quelles affirmations sont vraies ?",
+     "notions": [
+      "Plasma"
+     ],
+     "page": 24,
+     "choix": [
+      "Sous la fréquence plasma ($f<f_p$), $k$ est imaginaire : l'onde est réfléchie (ondes courtes réfléchies par l'ionosphère)",
+      "Au-dessus, l'onde traverse avec $v_\\varphi v_g=c^2$, comme dans un guide d'ondes",
+      "Le retard supplémentaire (erreur GNSS) décroît en $1/f^2$",
+      "Les fréquences GHz sont réfléchies par l'ionosphère",
+      "Le retard ionosphérique ne dépend pas de la densité d'électrons"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "type": "multiple",
+     "explication": "$k^2=k_0^2-k_p^2$ : même relation de dispersion qu'un guide, avec $f_p$ (1 à 20 MHz) comme fréquence de coupure. En dessous, onde évanescente et réflexion (radio ondes courtes à longue distance) ; au-dessus, propagation dispersive.\nErreur de distance GNSS : $\\Delta d\\simeq0{,}403\\,\\text{TECU}/(f_{\\text{GHz}}^2\\cos\\vartheta)$ m, proportionnelle au contenu total en électrons ; la mesure à deux fréquences permet de l'éliminer."
+    },
+    {
+     "id": "h9-c9",
+     "enonce": "Pourquoi une couche d'impédance $\\zeta_2=\\sqrt{\\zeta_1\\zeta_3}$ et d'épaisseur $\\lambda_2/4$ supprime-t-elle la réflexion entre deux milieux $\\zeta_1$ et $\\zeta_3$ (schéma) ?",
+     "image": "banques/hf/img/h9-c9.svg",
+     "notions": [
+      "Interfaces",
+      "Transformateur λ/4"
+     ],
+     "page": 23,
+     "choix": [
+      "C'est un transformateur quart d'onde : les réflexions sur les deux faces s'annulent par interférence",
+      "Parce qu'elle absorbe l'onde réfléchie",
+      "Parce qu'elle a la même impédance que le milieu 3",
+      "Parce que toute couche mince supprime la réflexion"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Analogie ligne : la couche est un tronçon $\\lambda/4$ d'impédance $\\sqrt{\\zeta_1\\zeta_3}$, qui ramène $\\zeta_3$ en $\\zeta_2^2/\\zeta_3=\\zeta_1$. Comme pour le transformateur, la seconde réflexion revient avec un aller-retour de $\\pi$ et compense la première.\nApplications : traitements antireflets des lentilles, radômes, absorbants, et même lentilles diélectriques des antennes. Comme le transformateur, l'adaptation n'est parfaite qu'à une fréquence."
+    }
+   ]
+  },
+  {
+   "id": "h9-exos",
+   "titre": "9.1 Exercices",
+   "questions": [
+    {
+     "id": "h9-e1",
+     "enonce": "Une onde arrive en incidence normale de l'air sur un plastique $\\varepsilon_r=2{,}25$. Quel pourcentage de la puissance est réfléchi ?",
+     "notions": [
+      "Interfaces"
+     ],
+     "page": 23,
+     "type": "numerique",
+     "reponse": 4,
+     "tolerance": 0.2,
+     "unite": "%",
+     "explication": "$\\sqrt{\\varepsilon_r}=1{,}5$ : $\\Gamma=\\dfrac{1-1{,}5}{1+1{,}5}=-0{,}2$, donc $|\\Gamma|^2=4\\,\\%$.\nLe signe négatif indique un écho inversé (milieu plus dense). Pour le verre ($\\varepsilon_r=4$) on aurait 11 %."
+    },
+    {
+     "id": "h9-e2",
+     "enonce": "Une onde polarisée TM arrive de l'air sur un diélectrique $\\varepsilon_r=3$. Sous quel angle d'incidence (angle de Brewster) n'y a-t-il aucune réflexion ? Réponse en degrés.",
+     "image": "banques/hf/img/h9-e2.svg",
+     "notions": [
+      "Brewster"
+     ],
+     "page": 23,
+     "type": "numerique",
+     "reponse": 60,
+     "tolerance_rel": 0.01,
+     "unite": "°",
+     "explication": "$\\tan\\vartheta_B=\\sqrt{\\varepsilon_{r2}/\\varepsilon_{r1}}=\\sqrt3\\Rightarrow\\vartheta_B=60°$.\nUne onde de polarisation quelconque arrivant sous cet angle est réfléchie avec la seule composante TE : la réflexion est polarisée."
+    },
+    {
+     "id": "h9-e3",
+     "enonce": "Calculer l'épaisseur de peau du cuivre ($\\sigma=5{,}8\\cdot10^7$ S/m, $\\mu=\\mu_0=4\\pi\\cdot10^{-7}$ H/m) à 10 GHz, en µm.",
+     "notions": [
+      "Effet de peau"
+     ],
+     "page": 23,
+     "type": "numerique",
+     "reponse": 0.661,
+     "tolerance_rel": 0.02,
+     "unite": "µm",
+     "explication": "$$\\delta=\\frac1{\\sqrt{\\pi f\\mu\\sigma}}=\\frac{1}{\\sqrt{\\pi\\times10^{10}\\times4\\pi\\cdot10^{-7}\\times5{,}8\\cdot10^7}}\\simeq6{,}6\\cdot10^{-7}\\ \\text{m}=0{,}66\\ \\mu\\text{m}.$$\nUne rugosité de surface de l'ordre du micromètre augmente donc sensiblement les pertes des lignes à 10 GHz."
+    },
+    {
+     "id": "h9-e4",
+     "enonce": "Quelle épaisseur de cuivre ($\\delta=2{,}09$ µm à 1 GHz) atténue une onde de 60 dB **par absorption** ? Réponse en µm.",
+     "notions": [
+      "Effet de peau"
+     ],
+     "page": 23,
+     "type": "numerique",
+     "reponse": 14.4,
+     "tolerance_rel": 0.02,
+     "unite": "µm",
+     "explication": "Amplitude en $e^{-s/\\delta}$ ; 60 dB en amplitude $=10^{-3}$ : $s=\\delta\\ln1000=6{,}91\\delta\\simeq14{,}4$ µm.\n(Ou : $60/8{,}686=6{,}91$ népers.) La réflexion à l'entrée ($\\Gamma\\simeq-1$) ajoute encore beaucoup d'atténuation : un blindage de quelques dizaines de micromètres suffit en HF, à condition de ne laisser **aucune fente** (une fente de $\\lambda/2$ rayonne comme une antenne)."
+    },
+    {
+     "id": "h9-e5",
+     "enonce": "Un sol a $\\varepsilon_r=4$ et $\\sigma=0{,}01$ S/m (faibles pertes : $\\alpha\\simeq\\sigma\\zeta_0/(2\\sqrt{\\varepsilon_r})$, $\\zeta_0=377\\ \\Omega$). Quelle est l'atténuation, en dB/m ?",
+     "notions": [
+      "Onde plane dans un milieu",
+      "Radar de sol"
+     ],
+     "page": 23,
+     "type": "numerique",
+     "reponse": 8.19,
+     "tolerance_rel": 0.02,
+     "unite": "dB/m",
+     "explication": "$\\alpha\\simeq\\dfrac{0{,}01\\times377}{2\\times2}=0{,}943$ Np/m, soit $8{,}686\\times0{,}943\\simeq8{,}2$ dB/m.\nPour un écho venant de 2 m de profondeur (4 m aller-retour) : 33 dB de pertes, en plus de l'étalement sphérique. Un sol humide et argileux limite fortement la portée d'un GPR."
+    },
+    {
+     "id": "h9-e6",
+     "enonce": "Un GPR détecte un écho à $\\tau=30$ ns dans un sol supposé de permittivité $\\varepsilon_r=4$. Quelle est la profondeur apparente, en m ?",
+     "image": "banques/hf/img/h9-e6.svg",
+     "notions": [
+      "Radar de sol"
+     ],
+     "page": 24,
+     "type": "numerique",
+     "reponse": 2.25,
+     "tolerance_rel": 0.01,
+     "unite": "m",
+     "explication": "$v=c/\\sqrt{\\varepsilon_r}=1{,}5\\cdot10^8$ m/s $=0{,}15$ m/ns. Aller-retour : $d=v\\tau/2=0{,}15\\times30/2=2{,}25$ m.\nSi le sol a en réalité $\\varepsilon_r=9$, la vraie profondeur est 1,5 m : la précision dépend entièrement de la vitesse supposée."
+    },
+    {
+     "id": "h9-e7",
+     "enonce": "Même sol ($\\varepsilon_r=4$), GPR de bande $BW=500$ MHz. Quelle est la résolution en profondeur $\\Delta d\\simeq v/BW$, en m ?",
+     "notions": [
+      "Radar de sol"
+     ],
+     "page": 24,
+     "type": "numerique",
+     "reponse": 0.3,
+     "tolerance_rel": 0.01,
+     "unite": "m",
+     "explication": "$\\Delta d\\simeq\\dfrac{1{,}5\\cdot10^8}{5\\cdot10^8}=0{,}3$ m. Deux réflecteurs plus proches que 30 cm se confondent.\nPour améliorer, il faut plus de bande, donc une fréquence centrale plus haute ($BW<2f_c$), au prix de la pénétration."
+    },
+    {
+     "id": "h9-e8",
+     "enonce": "Un GPR explore un sol $\\varepsilon_r=16$. Pour un écho venant du sol vers l'objet, $\\Gamma=\\dfrac{\\sqrt{\\varepsilon_{sol}}-\\sqrt{\\varepsilon_{obj}}}{\\sqrt{\\varepsilon_{sol}}+\\sqrt{\\varepsilon_{obj}}}$. Quelles affirmations sont vraies ?",
+     "notions": [
+      "Radar de sol",
+      "Interfaces"
+     ],
+     "page": 24,
+     "choix": [
+      "Une canalisation métallique donne $\\Gamma\\simeq-1$",
+      "Une cavité d'air donne $\\Gamma=+0{,}6$, de polarité opposée au métal",
+      "Une roche de même permittivité que le sol est quasi invisible",
+      "Une cavité d'air donne le même signe d'écho que le métal",
+      "Tous les objets enterrés donnent le même écho"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "type": "multiple",
+     "explication": "- Métal : $\\zeta\\to0$, $\\Gamma\\simeq-1$.\n- Air : $\\Gamma=\\frac{4-1}{4+1}=+0{,}6$ : écho fort et **inversé** par rapport au métal (c'est ce qui permet de distinguer une conduite pleine d'une conduite vide).\n- Même $\\varepsilon_r$ : $\\Gamma\\simeq0$, pas de contraste, pas d'écho.\nC'est le **contraste** d'impédance qui rend un objet visible."
+    },
+    {
+     "id": "h9-e9",
+     "enonce": "B-scan d'un GPR (schéma) : un objet ponctuel est à $d=1$ m de profondeur, dans un sol où $v=0{,}1$ m/ns. Quel retard mesure-t-on quand l'antenne est décalée de $\\Delta=1$ m latéralement ? Réponse en ns.",
+     "image": "banques/hf/img/h9-e9.svg",
+     "notions": [
+      "Radar de sol"
+     ],
+     "page": 24,
+     "type": "numerique",
+     "reponse": 28.3,
+     "tolerance_rel": 0.01,
+     "unite": "ns",
+     "explication": "Trajet aller : $\\sqrt{\\Delta^2+d^2}=\\sqrt2$ m. Aller-retour : $\\tau=\\dfrac{2\\sqrt2}{0{,}1}\\simeq28{,}3$ ns (contre 20 ns à la verticale).\nEn déplaçant l'antenne, on trace l'**hyperbole** $(v\\tau/2)^2=\\Delta^2+d^2$ : le sommet donne la position de l'objet, la courbure permet d'estimer $v$ (donc $\\varepsilon_r$) sans hypothèse."
+    },
+    {
+     "id": "h9-e10",
+     "enonce": "On veut supprimer à 10 GHz la réflexion de l'air vers un matériau $\\varepsilon_r=9$ par une couche quart d'onde (schéma). Quelle est son épaisseur $e$, en mm ?",
+     "image": "banques/hf/img/h9-e10.svg",
+     "notions": [
+      "Interfaces",
+      "Transformateur λ/4"
+     ],
+     "page": 23,
+     "type": "numerique",
+     "reponse": 4.33,
+     "tolerance_rel": 0.02,
+     "unite": "mm",
+     "explication": "Impédances : $\\zeta_0$ et $\\zeta_0/3$. Couche : $\\zeta_2=\\sqrt{\\zeta_0\\cdot\\zeta_0/3}=\\zeta_0/\\sqrt3$, donc $\\varepsilon_{r2}=3$.\nÉpaisseur : $\\lambda_2/4=\\dfrac{\\lambda_0}{4\\sqrt{\\varepsilon_{r2}}}=\\dfrac{30}{4\\times1{,}732}\\simeq4{,}33$ mm.\nSans couche, $|\\Gamma|=0{,}5$ (25 % de puissance réfléchie)."
+    },
+    {
+     "id": "h9-e11",
+     "enonce": "Erreur de distance GNSS due à l'ionosphère : $\\Delta d\\simeq\\dfrac{0{,}403\\,\\text{TECU}}{f_{\\text{GHz}}^2\\cos\\vartheta}$ m. Avec 50 TECU, un signal à 1,2 GHz et un satellite au zénith ($\\vartheta=0$), que vaut $\\Delta d$, en m ?",
+     "notions": [
+      "Plasma"
+     ],
+     "page": 24,
+     "type": "numerique",
+     "reponse": 14.0,
+     "tolerance_rel": 0.02,
+     "unite": "m",
+     "explication": "$\\Delta d\\simeq\\dfrac{0{,}403\\times50}{1{,}44\\times1}\\simeq14$ m.\nL'erreur augmente vers l'horizon ($1/\\cos\\vartheta$) et diminue avec la fréquence ($1/f^2$). En mesurant deux fréquences (L1 et L5), on estime le TEC et on corrige."
+    },
+    {
+     "id": "h9-e12",
+     "enonce": "Calculer la fréquence plasma $f_p=\\dfrac1{2\\pi}\\sqrt{\\dfrac{n_ee^2}{m_e\\varepsilon_0}}$ pour $n_e=10^{12}$ électrons/m³ ($e=1{,}6\\cdot10^{-19}$ C, $m_e=9{,}11\\cdot10^{-31}$ kg, $\\varepsilon_0=8{,}85\\cdot10^{-12}$ F/m). Réponse en MHz.",
+     "notions": [
+      "Plasma"
+     ],
+     "page": 24,
+     "type": "numerique",
+     "reponse": 8.98,
+     "tolerance_rel": 0.02,
+     "unite": "MHz",
+     "explication": "$\\omega_p^2=\\dfrac{10^{12}\\times(1{,}6\\cdot10^{-19})^2}{9{,}11\\cdot10^{-31}\\times8{,}85\\cdot10^{-12}}=3{,}17\\cdot10^{15}$, $\\omega_p=5{,}63\\cdot10^7$ rad/s, $f_p\\simeq9$ MHz.\nUne onde verticale à 5 MHz est réfléchie (radio ondes courtes), une onde à 100 MHz ou au GHz traverse. Formule pratique : $f_p\\approx9\\sqrt{n_e}$ Hz."
+    }
+   ]
+  }
+ ]
+}

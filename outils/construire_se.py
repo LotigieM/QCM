@@ -22,12 +22,12 @@ def compiler(nom, corps, img):
     with tempfile.TemporaryDirectory() as t:
         tex = pathlib.Path(t) / "f.tex"
         tex.write_text(commun.source_complete(corps))
-        r = subprocess.run(["latex", "-interaction=nonstopmode", "-halt-on-error", "f.tex"], cwd=t, capture_output=True, text=True)
+        r = subprocess.run(["latex", "-interaction=nonstopmode", "-halt-on-error", "f.tex"], cwd=t, capture_output=True, text=True, errors="replace")
         if r.returncode:
             log = (pathlib.Path(t) / "f.log").read_text(errors="replace")
             err = "\n".join(l for l in log.splitlines() if l.startswith("!") or l.startswith("l."))[:1500]
             return f"{nom} : erreur LaTeX\n{err}"
-        r = subprocess.run(["dvisvgm", "--no-fonts", "--exact-bbox", "-o", str(cible), "f.dvi"], cwd=t, capture_output=True, text=True)
+        r = subprocess.run(["dvisvgm", "--no-fonts", "--exact-bbox", "-o", str(cible), "f.dvi"], cwd=t, capture_output=True, text=True, errors="replace")
         if r.returncode:
             return f"{nom} : erreur dvisvgm {r.stderr[-500:]}"
     # agrandit l'affichage (les tailles en pt de LaTeX sont petites sur un écran) : largeur en px = 1,9 x pt

@@ -1,0 +1,337 @@
+{
+ "format": "qcm-v1",
+ "matiere": "Ingénierie hyperfréquences",
+ "titre": "H7 — Friis et bilan de liaison",
+ "fiche": "banques/hf/Fiches_HF.pdf",
+ "chapitres": [
+  {
+   "id": "h7-cours",
+   "titre": "7.0 Questions de cours",
+   "questions": [
+    {
+     "id": "h7-c1",
+     "enonce": "Quelle est la formule de **Friis** entre une antenne d'émission (gain $G_t$) et une antenne de réception (gain $G_r$) distantes de $R$, adaptées et de polarisations identiques (schéma) ?",
+     "image": "banques/hf/img/h7-c1.svg",
+     "notions": [
+      "Friis"
+     ],
+     "page": 17,
+     "choix": [
+      "$\\dfrac{P_o}{P_i}=\\dfrac{G_tG_r}{(4\\pi R/\\lambda)^2}$",
+      "$\\dfrac{P_o}{P_i}=\\dfrac{G_tG_r}{4\\pi R^2}$",
+      "$\\dfrac{P_o}{P_i}=\\dfrac{G_tG_r\\lambda^2}{(4\\pi)^3R^4}$",
+      "$\\dfrac{P_o}{P_i}=G_tG_r\\Big(\\dfrac{4\\pi R}{\\lambda}\\Big)^2$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Deux étapes : (1) densité de puissance au récepteur $U_{inc}=\\frac{G_tP_i}{4\\pi R^2}$ ; (2) puissance captée par l'aire effective $A_e=\\frac{G_r\\lambda^2}{4\\pi}$. Produit :\n$$P_o=\\frac{G_tP_i}{4\\pi R^2}\\cdot\\frac{G_r\\lambda^2}{4\\pi}=P_i\\frac{G_tG_r}{(4\\pi R/\\lambda)^2}.$$\nLa proposition B oublie l'aire effective (le résultat n'est même pas sans dimension). La C est l'équation du **radar** (aller-retour, en $1/R^4$)."
+    },
+    {
+     "id": "h7-c2",
+     "enonce": "Quelle est l'aire effective d'une antenne de gain $G$ à la longueur d'onde $\\lambda$ ?",
+     "notions": [
+      "Aire effective",
+      "Friis"
+     ],
+     "page": 17,
+     "choix": [
+      "$A_e=\\dfrac{G\\lambda^2}{4\\pi}$",
+      "$A_e=\\dfrac{4\\pi G}{\\lambda^2}$",
+      "$A_e=G\\lambda^2$",
+      "$A_e=\\dfrac{G}{4\\pi\\lambda^2}$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "C'est la relation $G=4\\pi A_e/\\lambda^2$ retournée. Elle vaut pour **toute** antenne (réciprocité), même filaire : un dipôle demi-onde ($G=1{,}64$) à 900 MHz a $A_e=1{,}64\\times0{,}333^2/4\\pi\\approx0{,}0145$ m², bien plus que sa « surface » physique.\nContrôle d'unités : $G$ sans dimension, $\\lambda^2$ en m²."
+    },
+    {
+     "id": "h7-c3",
+     "enonce": "Dans $\\dfrac{P_o}{P_i}=\\dfrac{G_tG_r}{(4\\pi R/\\lambda)^2}L_{mis}$, que contient le facteur $L_{mis}=(1-|\\Gamma_t|^2)(1-|\\Gamma_r|^2)|\\hat p_t\\cdot\\hat p_r^*|^2$ ?",
+     "notions": [
+      "Friis",
+      "Polarisation"
+     ],
+     "page": 17,
+     "choix": [
+      "Les pertes par désadaptation des deux antennes et par désalignement des polarisations",
+      "Les pertes ohmiques des antennes",
+      "L'atténuation par la pluie",
+      "La perte d'espace libre"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$1-|\\Gamma|^2$ : fraction de puissance acceptée par chaque antenne (voir les lignes). $|\\hat p_t\\cdot\\hat p_r^*|^2$ : projection de la polarisation reçue sur celle de l'antenne de réception : 1 si alignées, $\\cos^2\\psi$ pour un angle $\\psi$ entre deux polarisations rectilignes, **0** en polarisations croisées, $1/2$ entre une rectiligne et une circulaire.\nLes pertes ohmiques sont déjà dans les gains ($G=\\eta D$) ; la pluie s'ajoute à part."
+    },
+    {
+     "id": "h7-c4",
+     "enonce": "Pourquoi ne peut-on pas obtenir $P_o/P_i\\to1$ en augmentant **seulement** le gain $G_t$ de l'émetteur ?",
+     "notions": [
+      "Friis",
+      "Champ lointain"
+     ],
+     "page": 17,
+     "choix": [
+      "Friis suppose le champ lointain ($R>2W^2/\\lambda$) ; en l'écrivant à $R_{FF}$ on obtient la borne $P_o/P_i<\\dfrac{G_r}{4G_t}$, qui diminue quand $G_t$ augmente",
+      "On peut : il suffit d'un gain assez grand",
+      "Parce que le gain d'une antenne est limité à 30 dBi",
+      "Parce que la puissance reçue ne dépend pas de $G_t$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Un grand gain exige une grande antenne, et donc un champ lointain très éloigné : $R_{FF}=2W^2/\\lambda$ avec $G_t\\approx4\\pi W^2/\\lambda^2$. En remplaçant $R$ par $R_{FF}$ dans Friis :\n$$\\frac{P_o}{P_i}<\\frac{G_tG_r}{(4\\pi R_{FF}/\\lambda)^2}=\\frac{G_r}{4G_t}.$$\nEn champ lointain, on ne récupère donc raisonnablement pas plus du quart de la puissance émise. Avec deux antennes identiques très proches (champ proche), on peut s'approcher de 1, mais Friis ne s'applique plus."
+    },
+    {
+     "id": "h7-c5",
+     "enonce": "Un bilan de liaison impose $P_o$ connu. Quelles affirmations sont vraies ?",
+     "notions": [
+      "Bilan de liaison"
+     ],
+     "page": 17,
+     "choix": [
+      "Il ne fixe que le produit $G_tG_r$ (ou $A_tA_r$) : on répartit selon les contraintes (taille, poids, coût)",
+      "Gain et puissance d'émission ont le même poids dans le bilan, mais pas le même coût",
+      "Il faut vérifier à la fin que $P_o<P_i$, que le champ lointain est respecté et que les antennes ont une taille réaliste",
+      "Il impose séparément $G_t$ et $G_r$",
+      "Augmenter $G_t$ élargit le faisceau"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "type": "multiple",
+     "explication": "Friis est symétrique en $G_t$ et $G_r$ : un satellite léger avec petite antenne peut être compensé par une grande station au sol. Doubler $P_i$ ou doubler $G_t$ donne le même $P_o$, mais un gain plus fort implique une antenne plus grande et un faisceau **plus étroit** (pointage plus délicat).\nLes vérifications finales évitent les résultats absurdes (rendement $>1$, antenne de 2 km…)."
+    },
+    {
+     "id": "h7-c6",
+     "enonce": "Pourquoi un téléphone mobile utilise-t-il une antenne de gain proche de 1 (0 dBi), alors qu'un gain plus élevé améliorerait le bilan ?",
+     "notions": [
+      "Bilan de liaison"
+     ],
+     "page": 19,
+     "choix": [
+      "Pour recevoir et émettre quelle que soit son orientation, inconnue et changeante",
+      "Parce qu'une antenne directive serait trop lourde",
+      "Parce que le gain n'intervient pas dans le bilan",
+      "Parce que la station de base est toujours au-dessus du téléphone"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Un gain élevé n'est utile que si le faisceau est pointé vers l'autre antenne. Un téléphone tourne dans tous les sens : un diagramme quasi omnidirectionnel garantit la liaison. C'est la station de base qui porte le gain (15 à 18 dBi), en concentrant le rayonnement en élévation vers sa cellule tout en restant large en azimut sur son secteur."
+    },
+    {
+     "id": "h7-c7",
+     "enonce": "Quelle est la différence entre le **rendement de transmission** $P_o/P_i$ et le **rendement de rayonnement** $\\eta=G/D$ ?",
+     "notions": [
+      "Bilan de liaison",
+      "Directivité et gain"
+     ],
+     "page": 19,
+     "choix": [
+      "$P_o/P_i$ concerne toute la liaison (dont la propagation), $\\eta$ concerne une seule antenne (pertes ohmiques)",
+      "Ce sont deux noms de la même grandeur",
+      "$\\eta$ inclut la perte d'espace libre",
+      "$P_o/P_i$ est toujours supérieur à $\\eta$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$\\eta$ est intrinsèque à une antenne : la fraction de la puissance acceptée qui est rayonnée (souvent 0,7 à 0,99). $P_o/P_i$ est le bilan de toute la chaîne : il contient la perte d'espace libre et vaut souvent $10^{-6}$ à $10^{-15}$. Les confondre est un piège classique dans les bilans."
+    },
+    {
+     "id": "h7-c8",
+     "enonce": "Pourquoi les projets de transmission d'énergie depuis l'espace visent-ils les bandes ISM à 2,45 ou 5,8 GHz ?",
+     "notions": [
+      "Bilan de liaison"
+     ],
+     "page": 19,
+     "choix": [
+      "Contraintes réglementaires plus faibles et, à 2,45 GHz, faible atténuation par la pluie",
+      "Parce que les antennes y sont les plus petites possibles",
+      "Parce que la perte d'espace libre n'y existe pas",
+      "Parce que l'ionosphère réfléchit ces fréquences vers le sol"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Les bandes ISM (industrielles, scientifiques et médicales) sont ouvertes aux usages non télécoms de forte puissance (fours à micro-ondes). 2,45 GHz traverse bien l'atmosphère et la pluie ; 5,8 GHz permet des antennes plus petites pour le même gain, avec une atténuation un peu plus forte.\nL'ionosphère ne réfléchit que sous quelques dizaines de MHz : le GHz la traverse."
+    }
+   ]
+  },
+  {
+   "id": "h7-exos",
+   "titre": "7.1 Exercices",
+   "questions": [
+    {
+     "id": "h7-e1",
+     "enonce": "Calculer la perte d'espace libre $20\\log_{10}(4\\pi R/\\lambda)$ pour $R=1$ km à 2,4 GHz. Réponse en dB.",
+     "notions": [
+      "Friis"
+     ],
+     "page": 17,
+     "type": "numerique",
+     "reponse": 100.0,
+     "tolerance": 0.2,
+     "unite": "dB",
+     "explication": "$\\lambda=3\\cdot10^8/2{,}4\\cdot10^9=0{,}125$ m. $4\\pi R/\\lambda=4\\pi\\times1000/0{,}125=1{,}005\\cdot10^5$, soit $20\\log_{10}(1{,}005\\cdot10^5)\\simeq100$ dB.\nRepères : +6 dB quand $R$ double, +6 dB quand $f$ double (à gains fixés)."
+    },
+    {
+     "id": "h7-e2",
+     "enonce": "Un point d'accès émet 20 dBm avec une antenne de 10 dBi ; le récepteur, à 1 km, a aussi 10 dBi. Fréquence 2,4 GHz, tout est adapté et aligné. Quelle puissance reçoit-on, en dBm ?",
+     "image": "banques/hf/img/h7-e2.svg",
+     "notions": [
+      "Friis",
+      "Bilan de liaison"
+     ],
+     "page": 17,
+     "type": "numerique",
+     "reponse": -60.0,
+     "tolerance": 0.3,
+     "unite": "dBm",
+     "explication": "En dB, Friis devient une somme :\n$$P_o=P_i+G_t+G_r-20\\log_{10}\\frac{4\\pi R}{\\lambda}=20+10+10-100{,}0\\simeq-60\\ \\text{dBm}.$$\nSoit 1 nW. C'est la façon la plus rapide de vérifier un bilan."
+    },
+    {
+     "id": "h7-e3",
+     "enonce": "Deux antennes **isotropes** sont distantes de 500 m à 1,8 GHz. Que vaut $P_o/P_i$, en dB ?",
+     "notions": [
+      "Friis"
+     ],
+     "page": 17,
+     "type": "numerique",
+     "reponse": -91.5,
+     "tolerance": 0.3,
+     "unite": "dB",
+     "explication": "$\\lambda=1/6$ m, $4\\pi R/\\lambda=4\\pi\\times500\\times6=3{,}77\\cdot10^4$, au carré $1{,}42\\cdot10^9$. Donc $P_o/P_i=7{,}0\\cdot10^{-10}$, soit $-91{,}5$ dB.\nOrdre de grandeur à retenir : des rapports de $10^{-8}$ à $10^{-10}$ sur quelques centaines de mètres, d'où l'intérêt du gain de la station de base et des récepteurs très sensibles."
+    },
+    {
+     "id": "h7-e4",
+     "enonce": "Faisceau hertzien à 18 GHz entre deux antennes **identiques** distantes de 10 km. L'émetteur fournit 0,5 W ; le récepteur exige $-70$ dBm. Quel gain minimal faut-il pour chaque antenne, en dBi ?",
+     "notions": [
+      "Bilan de liaison",
+      "Friis"
+     ],
+     "page": 17,
+     "type": "numerique",
+     "reponse": 20.3,
+     "tolerance": 0.2,
+     "unite": "dBi",
+     "explication": "$\\lambda=1/60$ m, $(4\\pi R/\\lambda)^2=(7{,}54\\cdot10^6)^2=5{,}68\\cdot10^{13}$. $P_{min}=10^{-10}$ W.\n$$G^2\\ge\\frac{P_{min}}{P_i}\\Big(\\frac{4\\pi R}{\\lambda}\\Big)^2=\\frac{10^{-10}}{0{,}5}\\times5{,}68\\cdot10^{13}=1{,}14\\cdot10^4\\ \\Rightarrow\\ G\\ge107\\ (20{,}3\\ \\text{dBi}).$$\nVérification en dB : $27+2\\times20{,}3-137{,}6=-70$ dBm."
+    },
+    {
+     "id": "h7-e5",
+     "enonce": "Une parabole d'efficacité $\\eta_a=0{,}6$ doit avoir un gain de 107 (20,3 dBi) à 18 GHz. Quel est son diamètre, en cm ?",
+     "notions": [
+      "Aire effective",
+      "Bilan de liaison"
+     ],
+     "page": 17,
+     "type": "numerique",
+     "reponse": 7.07,
+     "tolerance_rel": 0.02,
+     "unite": "cm",
+     "explication": "$A_e=\\dfrac{G\\lambda^2}{4\\pi}=\\dfrac{107\\times(1/60)^2}{4\\pi}=2{,}36\\cdot10^{-3}$ m². Avec $A_e=\\eta_a\\pi d^2/4$ :\n$$d=2\\sqrt{\\frac{A_e}{\\pi\\eta_a}}=2\\sqrt{\\frac{2{,}36\\cdot10^{-3}}{0{,}6\\pi}}\\simeq7{,}1\\ \\text{cm}.$$\nLe champ lointain commence à $2d^2/\\lambda=0{,}6$ m $\\ll10$ km : Friis s'applique."
+    },
+    {
+     "id": "h7-e6",
+     "enonce": "Une liaison fonctionne juste à la limite de sensibilité. On veut **doubler la portée**. Quelles modifications suffisent (chacune seule) ?",
+     "notions": [
+      "Bilan de liaison"
+     ],
+     "page": 17,
+     "choix": [
+      "Multiplier par 4 la puissance émise",
+      "Doubler le gain de chacune des deux antennes",
+      "À dimensions d'antennes fixées, doubler la fréquence (si l'atmosphère le permet)",
+      "Doubler la puissance émise",
+      "À dimensions d'antennes fixées, multiplier la fréquence par $\\sqrt2$"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "type": "multiple",
+     "explication": "$P_o\\propto P_iG_tG_r/R^2$ à $\\lambda$ fixée : doubler $R$ divise $P_o$ par 4, il faut regagner un facteur 4.\n- $P_i\\times4$ : oui ; $P_i\\times2$ ne suffit pas.\n- $G_t\\times2$ et $G_r\\times2$ : $\\times4$, oui (diamètres $\\times\\sqrt2$).\n- À **aires fixées**, la forme $\\frac{P_o}{P_i}=\\frac{A_tA_r}{(\\lambda R)^2}$ montre que $P_o\\propto f^2/R^2$ : il faut $f\\times2$. Avec $f\\times\\sqrt2$, chaque gain double ($\\times4$ au total) mais le facteur $\\lambda^2$ de Friis est divisé par 2 : il ne reste qu'un facteur 2.\nMonter en fréquence augmente aussi l'atténuation par la pluie et la précision de pointage requise."
+    },
+    {
+     "id": "h7-e7",
+     "enonce": "Une liaison a $|\\Gamma_t|=|\\Gamma_r|=0{,}3$ et deux antennes à polarisation rectiligne tournées de 45° l'une par rapport à l'autre. Que vaut le facteur de pertes $L_{mis}$, en dB ?",
+     "notions": [
+      "Friis",
+      "Polarisation"
+     ],
+     "page": 17,
+     "type": "numerique",
+     "reponse": -3.83,
+     "tolerance": 0.05,
+     "unite": "dB",
+     "explication": "$1-|\\Gamma|^2=0{,}91$ pour chaque antenne ; $|\\hat p_t\\cdot\\hat p_r|^2=\\cos^245°=0{,}5$.\n$$L_{mis}=0{,}91\\times0{,}91\\times0{,}5=0{,}414\\ \\Rightarrow\\ 10\\log_{10}0{,}414\\simeq-3{,}83\\ \\text{dB}.$$\nLa polarisation coûte ici 3 dB, les désadaptations 0,8 dB. À 90°, la liaison serait coupée (polarisations croisées)."
+    },
+    {
+     "id": "h7-e8",
+     "enonce": "Quelle est l'aire effective d'une antenne de 30 dBi à 10 GHz, en m² ?",
+     "notions": [
+      "Aire effective"
+     ],
+     "page": 17,
+     "type": "numerique",
+     "reponse": 0.0716,
+     "tolerance_rel": 0.02,
+     "unite": "m²",
+     "explication": "$G=1000$, $\\lambda=0{,}03$ m : $A_e=\\dfrac{1000\\times9\\cdot10^{-4}}{4\\pi}\\simeq0{,}0716$ m², soit par exemple une parabole d'environ 37 cm de diamètre avec $\\eta_a=0{,}65$."
+    },
+    {
+     "id": "h7-e9",
+     "enonce": "Transmission d'énergie solaire (schéma) : on veut 1 MW continu au sol. Rendements : $\\eta_{PV}=0{,}3$, $\\eta_{HF}=0{,}8$, $\\eta_a=0{,}9$ pour chaque antenne, $\\eta_{DC}=0{,}75$ ; irradiance 1 kW/m². On suppose qu'au mieux un quart de la puissance rayonnée est captée (borne de Friis). Quelle surface de panneaux faut-il au minimum, en m² ?",
+     "image": "banques/hf/img/h7-e9.svg",
+     "notions": [
+      "Bilan de liaison"
+     ],
+     "page": 17,
+     "type": "numerique",
+     "reponse": 27435,
+     "tolerance_rel": 0.02,
+     "unite": "m²",
+     "explication": "On remonte la chaîne. Puissance HF à fournir à l'antenne d'émission :\n$$P_T=\\frac{P_o}{\\eta_a\\cdot\\frac14\\cdot\\eta_a\\cdot\\eta_{DC}}=\\frac{10^6}{0{,}9\\times0{,}25\\times0{,}9\\times0{,}75}=6{,}58\\ \\text{MW}.$$\nPuissance solaire captée : $P_T/(\\eta_{PV}\\eta_{HF})=6{,}58/0{,}24=27{,}4$ MW, soit $S=27{,}4\\cdot10^6/1000\\simeq27\\,400$ m² (un carré de 166 m de côté).\nChaque rendement compte : un projet de 100 MW demande des kilomètres carrés de panneaux."
+    },
+    {
+     "id": "h7-e10",
+     "enonce": "Une rectenna isolée capte $P_s=10$ mW et débite sur une charge $R_L=50\\ \\Omega$. Avec $P_s=\\dfrac{V_o^2}{8R_L}$ ($V_o$ tension crête à vide du générateur équivalent), que vaut $V_o$, en V ?",
+     "notions": [
+      "Bilan de liaison"
+     ],
+     "page": 17,
+     "type": "numerique",
+     "reponse": 2.0,
+     "tolerance_rel": 0.01,
+     "unite": "V",
+     "explication": "$V_o=\\sqrt{8R_LP_s}=\\sqrt{8\\times50\\times0{,}01}=\\sqrt4=2$ V.\nLe facteur 8 vient de la crête ($\\times2$ par rapport à l'efficace au carré) et de l'adaptation (la charge ne voit que la moitié de la tension). Si la diode de redressement exige plus de tension, il faut plus de puissance par rectenna, donc des éléments plus directifs (moins nombreux)."
+    },
+    {
+     "id": "h7-e11",
+     "enonce": "Deux paraboles identiques de 1 m de diamètre à 10 GHz se font face à 20 m. Peut-on appliquer Friis ?",
+     "notions": [
+      "Champ lointain",
+      "Friis"
+     ],
+     "page": 17,
+     "choix": [
+      "Non : $R_{FF}=2d^2/\\lambda\\simeq67$ m $>20$ m, on est en champ proche ; Friis surestimerait la puissance reçue (et pourrait dépasser $P_i$)",
+      "Oui, Friis s'applique à toute distance",
+      "Oui car les deux antennes sont identiques",
+      "Non car Friis n'est valable que pour des antennes isotropes"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$\\lambda=3$ cm : $R_{FF}=2\\times1/0{,}03\\simeq67$ m. À 20 m, l'onde n'est pas encore localement plane sur l'ouverture de réception. Avec $G\\approx6600$ ($\\eta_a=0{,}6$), Friis donnerait $P_o/P_i=G^2/(4\\pi R/\\lambda)^2\\approx4{,}4\\cdot10^7/7{,}0\\cdot10^7\\approx0{,}62$, une valeur qui n'a plus de sens physique précis : il faut un calcul de champ proche (couplage entre ouvertures)."
+    }
+   ]
+  }
+ ]
+}

@@ -207,3 +207,67 @@ e.q("e12", r"""On envoie une impulsion courte, de spectre centré à $1{,}1f_c$,
     0, r"""À $1{,}1f_c$, $v_g=c\sqrt{1-1/1{,}21}=0{,}42c$, mais $v_g$ varie très vite avec $f$ : à $1{,}05f_c$ elle tombe à $0{,}30c$, à $1{,}2f_c$ elle monte à $0{,}55c$. Les différentes composantes arrivent à des instants très différents : **étalement** (dispersion).
 Les composantes sous $f_c$ sont évanescentes : elles ne traversent pas un long guide (filtrage passe-haut). L'énergie va à $v_g<c$ : aucune avance « supraluminique ». D'où la règle de travailler nettement au-dessus de la coupure.""",
     ["Dispersion", "Vitesses de phase et de groupe"])
+
+FIG_RECT = r"""
+\begin{tikzpicture}
+\fill[black!8] (0,0) rectangle (4.6,2.0);
+\draw[line width=1.4pt] (0,0) rectangle (4.6,2.0);
+\draw[cote] (0,-0.35) -- node[below]{$a$} (4.6,-0.35);
+\draw[cote] (4.95,0) -- node[right]{$b$} (4.95,2.0);
+\foreach \x/\l in {0.6/0.35, 1.2/0.7, 1.8/0.95, 2.3/1.0, 2.8/0.95, 3.4/0.7, 4.0/0.35}
+  {\draw[->,thick] (\x,1.0-\l*0.85) -- (\x,1.0+\l*0.85);}
+\draw[->] (-0.6,0) -- (-0.6,0.8) node[left]{$y$};
+\draw[->] (-0.6,0) -- (-0.1,0) node[below]{$x$};
+\node[font=\footnotesize] at (2.3,2.35) {champ $E_y$ du mode TE$_{10}$};
+\end{tikzpicture}
+"""
+
+r = F.chapitre("rect", "5.2 Guide rectangulaire", page=12)
+
+r.q("r1", r"""Guide rectangulaire $a\times b$ ($a>b$, schéma). Quelles affirmations sont vraies ?""",
+    [r"$k_{c,mn}=\sqrt{(m\pi/a)^2+(n\pi/b)^2}$ et le fondamental est le TE$_{10}$, de coupure $f_{c,10}=\dfrac{c}{2a\sqrt{\varepsilon_r}}$",
+     r"Le champ $E_y$ du TE$_{10}$ varie en sinus selon $x$ (nul sur les petites parois) et est uniforme selon $y$",
+     r"Un mode TE$_{mn}$ peut se voir comme quatre ondes planes de vecteurs d'onde $(\pm m\pi/a,\pm n\pi/b,k_z)$ qui rebondissent sur les parois",
+     r"Le fondamental est le TEM, sans coupure",
+     r"La coupure du TE$_{10}$ dépend de $b$"],
+    [0, 1, 2], r"""Les conditions aux limites (champ électrique tangentiel nul sur les parois) imposent un nombre entier de demi-périodes dans chaque direction transverse, d'où $k_c$. Avec $a>b$, la plus petite coupure est celle du TE$_{10}$ ($m=1$, $n=0$) : une demi-sinusoïde selon $x$, rien selon $y$, donc **indépendante de $b$**.
+C'est une généralisation du zigzag des plaques parallèles, avec des rebonds sur les deux paires de parois. Pas de TEM : un seul conducteur.""",
+    ["Guide rectangulaire", "Fréquence de coupure"], figure=FIG_RECT, multiple=True)
+
+r.num("r2", r"""Guide WR-112 rempli d'air : $a=28{,}5$ mm, $b=12{,}6$ mm. Quelle est la **borne supérieure** de sa bande monomode (en GHz) ?""",
+      10.53, r"""Coupures : $f_{c,10}=\frac{c}{2a}=5{,}26$ GHz ; $f_{c,20}=\frac{c}{a}=10{,}53$ GHz ; $f_{c,01}=\frac{c}{2b}=11{,}9$ GHz.
+Comme $a>2b$ ($28{,}5>25{,}2$ mm), le TE$_{20}$ coupe avant le TE$_{01}$ : c'est lui le premier mode supérieur. Bande monomode : 5,26 à **10,53 GHz**. En pratique on l'utilise de $1{,}25f_{c,10}$ à $0{,}95f_{c,20}$ environ, loin des deux coupures où la dispersion et les pertes sont fortes.""",
+      unite="GHz", tol_rel=0.01, notions=["Guide rectangulaire", "Fréquence de coupure"])
+
+r.num("r3", r"""Un guide rempli d'air transporte le mode TE$_{10}$ à $f=1{,}25f_c$. Quelle est son impédance de mode $Z^{TE}=\dfrac{\zeta_0}{\sqrt{1-(f_c/f)^2}}$, avec $\zeta_0=377\ \Omega$ ?""",
+      628, r"""$\sqrt{1-(1/1{,}25)^2}=\sqrt{1-0{,}64}=0{,}6$, donc $Z^{TE}=377/0{,}6\simeq628\ \Omega$.
+L'impédance TE est **supérieure** à $\zeta_0$ et tend vers l'infini à la coupure ; l'impédance TM ($\zeta_0k_z/k$) est au contraire inférieure. Sous la coupure, $k_z$ est imaginaire et $Z$ aussi : le mode ne transporte que de la puissance réactive.""",
+      unite="Ω", tol_rel=0.01, notions=["Marcuvitz–Schwinger", "Guide rectangulaire"])
+
+r.num("r4", r"""Un guide WR-90 ($a=22{,}86$ mm) est rempli d'un diélectrique $\varepsilon_r=2{,}25$. Quelle est la coupure du TE$_{10}$ (en GHz) ?""",
+      4.37, r"""À vide : $f_{c,10}=c/2a=6{,}56$ GHz. Le diélectrique divise la vitesse, donc la coupure, par $\sqrt{\varepsilon_r}=1{,}5$ :
+$$f_{c,10}=\frac{6{,}56}{1{,}5}\simeq4{,}37\ \text{GHz}.$$
+On peut ainsi faire passer des fréquences plus basses dans un guide plus petit, au prix de pertes diélectriques (c'est aussi ce qui rend le SIW compact).""",
+      unite="GHz", tol_rel=0.01, notions=["Guide rectangulaire", "Fréquence de coupure"])
+
+r.num("r5", r"""Un guide débouche sur l'air libre. On assimile l'extrémité à une discontinuité entre $Z^{TE}=\zeta_0/\sqrt{1-(f_c/f)^2}$ et $\zeta_0$. À partir de quel rapport $f/f_c$ a-t-on $|\Gamma|<0{,}2$ ?""",
+      1.342, r"""$\Gamma=\frac{\zeta_0-Z^{TE}}{\zeta_0+Z^{TE}}$ ; avec $Z^{TE}/\zeta_0=x>1$, $|\Gamma|=\frac{x-1}{x+1}<0{,}2\iff x<1{,}5$.
+$$\frac1{\sqrt{1-(f_c/f)^2}}<1{,}5\iff1-(f_c/f)^2>0{,}444\iff\frac{f_c}{f}<0{,}745\iff\frac{f}{f_c}>1{,}342.$$
+Près de la coupure, un guide ouvert réfléchit beaucoup : c'est une motivation du **cornet**, qui agrandit progressivement l'ouverture pour s'approcher de l'impédance du vide.""",
+      tol=0.01, notions=["Guide rectangulaire", "Discontinuités"])
+
+r.q("r6", r"""Comparer les modes TEM et TE/TM. Quelles affirmations sont vraies ?""",
+    [r"Une structure à $N$ conducteurs (dans un diélectrique homogène) possède $N-1$ modes TEM",
+     r"Les modes TE/TM peuvent exister dans un guide à un seul conducteur, mais ne transmettent pas le continu",
+     r"Les guides creux supportent de fortes puissances avec de faibles pertes",
+     r"Un TEM pur existe en microstrip",
+     r"Le TE$_{10}$ transmet le courant continu"],
+    [0, 1, 2], r"""Un mode TEM a une distribution transverse statique : il faut pouvoir porter $N-1$ tensions indépendantes entre $N$ conducteurs, et le milieu doit être homogène pour que toutes les lignes de champ voient la même vitesse (sinon on n'a que du quasi-TEM, comme en microstrip).
+Les TE/TM ont une coupure : pas de continu. Le guide creux, sans diélectrique ni conducteur central fin, a des pertes faibles et un claquage élevé : on l'utilise pour les radars de forte puissance.""",
+    ["Classification des modes"], multiple=True, page=11)
+
+r.num("r7", r"""Puissance transportée par le TE$_{10}$ : $P\simeq\dfrac{E_0^2\,S}{4\zeta_0}$ ($E_0$ champ crête au centre, $S=ab$). Pour un WR-90 ($22{,}86\times10{,}16$ mm, air) avec $E_0=1$ MV/m, calculer $P$ en kW ($\zeta_0=377\ \Omega$).""",
+      154, r"""$S=22{,}86\times10{,}16\ \text{mm}^2=2{,}32\cdot10^{-4}\ \text{m}^2$ :
+$$P=\frac{(10^6)^2\times2{,}32\cdot10^{-4}}{4\times377}\simeq1{,}54\cdot10^5\ \text{W}=154\ \text{kW}.$$
+Le claquage de l'air sec est vers 3 MV/m : un WR-90 transporte donc de l'ordre du mégawatt crête au maximum, d'où les guides plus gros (WR-430, WR-650) ou pressurisés pour les très fortes puissances.""",
+      unite="kW", tol_rel=0.02, notions=["Guide rectangulaire"])

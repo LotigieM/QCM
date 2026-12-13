@@ -49,7 +49,7 @@ Clavier pendant la session : `1`–`9` pour cocher, `←` / `→` pour naviguer.
 - `lib/katex/` — rendu des formules LaTeX (KaTeX 0.19.1, licence MIT), inclus pour fonctionner hors ligne.
 - `FORMAT.md` — **spécification du format des fichiers QCM**.
 - `exemples/` — fichiers d'exemple (`exemple_nouveautes.json` montre schémas, réponses numériques, notions, pages de fiche).
-- `banques/` — bibliothèque intégrée : `catalogue.json`, `se/` (Systèmes électroniques, 250 q, 93 schémas, `Fiches_SE.pdf`), `hf/` (Ingénierie hyperfréquences, 118 q, 32 schémas, `Fiches_HF.pdf`), `modelisation/` (251 q).
+- `banques/` — bibliothèque intégrée : `catalogue.json`, `se/` (Systèmes électroniques, 250 q, 93 schémas, `Fiches_SE.pdf`), `hf/` (Ingénierie hyperfréquences, 10 QCM, 230 q, 63 schémas, `Fiches_HF.pdf` 29 pages), `modelisation/` (251 q).
 - `manifest.webmanifest`, `sw.js`, `icones/` — installation et hors-ligne.
 - `outils/` — scripts de génération et de validation.
 

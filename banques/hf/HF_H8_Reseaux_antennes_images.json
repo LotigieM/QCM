@@ -1,0 +1,359 @@
+{
+ "format": "qcm-v1",
+ "matiere": "Ingénierie hyperfréquences",
+ "titre": "H8 — Réseaux d'antennes et principe des images",
+ "fiche": "banques/hf/Fiches_HF.pdf",
+ "chapitres": [
+  {
+   "id": "h8-cours",
+   "titre": "8.0 Questions de cours",
+   "questions": [
+    {
+     "id": "h8-c1",
+     "enonce": "Réseau de $N$ antennes **identiques** et de même orientation. Comment s'écrit son diagramme ?",
+     "notions": [
+      "Facteur de réseau"
+     ],
+     "page": 20,
+     "choix": [
+      "$\\mathbf F(\\hat{\\mathbf r})=\\mathbf F_0(\\hat{\\mathbf r})\\,\\Psi(\\hat{\\mathbf r})$ : diagramme d'un élément × facteur de réseau $\\Psi=\\sum_nw_ne^{+jk\\mathbf r_n\\cdot\\hat{\\mathbf r}}$",
+      "La somme des diagrammes des éléments : $\\mathbf F=N\\mathbf F_0$",
+      "Le facteur de réseau seul, l'élément n'intervient jamais",
+      "$\\mathbf F=\\mathbf F_0+\\Psi$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "En champ lointain (Fraunhofer), la distance de l'élément $n$ vaut $r-\\mathbf r_n\\cdot\\hat{\\mathbf r}$ dans la phase et $r$ dans l'amplitude : chaque élément donne $\\mathbf F_0\\,w_ne^{+jk\\mathbf r_n\\cdot\\hat{\\mathbf r}}g(r)$, et $\\mathbf F_0$ se met en facteur.\n$\\Psi$ ne dépend que des **positions** et des **pondérations** : on règle la largeur du faisceau avec $N$ et $d$, sa direction avec les phases. $\\mathbf F=N\\mathbf F_0$ n'est vrai que dans la direction où toutes les contributions sont en phase."
+    },
+    {
+     "id": "h8-c2",
+     "enonce": "Réseau linéaire uniforme (ULA, schéma) : $|\\Psi|=\\left|\\dfrac{\\sin(N\\xi/2)}{\\sin(\\xi/2)}\\right|$ avec $\\xi=kd\\cos\\theta+\\Delta\\phi$. Quelles affirmations sont vraies ?",
+     "image": "banques/hf/img/h8-c2.svg",
+     "notions": [
+      "Facteur de réseau"
+     ],
+     "page": 20,
+     "choix": [
+      "$|\\Psi|$ est maximal ($=N$) pour $\\xi=0$ modulo $2\\pi$",
+      "Il s'annule pour $\\xi=2\\pi n/N$ ($n\\neq0$ multiple de $N$ exclu)",
+      "Il est périodique de période $2\\pi$ en $\\xi$",
+      "Il est maximal pour $\\xi=\\pi$",
+      "Le nombre d'éléments ne change pas la largeur du lobe"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "type": "multiple",
+     "explication": "Pour $\\xi=0$, toutes les contributions sont en phase : somme $N$. Les zéros sont ceux de $\\sin(N\\xi/2)$ qui ne sont pas ceux de $\\sin(\\xi/2)$.\nLa périodicité $2\\pi$ est la source des **lobes de réseau** : si $\\xi$ balaie plus d'une période quand $\\theta$ va de 0 à 180°, le maximum réapparaît. Le premier zéro en $\\xi=2\\pi/N$ montre que le lobe rétrécit en $1/N$."
+    },
+    {
+     "id": "h8-c3",
+     "enonce": "Pourquoi un ULA **sans déphasage** ($\\Delta\\phi=0$) rayonne-t-il perpendiculairement à son axe (broadside) ?",
+     "image": "banques/hf/img/h8-c3.svg",
+     "notions": [
+      "Facteur de réseau",
+      "Dépointage"
+     ],
+     "page": 20,
+     "choix": [
+      "Les contributions ne sont toutes en phase que si $kd\\cos\\theta=0$, c'est-à-dire $\\theta=90°$",
+      "Parce que chaque élément rayonne seulement à 90°",
+      "Parce que le déphasage nul pointe vers l'axe du réseau",
+      "Ce n'est vrai que pour $d=\\lambda$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Dans la direction $\\theta$, deux voisins ont un écart de marche $d\\cos\\theta$ (schéma). Sans déphasage électrique, la seule direction où cet écart est nul pour **toute** fréquence est $\\theta=90°$. Pour viser ailleurs, on compense l'écart par $\\Delta\\phi=-kd\\cos\\theta_m$ (dépointage électronique)."
+    },
+    {
+     "id": "h8-c4",
+     "enonce": "Comment dépointe-t-on électroniquement le faisceau d'un ULA vers la direction $\\theta_m$ ?",
+     "notions": [
+      "Dépointage"
+     ],
+     "page": 20,
+     "choix": [
+      "On applique entre voisins le déphasage $\\Delta\\phi=-kd\\cos\\theta_m$ ($w_n=e^{jn\\Delta\\phi}$)",
+      "On change l'espacement $d$",
+      "On applique $\\Delta\\phi=+kd\\sin\\theta_m$",
+      "On augmente $N$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "On veut $\\xi=kd\\cos\\theta_m+\\Delta\\phi=0$, d'où $\\Delta\\phi=-kd\\cos\\theta_m$. Le faisceau se déplace sans aucun mouvement mécanique, en quelques microsecondes : radar à balayage électronique, 5G, terminaux pour constellations en orbite basse.\nAttention à la convention : ici $\\theta$ est mesuré **depuis l'axe** du réseau ($\\theta=90°$ = broadside)."
+    },
+    {
+     "id": "h8-c5",
+     "enonce": "D'où viennent les **lobes de réseau** et comment les éviter quand on dépointe vers $\\theta_m$ ?",
+     "notions": [
+      "Lobes de réseau"
+     ],
+     "page": 20,
+     "choix": [
+      "De la périodicité $2\\pi$ de $\\Psi$ en $\\xi$ ; on les évite avec $d<\\dfrac{\\lambda}{1+|\\cos\\theta_m|}$",
+      "Des lobes secondaires de l'élément ; on les évite avec des éléments plus directifs",
+      "Du couplage entre éléments ; on les évite avec $d>\\lambda$",
+      "Ils n'apparaissent qu'en broadside"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Quand $\\theta$ va de 0 à 180°, $\\xi$ parcourt $[-kd+\\Delta\\phi,\\ kd+\\Delta\\phi]$. Si cet intervalle contient un autre multiple de $2\\pi$ que 0, un second maximum, **aussi fort** que le principal, apparaît. Avec $\\Delta\\phi=-kd\\cos\\theta_m$, la condition $kd(1+|\\cos\\theta_m|)<2\\pi$ donne $d<\\lambda/(1+|\\cos\\theta_m|)$.\nBroadside : $d<\\lambda$ ; dépointage jusqu'à l'axe : $d<\\lambda/2$. La condition se **durcit** quand on dépointe."
+    },
+    {
+     "id": "h8-c6",
+     "enonce": "Largeur du lobe principal d'un ULA de $N$ éléments espacés de $d$, en broadside. Quelles affirmations sont vraies ?",
+     "notions": [
+      "Facteur de réseau"
+     ],
+     "page": 20,
+     "choix": [
+      "$\\alpha_V\\simeq0{,}886\\,\\dfrac{\\lambda}{Nd}$ rad : l'inverse de la longueur du réseau en longueurs d'onde",
+      "Elle vient de $\\xi_{-3\\,\\text{dB}}\\simeq2{,}78/N$, qui donne le **demi**-angle",
+      "Quand on dépointe, le lobe s'élargit (environ en $1/\\sin$ de l'angle à l'axe)",
+      "Elle ne dépend que de $N$, pas de $d$",
+      "Elle est la même que celle d'un seul élément"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "type": "multiple",
+     "explication": "Un réseau de longueur $Nd$ se comporte comme une ouverture uniforme de même longueur : $0{,}886\\lambda/(Nd)$ rad, soit $50{,}8°\\lambda/(Nd)$.\n$\\xi_{-3\\,\\text{dB}}=2{,}78/N$ correspond à $\\theta_m\\pm\\alpha_V/2$ : oublier le facteur 2 est le piège classique.\nEn dépointant, la longueur **projetée** du réseau, vue depuis la direction visée, diminue : le lobe s'élargit."
+    },
+    {
+     "id": "h8-c7",
+     "enonce": "Le graphe montre le facteur de réseau de 8 sources isotropes espacées de $\\lambda/2$, pour deux réglages (A) et (B). Quelle interprétation est correcte ?",
+     "image": "banques/hf/img/h8-c7.svg",
+     "notions": [
+      "Dépointage",
+      "Facteur de réseau"
+     ],
+     "page": 20,
+     "choix": [
+      "(A) : broadside ($\\Delta\\phi=0$, maximum à 90°) ; (B) : dépointé vers $\\theta_m=60°$ ($\\Delta\\phi=-90°$)",
+      "(A) : dépointé à 60° ; (B) : broadside",
+      "(B) présente des lobes de réseau aussi forts que le principal",
+      "Les deux réglages ont le même déphasage"
+     ],
+     "reponses": [
+      0
+     ],
+     "melanger": false,
+     "explication": "(A) a son maximum à 90° : broadside. (B) a son maximum à 60° : $\\Delta\\phi=-\\pi\\cos60°=-\\pi/2=-90°$.\nAvec $d=\\lambda/2$, la condition $d<\\lambda/(1+\\cos60°)=0{,}67\\lambda$ est respectée : pas de lobe de réseau. On voit aussi que (B) est un peu plus large que (A) (élargissement au dépointage)."
+    },
+    {
+     "id": "h8-c8",
+     "enonce": "Principe des images : une source placée devant un plan conducteur parfait (PEC) est remplacée par elle-même et son image symétrique. Quel est le signe de l'image ?",
+     "notions": [
+      "Principe des images"
+     ],
+     "page": 20,
+     "choix": [
+      "$-1$ pour un courant parallèle au plan, $+1$ pour un courant perpendiculaire au plan",
+      "$+1$ dans tous les cas",
+      "$-1$ dans tous les cas",
+      "$+1$ pour un courant parallèle, $-1$ pour un courant perpendiculaire"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Le plan impose un champ électrique **tangentiel nul**. Un courant parallèle au plan et son image opposée créent des champs tangentiels qui s'annulent sur le plan : image $-1$. Pour un courant perpendiculaire, c'est l'image de même sens qui annule le champ tangentiel : $+1$ (c'est pourquoi un monopole vertical sur un plan de masse équivaut à un dipôle).\nLe problème devient alors un réseau de **deux** sources."
+    },
+    {
+     "id": "h8-c9",
+     "enonce": "On réalise un réseau de **2** patchs, puis un réseau de **8** patchs (même espacement). Dans quel cas le diagramme de l'élément $F_0$ influence-t-il le plus le diagramme total ?",
+     "notions": [
+      "Facteur de réseau"
+     ],
+     "page": 22,
+     "choix": [
+      "Avec 2 éléments : $\\Psi$ est large, donc $F_0$ (lui aussi large) façonne fortement le produit",
+      "Avec 8 éléments, car il y a plus d'éléments",
+      "Jamais : seul le facteur de réseau compte",
+      "Dans les deux cas de la même façon"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$\\mathbf F=\\mathbf F_0\\Psi$ : si $\\Psi$ est très étroit (grand $N$), $F_0$ est presque constant sur le lobe et ne joue qu'un rôle de pondération. Si $\\Psi$ est large ($N$ petit), les deux facteurs ont des largeurs comparables. De même, en dépointant fortement, le lobe « glisse » sur les flancs de $F_0$ et le gain baisse : c'est un problème de co-conception élément/réseau."
+    }
+   ]
+  },
+  {
+   "id": "h8-exos",
+   "titre": "8.1 Exercices",
+   "questions": [
+    {
+     "id": "h8-e1",
+     "enonce": "On veut un faisceau de 8° à $-3$ dB (broadside) avec des sources isotropes espacées de $\\lambda/2$. En utilisant $\\sin\\dfrac{\\alpha_V}2\\simeq0{,}443\\dfrac{\\lambda}{Nd}$, combien faut-il d'éléments au minimum ?",
+     "notions": [
+      "Facteur de réseau"
+     ],
+     "page": 20,
+     "type": "numerique",
+     "reponse": 13,
+     "tolerance": 0,
+     "explication": "$N\\ge\\dfrac{0{,}443}{(d/\\lambda)\\sin(\\alpha_V/2)}=\\dfrac{0{,}443}{0{,}5\\times\\sin4°}=\\dfrac{0{,}443}{0{,}0349}=12{,}7$, donc **13** éléments (on arrondit au-dessus pour ne pas dépasser 8°).\nLongueur du réseau : $13\\times\\lambda/2=6{,}5\\lambda$."
+    },
+    {
+     "id": "h8-e2",
+     "enonce": "ULA broadside de 16 sources isotropes espacées de $\\lambda/2$. Quel est l'angle à $-3$ dB, $\\alpha_V\\simeq0{,}886\\lambda/(Nd)$, en degrés ?",
+     "notions": [
+      "Facteur de réseau"
+     ],
+     "page": 20,
+     "type": "numerique",
+     "reponse": 6.35,
+     "tolerance_rel": 0.02,
+     "unite": "°",
+     "explication": "$Nd=8\\lambda$ : $\\alpha_V\\simeq0{,}886/8=0{,}111$ rad $\\simeq6{,}35°$.\nDoubler $N$ (à $d$ fixe) divise l'angle par 2 et double la directivité (+3 dB)."
+    },
+    {
+     "id": "h8-e3",
+     "enonce": "ULA avec $d=\\lambda/2$. Quel déphasage $\\Delta\\phi$ entre voisins faut-il pour viser $\\theta_m=45°$ (angle mesuré depuis l'axe du réseau) ? Réponse en degrés (avec son signe).",
+     "image": "banques/hf/img/h8-e3.svg",
+     "notions": [
+      "Dépointage"
+     ],
+     "page": 20,
+     "type": "numerique",
+     "reponse": -127.3,
+     "tolerance": 1,
+     "unite": "°",
+     "explication": "$\\Delta\\phi=-kd\\cos\\theta_m=-\\pi\\cos45°=-2{,}22$ rad $=-127{,}3°$.\nChaque élément est donc retardé de 127,3° par rapport au précédent, pour compenser l'avance géométrique $kd\\cos\\theta$ dans la direction visée."
+    },
+    {
+     "id": "h8-e4",
+     "enonce": "On veut dépointer un ULA jusqu'à $\\theta_m=30°$ de son axe sans lobe de réseau. Quel espacement maximal $d/\\lambda$ peut-on utiliser ?",
+     "notions": [
+      "Lobes de réseau"
+     ],
+     "page": 20,
+     "type": "numerique",
+     "reponse": 0.536,
+     "tolerance": 0.005,
+     "unite": "λ",
+     "explication": "$d<\\dfrac{\\lambda}{1+|\\cos30°|}=\\dfrac{\\lambda}{1{,}866}=0{,}536\\lambda$.\nPlus on dépointe loin de la normale, plus l'espacement doit être serré ; pour couvrir jusqu'à l'axe ($\\theta_m=0$), il faudrait $d<\\lambda/2$."
+    },
+    {
+     "id": "h8-e5",
+     "enonce": "Le graphe montre le facteur de réseau de 8 sources isotropes en broadside avec un espacement $d=\\lambda$. Quelle est la bonne interprétation ?",
+     "image": "banques/hf/img/h8-e5.svg",
+     "notions": [
+      "Lobes de réseau"
+     ],
+     "page": 20,
+     "choix": [
+      "Des lobes de réseau aussi forts que le principal apparaissent à 0° et 180° : avec $d=\\lambda$, $\\xi$ balaie $[-2\\pi,2\\pi]$",
+      "Le réseau est parfaitement directif à 90°",
+      "Les lobes à 0° et 180° sont des lobes secondaires à $-13$ dB",
+      "C'est le diagramme d'un seul élément"
+     ],
+     "reponses": [
+      0
+     ],
+     "melanger": false,
+     "explication": "$\\xi=kd\\cos\\theta=2\\pi\\cos\\theta$ atteint $\\pm2\\pi$ en $\\theta=0$ et 180° : la périodicité ramène le maximum $|\\Psi|=N$, donc 0 dB.\nAvec 2 fois moins d'éléments qu'à $d=\\lambda/2$ pour la même largeur de lobe, l'économie semble intéressante, mais le réseau devient inutilisable en radar ou en télécoms (échos et interférences venant de directions parasites)."
+    },
+    {
+     "id": "h8-e6",
+     "enonce": "On veut un ULA **end-fire** (faisceau selon l'axe, $\\theta_m=0$). Quelles affirmations sont vraies ?",
+     "notions": [
+      "Dépointage",
+      "Lobes de réseau"
+     ],
+     "page": 20,
+     "choix": [
+      "Il faut $\\Delta\\phi=-kd$",
+      "Avec $d=\\lambda/2$, un lobe arrière aussi fort que le principal apparaît en $\\theta=180°$",
+      "On utilise plutôt $d=\\lambda/4$, soit $\\Delta\\phi=-90°$",
+      "$d=\\lambda$ convient",
+      "Aucun déphasage n'est nécessaire"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "type": "multiple",
+     "explication": "$\\xi=kd(\\cos\\theta-1)\\in[-2kd,0]$. Avec $d=\\lambda/2$, $\\xi$ atteint $-2\\pi$ en $\\theta=180°$ : lobe de réseau arrière. Il faut $2kd<2\\pi$, soit $d<\\lambda/2$ ; avec $d=\\lambda/4$ : $\\Delta\\phi=-\\pi/2$.\nLe lobe end-fire est plus large qu'en broadside pour la même longueur (antennes Yagi, réseaux de fentes axiaux)."
+    },
+    {
+     "id": "h8-e7",
+     "enonce": "Un petit dipôle est placé parallèlement à un mur métallique, à la distance $h$ (schéma), à 5,8 GHz. Quelle valeur minimale de $h$ maximise le rayonnement perpendiculaire au mur ? Réponse en mm.",
+     "image": "banques/hf/img/h8-e7.svg",
+     "notions": [
+      "Principe des images"
+     ],
+     "page": 20,
+     "type": "numerique",
+     "reponse": 12.9,
+     "tolerance_rel": 0.02,
+     "unite": "mm",
+     "explication": "Dipôle + image de signe $-1$ à $2h$ : dans la direction $\\hat x$, $|F|\\propto|e^{jkh}-e^{-jkh}|=2|\\sin(2\\pi h/\\lambda)|$, maximal pour $h=\\lambda/4$.\n$\\lambda=3\\cdot10^8/5{,}8\\cdot10^9=51{,}7$ mm, donc $h=12{,}9$ mm.\nInterprétation : l'aller-retour vers le mur ($2h=\\lambda/2$) et le signe $-1$ de la réflexion se compensent ($\\pi+\\pi$) : l'onde réfléchie repart en phase avec l'onde directe. C'est le principe du réflecteur plan des antennes panneaux."
+    },
+    {
+     "id": "h8-e8",
+     "enonce": "Même dispositif (dipôle parallèle à un mur métallique), mais avec $h=\\lambda/2$. Qu'observe-t-on ?",
+     "image": "banques/hf/img/h8-e8.svg",
+     "notions": [
+      "Principe des images"
+     ],
+     "page": 20,
+     "choix": [
+      "Un zéro de rayonnement perpendiculairement au mur et des maxima de biais",
+      "Un maximum perpendiculaire au mur, deux fois plus fort qu'avec $h=\\lambda/4$",
+      "Aucun rayonnement dans aucune direction",
+      "Le même diagramme qu'avec $h=\\lambda/4$"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$|F(\\hat x)|\\propto|\\sin(2\\pi h/\\lambda)|=|\\sin\\pi|=0$ : l'onde réfléchie revient en opposition de phase. Dans les directions obliques, la différence de marche $2h\\cos\\phi$ change et des maxima apparaissent de biais. Plus $h$ augmente, plus le diagramme se découpe en lobes (réseau à deux éléments espacés de $2h$)."
+    },
+    {
+     "id": "h8-e9",
+     "enonce": "ULA broadside de 8 sources isotropes, $d=\\lambda/2$. Où se trouve le premier zéro du diagramme, mesuré depuis l'axe du réseau ($\\xi=kd\\cos\\theta=2\\pi/N$) ? Réponse en degrés.",
+     "notions": [
+      "Facteur de réseau"
+     ],
+     "page": 20,
+     "type": "numerique",
+     "reponse": 75.5,
+     "tolerance_rel": 0.01,
+     "unite": "°",
+     "explication": "$\\pi\\cos\\theta=2\\pi/8\\Rightarrow\\cos\\theta=0{,}25\\Rightarrow\\theta=75{,}5°$, soit 14,5° de part et d'autre de la normale.\nLa largeur entre premiers zéros (29°) vaut environ $2\\lambda/(Nd)$ rad, à comparer à la largeur à $-3$ dB $0{,}886\\lambda/(Nd)\\approx12{,}7°$."
+    },
+    {
+     "id": "h8-e10",
+     "enonce": "Quatre éléments identiques alimentés en phase, chacun avec la même puissance $P$. Dans la direction broadside, comparé à un seul élément alimenté par $P$, quelles affirmations sont vraies ?",
+     "notions": [
+      "Facteur de réseau"
+     ],
+     "page": 20,
+     "choix": [
+      "Le champ est multiplié par 4",
+      "L'intensité rayonnée $U$ est multipliée par 16",
+      "La puissance totale n'étant que $\\times4$, la directivité dans l'axe est multipliée par environ 4",
+      "L'intensité est multipliée par 4 seulement",
+      "Le gain du réseau est 16 fois celui d'un élément"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "type": "multiple",
+     "explication": "En broadside, $|\\Psi|=N=4$ : champ $\\times4$, intensité $\\propto|E|^2$, donc $\\times16$. Mais on injecte $4P$ : le gain (rapport intensité/puissance) n'augmente que d'un facteur $16/4=4$ (+6 dB), si l'espacement est d'environ $\\lambda/2$ (couplage négligé). Le reste de l'espace reçoit moins : la puissance est redistribuée, pas créée."
+    }
+   ]
+  }
+ ]
+}

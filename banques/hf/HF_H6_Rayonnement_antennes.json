@@ -1,0 +1,487 @@
+{
+ "format": "qcm-v1",
+ "matiere": "Ingénierie hyperfréquences",
+ "titre": "H6 — Rayonnement et antennes",
+ "fiche": "banques/hf/Fiches_HF.pdf",
+ "chapitres": [
+  {
+   "id": "h6-cours",
+   "titre": "6.0 Questions de cours",
+   "questions": [
+    {
+     "id": "h6-c1",
+     "enonce": "Une antenne de plus grande dimension $W$ rayonne à la longueur d'onde $\\lambda$. Quelles affirmations sur le **champ lointain** sont vraies ?",
+     "notions": [
+      "Champ lointain"
+     ],
+     "page": 14,
+     "choix": [
+      "On y est pour $r>R_{FF}=2W^2/\\lambda$",
+      "Le champ s'écrit $g(r)\\mathbf F(\\hat{\\mathbf r})$ avec $g(r)=\\dfrac{e^{-jk_0r}}{4\\pi r}$ : onde sphérique multipliée par un diagramme",
+      "L'onde y est localement plane : $\\mathbf E$ et $\\mathbf H$ sont transverses et reliés par $\\zeta_0$",
+      "$R_{FF}$ diminue quand l'antenne grandit",
+      "Le champ y décroît en $1/r^2$"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "type": "multiple",
+     "explication": "Loin de la source, les différences de trajet entre les points de l'antenne et l'observateur ne dépendent plus que de la direction : le champ se factorise en une onde sphérique $g(r)$ (décroissance en $1/r$, puissance en $1/r^2$) et un diagramme $\\mathbf F(\\hat{\\mathbf r})$.\nCritère : l'erreur de phase due à la courbure ($\\approx W^2/8r$ en longueur) doit rester sous $\\lambda/16$, d'où $r>2W^2/\\lambda$. Une grande antenne a un champ lointain **lointain** : 1,2 m à 10 GHz donne déjà 96 m (mesures en chambre compacte)."
+    },
+    {
+     "id": "h6-c2",
+     "enonce": "Quel lien y a-t-il entre la distribution de courant (ou de champ sur une ouverture) et le diagramme de rayonnement $\\mathbf F$ ?",
+     "notions": [
+      "Diagramme de rayonnement"
+     ],
+     "page": 14,
+     "choix": [
+      "$\\mathbf F$ est la transformée de Fourier de la distribution : une source de taille $W$ donne un lobe de largeur $\\approx\\lambda/W$",
+      "$\\mathbf F$ est égal à la distribution de courant",
+      "$\\mathbf F$ ne dépend que de la puissance émise",
+      "Plus la source est grande, plus le lobe est large"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Dans la direction $\\hat{\\mathbf r}$, chaque élément de courant contribue avec la phase $e^{+jk_0\\mathbf r'\\cdot\\hat{\\mathbf r}}$ : la somme est une transformée de Fourier spatiale, évaluée en $k_0\\sin\\vartheta$ (ou $k_0\\cos\\vartheta$ selon l'axe).\nComme en optique (diffraction par une fente) ou en traitement du signal (fenêtre et spectre), « large dans un domaine $\\Leftrightarrow$ étroit dans l'autre » : une antenne directive doit être **grande devant $\\lambda$**."
+    },
+    {
+     "id": "h6-c3",
+     "enonce": "Directivité $D$, gain $G$ et rendement $\\eta$ d'une antenne d'impédance $Z_a=R_{rad}+R_{loss}+jX_a$. Quelles relations sont vraies ?",
+     "notions": [
+      "Directivité et gain"
+     ],
+     "page": 14,
+     "choix": [
+      "$D(\\hat{\\mathbf r})=\\dfrac{4\\pi r^2U}{P_{rad}}$ et $G(\\hat{\\mathbf r})=\\dfrac{4\\pi r^2U}{P_{in}}$",
+      "$\\eta=\\dfrac{G}{D}=\\dfrac{R_{rad}}{R_{rad}+R_{loss}}$",
+      "Un gain faible peut venir d'une faible directivité ou de pertes",
+      "$G>D$ pour une antenne passive",
+      "$D$ dépend des pertes ohmiques de l'antenne"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "type": "multiple",
+     "explication": "$D$ compare l'intensité $U$ à celle d'une source isotrope qui rayonnerait la **même puissance rayonnée** ; $G$ la compare à la **puissance acceptée** à l'entrée. Comme $P_{rad}=\\eta P_{in}\\le P_{in}$, $G=\\eta D\\le D$.\nDans le modèle circuit, la puissance se partage entre $R_{rad}$ (rayonnée) et $R_{loss}$ (chaleur) : $\\eta=R_{rad}/(R_{rad}+R_{loss})$. $D$ est une propriété purement géométrique du diagramme, indépendante des pertes."
+    },
+    {
+     "id": "h6-c4",
+     "enonce": "Diagramme d'un **dipôle élémentaire** ($\\ell\\ll\\lambda$) orienté selon $z$ (schéma). Quelle est sa forme ?",
+     "image": "banques/hf/img/h6-c4.svg",
+     "notions": [
+      "Dipôle élémentaire",
+      "Diagramme de rayonnement"
+     ],
+     "page": 14,
+     "choix": [
+      "Un tore : $|\\mathbf E|\\propto\\sin\\vartheta$, maximal dans le plan perpendiculaire au dipôle, nul sur son axe",
+      "Une sphère : rayonnement identique dans toutes les directions",
+      "Un lobe unique dirigé selon l'axe $z$",
+      "Maximal sur l'axe, nul dans le plan perpendiculaire"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$\\mathbf E=j\\omega\\mu I\\ell\\dfrac{e^{-jkr}}{4\\pi r}\\sin\\vartheta\\,\\hat{\\boldsymbol\\vartheta}$ : seule la composante du courant **perpendiculaire** à la direction d'observation rayonne (projecteur $\\mathbb I-\\hat{\\mathbf r}\\hat{\\mathbf r}$). Sur l'axe, le courant est vu « de face » et ne rayonne pas.\nAucune antenne réelle n'est isotrope ; le dipôle élémentaire a une directivité de 1,5 (1,76 dBi)."
+    },
+    {
+     "id": "h6-c5",
+     "enonce": "On remplace une distribution **uniforme** sur une ouverture par une distribution **effilée** (cosinus, triangle…) vers les bords. Quelles conséquences ?",
+     "notions": [
+      "Ouverture",
+      "Lobes secondaires"
+     ],
+     "page": 14,
+     "choix": [
+      "Les lobes secondaires baissent",
+      "Le lobe principal s'élargit",
+      "L'efficacité d'ouverture diminue, donc la directivité maximale aussi",
+      "Le lobe principal se rétrécit",
+      "La directivité maximale augmente"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "type": "multiple",
+     "explication": "C'est le compromis du fenêtrage en traitement du signal : couper brutalement (uniforme) crée des rebonds de sinus cardinal à $-13{,}3$ dB ; adoucir les bords les réduit ($-23$ dB pour le cosinus, $-31{,}7$ dB pour le cosinus carré) mais utilise moins bien la surface : lobe plus large ($50{,}8°\\to68{,}8°\\cdot\\lambda/a$) et efficacité $\\eta_a<1$ (0,81 pour le cosinus).\nÀ surface donnée, la distribution uniforme donne la directivité **maximale**."
+    },
+    {
+     "id": "h6-c6",
+     "enonce": "Le graphe compare les diagrammes de deux ouvertures de même largeur $W$ : (1) et (2). Lequel correspond à une distribution uniforme ?",
+     "image": "banques/hf/img/h6-c6.svg",
+     "notions": [
+      "Ouverture",
+      "Lobes secondaires"
+     ],
+     "page": 14,
+     "choix": [
+      "(1) : lobes secondaires à $-13{,}3$ dB et lobe principal le plus étroit",
+      "(2) : lobes secondaires plus bas, donc distribution uniforme",
+      "Les deux sont uniformes, seule la fréquence change",
+      "Aucun : une distribution uniforme n'a pas de lobes secondaires"
+     ],
+     "reponses": [
+      0
+     ],
+     "melanger": false,
+     "explication": "La transformée de Fourier d'une porte est un sinus cardinal : premier lobe secondaire à $-13{,}3$ dB, premiers zéros en $u=\\pm1$, lobe à $-3$ dB de largeur $0{,}886\\lambda/W$.\n(2) est le cosinus du mode TE$_{10}$ : lobes secondaires à $-23$ dB, premiers zéros en $u=\\pm1{,}5$, lobe plus large. Les lobes secondaires existent dès que la distribution est tronquée."
+    },
+    {
+     "id": "h6-c7",
+     "enonce": "Directivité maximale d'une ouverture de surface physique $A$ et d'efficacité $\\eta_a$. Quelles affirmations sont vraies ?",
+     "notions": [
+      "Aire effective",
+      "Directivité et gain"
+     ],
+     "page": 14,
+     "choix": [
+      "$D_{max}\\simeq\\dfrac{4\\pi A_e}{\\lambda^2}$ avec $A_e=\\eta_aA$",
+      "À taille fixe, $D_{max}$ est proportionnelle à $f^2$ (+6 dB quand $f$ double)",
+      "L'aire effective relie aussi la puissance reçue à la densité de puissance incidente : $P_o=A_eU_{inc}$",
+      "$D_{max}$ ne dépend pas de la fréquence",
+      "$A_e$ est toujours égale à la surface physique"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "type": "multiple",
+     "explication": "$D_{max}=4\\pi A_e/\\lambda^2$ : la directivité compte le nombre de « cellules » $\\lambda^2/4\\pi$ contenues dans l'aire effective. Doubler $f$ divise $\\lambda^2$ par 4 : $\\times4$, soit +6 dB.\nPar réciprocité, la même $A_e$ sert en réception. $A_e<A$ dès que l'éclairement n'est pas uniforme ($\\eta_a$ de 0,5 à 0,8 pour une parabole)."
+    },
+    {
+     "id": "h6-c8",
+     "enonce": "Ouverture rectangulaire $a\\times b$ alimentée par le mode TE$_{10}$ ($E$ en cosinus selon $x$, uniforme selon $y$). Quelle dimension pilote quelle coupe du diagramme ?",
+     "notions": [
+      "Ouverture"
+     ],
+     "page": 14,
+     "choix": [
+      "La coupe $\\varphi=0$ (plan $xz$) dépend de la distribution selon $x$ (dimension $a$, cosinus) ; la coupe $\\varphi=90°$ de la distribution selon $y$ (dimension $b$, uniforme)",
+      "Les deux coupes dépendent uniquement de la surface $ab$",
+      "La coupe $\\varphi=0$ dépend de $b$",
+      "Les deux coupes ont toujours la même largeur"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Pour une distribution séparable, $\\mathbf F\\propto\\tilde E_x(k_x)\\tilde E_y(k_y)$ avec $k_x=k_0\\sin\\vartheta\\cos\\varphi$ et $k_y=k_0\\sin\\vartheta\\sin\\varphi$. Dans le plan $\\varphi=0$, $k_y=0$ : seul $\\tilde E_x$ varie.\nDans le tableau des distributions, $a$ désigne donc la **dimension dans la coupe** considérée. Pour obtenir le même angle dans les deux plans, il faut $68{,}8\\lambda/a=50{,}8\\lambda/b$, d'où une ouverture plus large selon $x$."
+    },
+    {
+     "id": "h6-c9",
+     "enonce": "Que dit le **théorème d'équivalence** utilisé pour calculer le rayonnement d'une ouverture dans un plan métallique ?",
+     "notions": [
+      "Ouverture"
+     ],
+     "page": 14,
+     "choix": [
+      "On peut remplacer la source par un courant magnétique $\\mathbf M_s=2\\,\\mathbf E\\times\\hat n$ sur l'ouverture : il suffit de connaître le champ électrique tangentiel",
+      "Il faut connaître le courant dans toute l'antenne",
+      "Une ouverture ne rayonne pas",
+      "Le champ rayonné est égal au champ sur l'ouverture"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "Le champ extérieur est entièrement déterminé par les champs tangentiels sur une surface fermée. En fermant cette surface par un conducteur parfait (le plan métallique), seul $\\mathbf M_s=\\mathbf E\\times\\hat n$ subsiste, et son image dans le plan double sa contribution.\nOn calcule alors le rayonnement comme pour une antenne filaire, par transformée de Fourier de $E_t$ sur l'ouverture (cornet, guide ouvert, fente, réflecteur)."
+    },
+    {
+     "id": "h6-c10",
+     "enonce": "Antenne à onde progressive (guide à fentes, schéma) : $I\\propto e^{-j\\beta z}$, avec $p=\\beta/k_0$. Quelles affirmations sont vraies ?",
+     "image": "banques/hf/img/h6-c10.svg",
+     "notions": [
+      "Onde de fuite"
+     ],
+     "page": 14,
+     "choix": [
+      "Le diagramme est maximal pour $\\cos\\vartheta=p$",
+      "Il faut $p<1$ (onde rapide) pour rayonner un faisceau",
+      "En changeant la fréquence, on change $p$ et donc la direction du faisceau (balayage en fréquence)",
+      "Une ligne TEM ($p=1$) rayonne un faisceau perpendiculaire à l'antenne",
+      "La direction du faisceau est indépendante de la fréquence"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "type": "multiple",
+     "explication": "$\\mathbf F\\propto\\mathrm{sinc}\\big(\\pi\\frac{\\ell}{\\lambda}(\\cos\\vartheta-p)\\big)$ : maximum quand la phase de l'onde guidée compense le retard géométrique, $\\cos\\vartheta=p$. Il faut $p<1$ pour avoir une solution réelle : onde **rapide**, comme un mode TE/TM de guide.\nDans un guide, $p=\\sqrt{1-(f_c/f)^2}$ dépend de $f$ : le faisceau balaye avec la fréquence (antenne à onde de fuite). Une ligne TEM ($p=1$) viserait $\\vartheta=0$, et rayonne très peu (facteur $h/\\lambda$)."
+    },
+    {
+     "id": "h6-c11",
+     "enonce": "Pourquoi la directivité d'un cornet **trop court** (schéma) chute-t-elle, à ouverture $W$ égale ?",
+     "image": "banques/hf/img/h6-c11.svg",
+     "notions": [
+      "Cornet"
+     ],
+     "page": 14,
+     "choix": [
+      "Le front d'onde est sphérique : le bord de l'ouverture est en retard de $\\delta\\simeq W^2/(8R)$, les contributions ne sont plus en phase (erreur de phase)",
+      "Parce que le mode TE$_{10}$ ne peut plus se propager",
+      "Parce que la surface de l'ouverture diminue",
+      "Parce que le cornet devient résonant"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "L'onde part du sommet du cornet : sur l'ouverture, la phase varie quadratiquement, avec un retard au bord $\\delta\\simeq W^2/8R$ (géométrie de la flèche d'un arc). Si $2\\pi\\delta/\\lambda$ dépasse quelques dizaines de degrés, des contributions s'opposent : le lobe s'élargit et se creuse.\nRemèdes : cornet long, lentille de correction de phase, ou réflecteur parabolique pour les grands gains (au-delà de 30 dB)."
+    },
+    {
+     "id": "h6-c12",
+     "enonce": "Résistance de rayonnement d'une antenne filaire courte de longueur $h$ : $R_{rad}\\propto(h/\\lambda)^2$. Quelle conclusion est correcte ?",
+     "notions": [
+      "Directivité et gain",
+      "Résistance de rayonnement"
+     ],
+     "page": 14,
+     "choix": [
+      "Une antenne très courte a une $R_{rad}$ très faible, difficile à adapter et facilement dominée par les pertes : on vise $R_{rad}$ proche de $Z_c$",
+      "Il faut chercher $R_{rad}\\to\\infty$ pour rayonner le plus possible",
+      "$R_{rad}$ est une vraie résistance qui chauffe l'antenne",
+      "$R_{rad}$ ne dépend pas de la fréquence"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$R_{rad}$ modélise la puissance **rayonnée** (pas de la chaleur). Diviser $h$ par 2 divise $R_{rad}$ par 4 : une antenne de téléphone très petite devant $\\lambda$ a quelques ohms, face à une ligne de 50 Ω (forte réflexion) et à $R_{loss}$ comparable (mauvais rendement).\nCe qu'on veut, c'est $R_{rad}\\approx Z_c$ et $X_a\\approx0$ (résonance) : c'est pourquoi le dipôle demi-onde ($\\approx73\\ \\Omega$) est si répandu."
+    },
+    {
+     "id": "h6-c13",
+     "enonce": "Associer chaque méthode numérique à ses caractéristiques.",
+     "notions": [
+      "Méthodes numériques"
+     ],
+     "page": 16,
+     "choix": [
+      "MoM : formulation intégrale, maillage des surfaces seules, matrice pleine ; FDTD : différences finies dans le temps sur tout le volume, large bande ; FEM : tétraèdres, géométries et matériaux complexes",
+      "MoM : maillage de tout le volume ; FDTD : surfaces seules ; FEM : formulation intégrale",
+      "Les trois méthodes maillent uniquement les surfaces",
+      "FDTD : matrice pleine en $\\mathcal O(N^3)$ ; MoM : aucune matrice"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "- **MoM** (méthode des moments) : fonction de Green, inconnues = courants sur les surfaces ; peu d'inconnues, idéal pour les structures ouvertes rayonnantes en milieu homogène, mais matrice pleine (coût $\\mathcal O(N^3)$).\n- **FDTD** : cellules de Yee, schéma saute-mouton en temps ; tout le volume (donc beaucoup de mémoire et des conditions absorbantes), mais pas de matrice, milieux hétérogènes et réponse large bande en une simulation.\n- **FEM** : formulation variationnelle, maillage volumique adaptatif en tétraèdres, très bon pour les géométries complexes.\nRègle commune : maille $<\\lambda/10$."
+    }
+   ]
+  },
+  {
+   "id": "h6-exos",
+   "titre": "6.1 Exercices",
+   "questions": [
+    {
+     "id": "h6-e1",
+     "enonce": "Une parabole de diamètre $W=1{,}2$ m fonctionne à 10 GHz. À partir de quelle distance est-on en champ lointain ($R_{FF}=2W^2/\\lambda$) ? Réponse en m.",
+     "notions": [
+      "Champ lointain"
+     ],
+     "page": 14,
+     "type": "numerique",
+     "reponse": 96,
+     "tolerance_rel": 0.01,
+     "unite": "m",
+     "explication": "$\\lambda=3$ cm : $R_{FF}=\\dfrac{2\\times1{,}44}{0{,}03}=96$ m.\nMesurer le diagramme d'une telle antenne demande donc une grande base de mesure, une chambre compacte (réflecteur qui crée une onde plane) ou une mesure en champ proche suivie d'une transformation."
+    },
+    {
+     "id": "h6-e2",
+     "enonce": "Un dipôle a $R_{rad}=73\\ \\Omega$ et $R_{loss}=7\\ \\Omega$. Quel est son rendement de rayonnement $\\eta$, en % ?",
+     "notions": [
+      "Directivité et gain"
+     ],
+     "page": 14,
+     "type": "numerique",
+     "reponse": 91.25,
+     "tolerance": 0.5,
+     "unite": "%",
+     "explication": "$\\eta=\\dfrac{R_{rad}}{R_{rad}+R_{loss}}=\\dfrac{73}{80}=0{,}9125$, soit 91 %.\nAvec une directivité de 1,64 (2,15 dBi), le gain vaut $G=\\eta D=1{,}50$ (1,75 dBi). Les pertes coûtent 0,4 dB."
+    },
+    {
+     "id": "h6-e3",
+     "enonce": "Une ouverture à distribution **uniforme** mesure $W=0{,}9$ m dans une coupe, à 10 GHz. Quel est l'angle à $-3$ dB dans cette coupe (HPBW $=50{,}8°\\,\\lambda/W$) ? Réponse en degrés.",
+     "notions": [
+      "Ouverture"
+     ],
+     "page": 14,
+     "type": "numerique",
+     "reponse": 1.69,
+     "tolerance_rel": 0.02,
+     "unite": "°",
+     "explication": "$\\lambda=0{,}03$ m, $W=30\\lambda$ : HPBW $=50{,}8°/30\\simeq1{,}69°$.\n($50{,}8°=0{,}886$ rad : c'est la largeur du sinus cardinal à mi-puissance.) À 4 km, ce faisceau couvre environ 118 m."
+    },
+    {
+     "id": "h6-e4",
+     "enonce": "Un cornet alimenté par le TE$_{10}$ a une ouverture de $a=15$ cm dans le plan H (distribution en cosinus, HPBW $=68{,}8°\\,\\lambda/a$), à 10 GHz. Quel est l'angle à $-3$ dB dans ce plan ?",
+     "notions": [
+      "Ouverture"
+     ],
+     "page": 14,
+     "type": "numerique",
+     "reponse": 13.76,
+     "tolerance_rel": 0.02,
+     "unite": "°",
+     "explication": "$\\lambda=3$ cm : HPBW $=68{,}8°\\times3/15\\simeq13{,}8°$.\nAvec une distribution uniforme de même largeur on aurait $10{,}2°$ : le cosinus élargit le lobe mais baisse les lobes secondaires à $-23$ dB."
+    },
+    {
+     "id": "h6-e5",
+     "enonce": "Une ouverture carrée uniforme ($\\eta_a=1$) de $15\\times15$ cm rayonne à 12 GHz. Quelle est sa directivité maximale, en dBi ?",
+     "notions": [
+      "Aire effective",
+      "Directivité et gain"
+     ],
+     "page": 14,
+     "type": "numerique",
+     "reponse": 26.6,
+     "tolerance": 0.2,
+     "unite": "dBi",
+     "explication": "$\\lambda=2{,}5$ cm, $A_e=0{,}0225$ m² :\n$$D_{max}=\\frac{4\\pi A_e}{\\lambda^2}=\\frac{4\\pi\\times0{,}0225}{6{,}25\\cdot10^{-4}}\\simeq452\\ \\Rightarrow\\ 10\\log_{10}452\\simeq26{,}6\\ \\text{dBi}.$$"
+    },
+    {
+     "id": "h6-e6",
+     "enonce": "Une parabole de 60 cm de diamètre, d'efficacité d'ouverture $\\eta_a=0{,}6$, fonctionne à 12 GHz (réception satellite). Quel est son gain, en dBi (antenne sans pertes) ?",
+     "notions": [
+      "Aire effective",
+      "Directivité et gain"
+     ],
+     "page": 14,
+     "type": "numerique",
+     "reponse": 35.3,
+     "tolerance": 0.2,
+     "unite": "dBi",
+     "explication": "$A=\\pi(0{,}3)^2=0{,}283$ m², $A_e=0{,}6A=0{,}170$ m², $\\lambda=2{,}5$ cm :\n$$G=\\frac{4\\pi A_e}{\\lambda^2}=\\frac{4\\pi\\times0{,}170}{6{,}25\\cdot10^{-4}}\\simeq3410\\ \\Rightarrow\\ 35{,}3\\ \\text{dBi}.$$\nOrdre de grandeur typique d'une antenne de télévision par satellite."
+    },
+    {
+     "id": "h6-e7",
+     "enonce": "On utilise la même parabole à une fréquence **double** (en supposant l'éclairement inchangé). Que deviennent sa directivité et son angle à $-3$ dB ?",
+     "notions": [
+      "Aire effective"
+     ],
+     "page": 14,
+     "choix": [
+      "Directivité $\\times4$ (+6 dB), angle divisé par 2",
+      "Directivité $\\times2$ (+3 dB), angle divisé par 2",
+      "Directivité inchangée",
+      "Directivité $\\times4$, angle multiplié par 2"
+     ],
+     "reponses": [
+      0
+     ],
+     "explication": "$D=4\\pi A_e/\\lambda^2$ : $\\lambda$ divisée par 2, donc $D\\times4$. L'angle varie en $\\lambda/W$ : divisé par 2 dans chaque plan, et l'angle solide du faisceau par 4, cohérent avec $D\\approx4\\pi/\\Omega$.\nEn pratique, la précision de surface du réflecteur ($\\approx\\lambda/16$) et l'illuminateur limitent la montée en fréquence."
+    },
+    {
+     "id": "h6-e8",
+     "enonce": "Un émetteur de 100 W alimente une antenne de 20 dBi. Jusqu'à quelle distance (dans l'axe) le champ efficace dépasse-t-il 20 V/m ? ($|E|^2=\\zeta_0U$, $U=\\dfrac{GP}{4\\pi R^2}$, $\\zeta_0=377\\ \\Omega$.) Réponse en m.",
+     "notions": [
+      "Directivité et gain"
+     ],
+     "page": 14,
+     "type": "numerique",
+     "reponse": 27.4,
+     "tolerance_rel": 0.02,
+     "unite": "m",
+     "explication": "$|E|^2=\\zeta_0\\frac{GP}{4\\pi R^2}\\Rightarrow R=\\frac1{E}\\sqrt{\\frac{\\zeta_0GP}{4\\pi}}=\\frac{1}{20}\\sqrt{\\frac{377\\times100\\times100}{4\\pi}}=\\frac{548}{20}\\simeq27{,}4$ m.\nC'est le type de calcul de périmètre de sécurité autour d'une antenne. Gain et puissance jouent le même rôle dans l'axe, mais un gain plus fort concentre le champ dans un faisceau plus étroit."
+    },
+    {
+     "id": "h6-e9",
+     "enonce": "Une antenne filaire à courant uniforme mesure 0,5 m à 3 GHz. On veut des lobes secondaires plus bas grâce à une distribution en **cosinus carré** (HPBW $=83{,}2°\\lambda/\\ell$, au lieu de $50{,}8°\\lambda/\\ell$ en uniforme) **sans élargir** le lobe principal. Quelle longueur faut-il ? Réponse en m.",
+     "notions": [
+      "Lobes secondaires"
+     ],
+     "page": 14,
+     "type": "numerique",
+     "reponse": 0.819,
+     "tolerance_rel": 0.02,
+     "unite": "m",
+     "explication": "Uniforme : HPBW $=50{,}8°\\times0{,}1/0{,}5=10{,}2°$. Pour garder cet angle avec le cosinus carré :\n$$83{,}2\\frac{\\lambda}{\\ell'}=50{,}8\\frac{\\lambda}{\\ell}\\Rightarrow\\ell'=0{,}5\\times\\frac{83{,}2}{50{,}8}\\simeq0{,}82\\ \\text{m}.$$\nOn gagne $31{,}7-13{,}3=18{,}4$ dB sur les lobes secondaires, au prix d'une antenne 64 % plus longue."
+    },
+    {
+     "id": "h6-e10",
+     "enonce": "On dimensionne un cornet TE$_{10}$ : $D_{max}=100$ à 10 GHz, même angle à $-3$ dB dans les deux plans ($\\eta_x=0{,}81$ en cosinus, $\\eta_y=1$ en uniforme ; $68{,}8\\lambda/W_x=50{,}8\\lambda/W_y$). Quelle est la dimension $W_y$, en mm ?",
+     "image": "banques/hf/img/h6-e10.svg",
+     "notions": [
+      "Cornet",
+      "Aire effective"
+     ],
+     "page": 14,
+     "type": "numerique",
+     "reponse": 80.8,
+     "tolerance_rel": 0.02,
+     "unite": "mm",
+     "explication": "1. $A_e=D\\lambda^2/4\\pi=100\\times9\\cdot10^{-4}/4\\pi=7{,}16\\cdot10^{-3}$ m².\n2. $A_e=(\\eta_xW_x)(\\eta_yW_y)\\Rightarrow W_xW_y=7{,}16\\cdot10^{-3}/0{,}81=8{,}84\\cdot10^{-3}$ m².\n3. Égalité des angles : $W_x/W_y=68{,}8/50{,}8=1{,}354$.\n4. $W_y=\\sqrt{8{,}84\\cdot10^{-3}/1{,}354}\\simeq80{,}8$ mm et $W_x\\simeq109$ mm.\nAngle : $50{,}8°\\times30/80{,}8\\simeq18{,}9°$ dans les deux plans."
+    },
+    {
+     "id": "h6-e11",
+     "enonce": "Un cornet de 10 cm d'ouverture n'a que $R=20$ cm entre le sommet et l'ouverture (schéma). À 10 GHz, quelle est l'erreur de phase au bord, $2\\pi\\delta/\\lambda$ avec $\\delta\\simeq W^2/(8R)$ ? Réponse en degrés.",
+     "image": "banques/hf/img/h6-e11.svg",
+     "notions": [
+      "Cornet"
+     ],
+     "page": 14,
+     "type": "numerique",
+     "reponse": 75,
+     "tolerance_rel": 0.02,
+     "unite": "°",
+     "explication": "$\\delta=\\dfrac{0{,}1^2}{8\\times0{,}2}=6{,}25$ mm. En phase : $360°\\times6{,}25/30=75°$.\nC'est beaucoup trop (on vise moins de 45° environ) : les bords rayonnent presque en quadrature avec le centre, la directivité s'effondre. Il faudrait allonger le cornet (au moins deux fois) ou ajouter une lentille."
+    },
+    {
+     "id": "h6-e12",
+     "enonce": "Un guide à fentes est utilisé comme antenne à onde de fuite, sur son mode fondamental, à $f=1{,}25f_c$ ($p=\\beta/k_0=\\sqrt{1-(f_c/f)^2}$). Dans quelle direction $\\vartheta$ (mesurée depuis l'axe du guide) pointe le faisceau ? Réponse en degrés.",
+     "image": "banques/hf/img/h6-e12.svg",
+     "notions": [
+      "Onde de fuite"
+     ],
+     "page": 14,
+     "type": "numerique",
+     "reponse": 53.1,
+     "tolerance_rel": 0.01,
+     "unite": "°",
+     "explication": "$p=\\sqrt{1-0{,}64}=0{,}6$, et le maximum vérifie $\\cos\\vartheta=p$ : $\\vartheta=\\arccos0{,}6\\simeq53{,}1°$.\nEn montant en fréquence, $p\\to1$ et le faisceau se rabat vers l'axe ; en descendant vers $f_c$, $p\\to0$ et le faisceau se redresse vers la normale (90°) : balayage par la fréquence."
+    },
+    {
+     "id": "h6-e13",
+     "enonce": "On divise par 2 la longueur d'une antenne filaire courte ($R_{rad}\\propto(h/\\lambda)^2$), les pertes ohmiques restant égales à $R_{loss}=2\\ \\Omega$. Avant : $R_{rad}=20\\ \\Omega$. Quelles affirmations sont vraies ?",
+     "notions": [
+      "Résistance de rayonnement",
+      "Directivité et gain"
+     ],
+     "page": 14,
+     "choix": [
+      "$R_{rad}$ passe à 5 Ω",
+      "Le rendement passe de 91 % à 71 %",
+      "L'adaptation à une ligne de 50 Ω devient plus difficile",
+      "$R_{rad}$ passe à 10 Ω",
+      "Le rendement ne change pas car les pertes sont les mêmes"
+     ],
+     "reponses": [
+      0,
+      1,
+      2
+     ],
+     "type": "multiple",
+     "explication": "$R_{rad}\\propto h^2$ : divisé par 4, soit 5 Ω. Rendement : $\\frac{20}{22}=91\\,\\%$ avant, $\\frac5{7}=71\\,\\%$ après.\nLa partie réelle de 5 Ω face à 50 Ω donne une forte réflexion, et la réactance (capacitive) d'un fil court augmente aussi : la bande passante d'adaptation se réduit. C'est la difficulté fondamentale des petites antennes."
+    },
+    {
+     "id": "h6-e14",
+     "enonce": "Simulation FDTD à 3 GHz dans l'air avec un maillage cubique $\\Delta x=\\Delta y=\\Delta z=\\lambda/10$. Quel est le pas de temps maximal (condition de Courant $\\Delta t\\le\\dfrac{1}{c\\sqrt{\\Delta x^{-2}+\\Delta y^{-2}+\\Delta z^{-2}}}$) ? Réponse en ps.",
+     "notions": [
+      "Méthodes numériques"
+     ],
+     "page": 16,
+     "type": "numerique",
+     "reponse": 19.2,
+     "tolerance_rel": 0.02,
+     "unite": "ps",
+     "explication": "$\\lambda=10$ cm, $\\Delta x=1$ cm. $\\sqrt{3/\\Delta x^2}=\\sqrt3/\\Delta x$, donc\n$$\\Delta t\\le\\frac{\\Delta x}{c\\sqrt3}=\\frac{0{,}01}{3\\cdot10^8\\times1{,}732}\\simeq19{,}2\\ \\text{ps}.$$\nLe schéma est explicite : si le pas de temps est trop grand, l'onde « saute » une cellule et le calcul diverge. Raffiner le maillage oblige donc aussi à réduire $\\Delta t$ : le coût croît très vite."
+    }
+   ]
+  }
+ ]
+}

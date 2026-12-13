@@ -238,8 +238,43 @@
      "fichier": "HF_H5_Guides_ondes.json",
      "chemin": "banques/hf/HF_H5_Guides_ondes.json",
      "titre": "H5 — Guides d'ondes",
+     "questions": 28,
+     "version": "c42f8bec24"
+    },
+    {
+     "fichier": "HF_H6_Rayonnement_antennes.json",
+     "chemin": "banques/hf/HF_H6_Rayonnement_antennes.json",
+     "titre": "H6 — Rayonnement et antennes",
+     "questions": 27,
+     "version": "4191ebb59c"
+    },
+    {
+     "fichier": "HF_H7_Friis_bilan_liaison.json",
+     "chemin": "banques/hf/HF_H7_Friis_bilan_liaison.json",
+     "titre": "H7 — Friis et bilan de liaison",
+     "questions": 19,
+     "version": "fe0d37274d"
+    },
+    {
+     "fichier": "HF_H8_Reseaux_antennes_images.json",
+     "chemin": "banques/hf/HF_H8_Reseaux_antennes_images.json",
+     "titre": "H8 — Réseaux d'antennes et principe des images",
+     "questions": 19,
+     "version": "a79b60b3ed"
+    },
+    {
+     "fichier": "HF_H9_Interfaces_milieux_GPR.json",
+     "chemin": "banques/hf/HF_H9_Interfaces_milieux_GPR.json",
+     "titre": "H9 — Ondes dans la matière, interfaces et radar de sol",
      "questions": 21,
-     "version": "12b3badbaa"
+     "version": "26d27d1fac"
+    },
+    {
+     "fichier": "HF_H10_Diffusion_SER_radar.json",
+     "chemin": "banques/hf/HF_H10_Diffusion_SER_radar.json",
+     "titre": "H10 — Diffusion, SER et radar",
+     "questions": 19,
+     "version": "e84aa8c9a3"
     }
    ],
    "ressources": [
@@ -248,6 +283,12 @@
     "banques/hf/img/h1-c3.svg",
     "banques/hf/img/h1-c7.svg",
     "banques/hf/img/h1-e10.svg",
+    "banques/hf/img/h10-c4.svg",
+    "banques/hf/img/h10-c5.svg",
+    "banques/hf/img/h10-c7.svg",
+    "banques/hf/img/h10-e2.svg",
+    "banques/hf/img/h10-e4.svg",
+    "banques/hf/img/h10-e6.svg",
     "banques/hf/img/h2-c10.svg",
     "banques/hf/img/h2-c12.svg",
     "banques/hf/img/h2-c3.svg",
@@ -275,7 +316,32 @@
     "banques/hf/img/h5-c7.svg",
     "banques/hf/img/h5-e11.svg",
     "banques/hf/img/h5-e6.svg",
-    "banques/hf/img/h5-e8.svg"
+    "banques/hf/img/h5-e8.svg",
+    "banques/hf/img/h5-r1.svg",
+    "banques/hf/img/h6-c10.svg",
+    "banques/hf/img/h6-c11.svg",
+    "banques/hf/img/h6-c4.svg",
+    "banques/hf/img/h6-c6.svg",
+    "banques/hf/img/h6-e10.svg",
+    "banques/hf/img/h6-e11.svg",
+    "banques/hf/img/h6-e12.svg",
+    "banques/hf/img/h7-c1.svg",
+    "banques/hf/img/h7-e2.svg",
+    "banques/hf/img/h7-e9.svg",
+    "banques/hf/img/h8-c2.svg",
+    "banques/hf/img/h8-c3.svg",
+    "banques/hf/img/h8-c7.svg",
+    "banques/hf/img/h8-e3.svg",
+    "banques/hf/img/h8-e5.svg",
+    "banques/hf/img/h8-e7.svg",
+    "banques/hf/img/h8-e8.svg",
+    "banques/hf/img/h9-c5.svg",
+    "banques/hf/img/h9-c6.svg",
+    "banques/hf/img/h9-c9.svg",
+    "banques/hf/img/h9-e10.svg",
+    "banques/hf/img/h9-e2.svg",
+    "banques/hf/img/h9-e6.svg",
+    "banques/hf/img/h9-e9.svg"
    ],
    "fiche": "banques/hf/Fiches_HF.pdf"
   },
