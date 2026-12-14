@@ -1335,7 +1335,7 @@ document.addEventListener("DOMContentLoaded", () => {
  * Fusion : progression → réponse la plus récente par question ; historique → union ;
  * signalements → le plus récent (suppressions mémorisées) ; réglages et session en cours → le plus récent.
  * Règles Firestore attendues : lecture/écriture d'un document qcm-sync/{code} si code.size() >= 16, pas de liste. */
-const SYNC_PROJET = ""; // identifiant du projet Firebase (vide : synchronisation pas encore configurée)
+const SYNC_PROJET = "qcm-sync"; // identifiant du projet Firebase (vide : synchronisation pas encore configurée)
 const SYNC_CLE_API = ""; // facultatif
 const CLE_SYNC = "qcm.sync.v1";
 const CLES_SYNCHRONISEES = new Set([CLE_SESSION, CLE_HISTO, CLE_PROGRES, CLE_SIGNAL, CLE_REGLAGES, CLE_MATIERES]);
