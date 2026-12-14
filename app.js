@@ -45,6 +45,7 @@ const lire = (cle, defaut) => {
 const ecrire = (cle, v) => {
   try { localStorage.setItem(cle, JSON.stringify(v)); }
   catch (e) { alert("Impossible d'enregistrer dans le navigateur : " + e.message); }
+  if (typeof syncModifie === "function") syncModifie(cle);
 };
 
 /* matieres = { [nom]: { nom, fiche?, qcms: [{ id, fichier, titre, importe, fiche?, chapitres: [{id, titre, fiche?, page?, questions}] }] } } */
@@ -789,7 +790,7 @@ function allerA(k) {
 /* --- signalements --- */
 function enregistrerSignal(q, texte) {
   const t = texte.trim();
-  if (!t) { delete signalements[q.cle]; }
+  if (!t) { delete signalements[q.cle]; syncSupprimeSignal(q.cle); }
   else signalements[q.cle] = {
     cle: q.cle, matiere: session.matiere, qcm: q.qcm, fichier: q.fichier || "", chapitre: q.chapitre,
     questionId: q.id, enonce: q.enonce, commentaire: t, date: Date.now(),
@@ -806,7 +807,7 @@ function afficherSignalements() {
     ul.append(el("li", {},
       el("div", { class: "sig-entete" },
         el("span", { class: "discret" }, `${s.matiere} · ${s.fichier || s.qcm} · ${s.questionId}`),
-        el("button", { class: "mini", onclick: () => { delete signalements[s.cle]; ecrire(CLE_SIGNAL, signalements); afficherSignalements(); } }, "Supprimer")),
+        el("button", { class: "mini", onclick: () => { delete signalements[s.cle]; syncSupprimeSignal(s.cle); ecrire(CLE_SIGNAL, signalements); afficherSignalements(); } }, "Supprimer")),
       el("div", { class: "sig-enonce" }, html(s.enonce)),
       el("div", { class: "sig-commentaire" }, "→ " + s.commentaire)));
   }
@@ -1244,8 +1245,8 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   $("btn-demarrer").addEventListener("click", demarrerDepuisConfig);
   $("btn-reprendre").addEventListener("click", afficherSession);
-  $("btn-abandonner").addEventListener("click", () => { session = null; localStorage.removeItem(CLE_SESSION); afficherAccueil(); });
-  $("btn-effacer-historique").addEventListener("click", () => { if (confirm("Effacer tout l'historique des sessions ? (la progression de révision est conservée)")) { historique = []; ecrire(CLE_HISTO, historique); afficherHistorique(); } });
+  $("btn-abandonner").addEventListener("click", () => { session = null; ecrire(CLE_SESSION, null); afficherAccueil(); });
+  $("btn-effacer-historique").addEventListener("click", () => { if (confirm("Effacer tout l'historique des sessions ? (la progression de révision est conservée)")) { historique = []; syncMeta.histoEfface = Date.now(); ecrire(CLE_HISTO, historique); afficherHistorique(); } });
   $("btn-exporter-sauvegarde").addEventListener("click", exporterSauvegarde);
 
   // signalements
@@ -1255,7 +1256,7 @@ document.addEventListener("DOMContentLoaded", () => {
     catch { telecharger(`qcm-signalements-${dateFichier()}.txt`, t); $("msg-signalements").textContent = "Copie impossible ici : la liste a été téléchargée."; }
   });
   $("btn-exporter-signalements").addEventListener("click", () => telecharger(`qcm-signalements-${dateFichier()}.json`, Object.values(signalements)));
-  $("btn-effacer-signalements").addEventListener("click", () => { if (confirm("Effacer tous les signalements ?")) { signalements = {}; ecrire(CLE_SIGNAL, signalements); afficherSignalements(); } });
+  $("btn-effacer-signalements").addEventListener("click", () => { if (confirm("Effacer tous les signalements ?")) { Object.keys(signalements).forEach(syncSupprimeSignal); signalements = {}; ecrire(CLE_SIGNAL, signalements); afficherSignalements(); } });
 
   // session
   $("btn-prec").addEventListener("click", () => allerA(session.courante - 1));
@@ -1322,4 +1323,279 @@ document.addEventListener("DOMContentLoaded", () => {
   // Une session d'examen dont le temps est écoulé pendant l'absence se termine à la reprise.
   if (session && !session.termine && session.finPrevue && Date.now() >= session.finPrevue) terminer(true, "temps");
   else afficherAccueil();
+  initSync();
 });
+
+/* ---------- synchronisation entre appareils ----------
+ * Tout reste enregistré dans le navigateur (l'application marche hors ligne) ; quand la synchronisation
+ * est activée, une copie de la progression, de l'historique, des signalements, des réglages, des QCM
+ * importés à la main et de la session en cours est gardée dans un document Firebase Firestore
+ * (qcm-sync/<code>). Chaque appareil qui connaît le code lit ce document, le fusionne avec ses données
+ * et renvoie le résultat : rien n'est perdu si les deux appareils ont travaillé hors ligne.
+ * Fusion : progression → réponse la plus récente par question ; historique → union ;
+ * signalements → le plus récent (suppressions mémorisées) ; réglages et session en cours → le plus récent.
+ * Règles Firestore attendues : lecture/écriture d'un document qcm-sync/{code} si code.size() >= 16, pas de liste. */
+const SYNC_PROJET = ""; // identifiant du projet Firebase (vide : synchronisation pas encore configurée)
+const SYNC_CLE_API = ""; // facultatif
+const CLE_SYNC = "qcm.sync.v1";
+const CLES_SYNCHRONISEES = new Set([CLE_SESSION, CLE_HISTO, CLE_PROGRES, CLE_SIGNAL, CLE_REGLAGES, CLE_MATIERES]);
+const SYNC_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+var syncMeta; // { code, sale, updateTime, derniere, histoEfface, signalSupprimes, reglagesMaj, sessionMaj }
+var syncEtat = { statut: "off", message: "" };
+let syncMinuteur = null, syncEnCours = null, syncRelancer = false;
+
+syncMeta = Object.assign({ code: "", sale: false, updateTime: "", derniere: 0, histoEfface: 0, signalSupprimes: {}, reglagesMaj: 0, sessionMaj: 0 }, lire(CLE_SYNC, {}));
+const ecrireMeta = () => { try { localStorage.setItem(CLE_SYNC, JSON.stringify(syncMeta)); } catch {} };
+const syncActive = () => !!(SYNC_PROJET && syncMeta.code);
+
+function syncModifie(cle) {
+  if (!syncMeta || !CLES_SYNCHRONISEES.has(cle)) return;
+  if (cle === CLE_SESSION) syncMeta.sessionMaj = Date.now();
+  if (cle === CLE_REGLAGES) syncMeta.reglagesMaj = Date.now();
+  syncMeta.sale = true; ecrireMeta();
+  if (syncActive()) { clearTimeout(syncMinuteur); syncMinuteur = setTimeout(() => synchroniser(), 1500); }
+}
+function syncSupprimeSignal(cle) { syncMeta.signalSupprimes[cle] = Date.now(); ecrireMeta(); }
+
+/* État local à envoyer. Les matières de la bibliothèque ne sont pas envoyées (chaque appareil les installe lui-même). */
+function etatLocal() {
+  const importes = {};
+  for (const [nom, m] of Object.entries(matieres)) {
+    const qs = m.qcms.filter((q) => !q.biblio);
+    if (qs.length) importes[nom] = { fiche: m.fiche, qcms: qs };
+  }
+  return {
+    v: 1, progression, historique, signalements, reglages, session, importes,
+    histoEfface: syncMeta.histoEfface, signalSupprimes: syncMeta.signalSupprimes,
+    reglagesMaj: syncMeta.reglagesMaj, sessionMaj: syncMeta.sessionMaj,
+  };
+}
+
+function fusionnerEtats(a, b) {
+  const r = { v: 1 };
+  r.progression = { ...a.progression };
+  for (const [k, p] of Object.entries(b.progression || {})) {
+    const q = r.progression[k];
+    if (!q || (p.last || 0) > (q.last || 0) || ((p.last || 0) === (q.last || 0) && (p.n || 0) > (q.n || 0))) r.progression[k] = p;
+  }
+  r.histoEfface = Math.max(a.histoEfface || 0, b.histoEfface || 0);
+  const vus = new Map();
+  for (const h of [...(a.historique || []), ...(b.historique || [])]) if (h.date > r.histoEfface && !vus.has(h.date)) vus.set(h.date, h);
+  r.historique = [...vus.values()].sort((x, y) => x.date - y.date);
+  r.signalSupprimes = { ...a.signalSupprimes };
+  for (const [k, d] of Object.entries(b.signalSupprimes || {})) r.signalSupprimes[k] = Math.max(d, r.signalSupprimes[k] || 0);
+  r.signalements = {};
+  for (const src of [a.signalements || {}, b.signalements || {}]) {
+    for (const [k, s] of Object.entries(src)) {
+      if ((r.signalSupprimes[k] || 0) >= s.date) continue;
+      if (!r.signalements[k] || s.date > r.signalements[k].date) r.signalements[k] = s;
+    }
+  }
+  // à égalité on garde b (le distant) : la fusion d'un état déjà synchronisé ne change alors rien
+  const plusRecent = (cle, maj) => (!(cle in b) ? a : (b[maj] || 0) >= (a[maj] || 0) ? b : a);
+  const rg = plusRecent("reglages", "reglagesMaj"); r.reglages = rg.reglages || a.reglages; r.reglagesMaj = rg.reglagesMaj || 0;
+  const ss = plusRecent("session", "sessionMaj"); r.session = ss.session ?? null; r.sessionMaj = ss.sessionMaj || 0;
+  r.importes = JSON.parse(JSON.stringify(a.importes || {}));
+  for (const [nom, m] of Object.entries(b.importes || {})) {
+    const c = (r.importes[nom] ||= { fiche: m.fiche, qcms: [] });
+    for (const q of m.qcms) if (!c.qcms.some((x) => x.id === q.id)) c.qcms.push(q);
+  }
+  for (const m of Object.values(r.importes)) m.qcms.sort((x, y) => String(x.id).localeCompare(String(y.id)));
+  return r;
+}
+
+/* JSON à clés triées, pour comparer deux états quel que soit l'ordre des clés. */
+function jsonStable(v) {
+  if (Array.isArray(v)) return "[" + v.map(jsonStable).join(",") + "]";
+  if (v && typeof v === "object") return "{" + Object.keys(v).filter((k) => v[k] !== undefined).sort().map((k) => JSON.stringify(k) + ":" + jsonStable(v[k])).join(",") + "}";
+  return JSON.stringify(v ?? null);
+}
+
+/* Applique l'état fusionné à l'application ; renvoie true si quelque chose a changé ici. */
+function appliquerEtat(r) {
+  const avant = jsonStable(etatLocal());
+  const ancienneSession = session;
+  progression = r.progression; historique = r.historique; signalements = r.signalements;
+  reglages = Object.assign(reglages, r.reglages || {}); session = r.session;
+  syncMeta.histoEfface = r.histoEfface; syncMeta.signalSupprimes = r.signalSupprimes;
+  syncMeta.reglagesMaj = r.reglagesMaj; syncMeta.sessionMaj = r.sessionMaj;
+  for (const [nom, m] of Object.entries(r.importes || {})) {
+    const c = (matieres[nom] ||= { nom, qcms: [] });
+    if (m.fiche && !c.fiche) c.fiche = m.fiche;
+    for (const q of m.qcms) if (!c.qcms.some((x) => x.id === q.id)) c.qcms.push(q);
+  }
+  const change = jsonStable(etatLocal()) !== avant;
+  if (!change) return false;
+  const brut = (cle, v) => { try { localStorage.setItem(cle, JSON.stringify(v)); } catch {} };
+  brut(CLE_PROGRES, progression); brut(CLE_HISTO, historique); brut(CLE_SIGNAL, signalements);
+  brut(CLE_REGLAGES, reglages); brut(CLE_SESSION, session); brut(CLE_MATIERES, matieres);
+  rafraichirApresSync(ancienneSession);
+  return true;
+}
+
+function rafraichirApresSync(ancienne) {
+  const vue = ["accueil", "session", "correction", "stats"].find((v) => !$("vue-" + v).hidden);
+  if (vue === "session") {
+    if (session && !session.termine && ancienne && session.debut === ancienne.debut) { demarrerChrono(); afficherQuestion(); }
+    else if (session && session.termine && ancienne && session.debut === ancienne.debut) afficherCorrection();
+    else afficherAccueil();
+  } else if (vue === "accueil") afficherAccueil();
+  else if (vue === "stats") afficherStats();
+}
+
+/* --- Firestore (API REST, sans bibliothèque) --- */
+function urlDoc(params = "") {
+  const base = `https://firestore.googleapis.com/v1/projects/${SYNC_PROJET}/databases/(default)/documents/qcm-sync/${syncMeta.code}`;
+  const q = [params, SYNC_CLE_API ? "key=" + SYNC_CLE_API : ""].filter(Boolean).join("&");
+  return q ? base + "?" + q : base;
+}
+async function lireDistant() {
+  const r = await fetch(urlDoc(), { cache: "no-store" });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(await messageErreur(r));
+  const d = await r.json();
+  return { etat: JSON.parse(d.fields?.donnees?.stringValue || "{}"), updateTime: d.updateTime };
+}
+async function ecrireDistant(etat, updateTime, keepalive) {
+  const corps = JSON.stringify({ fields: { donnees: { stringValue: JSON.stringify(etat) }, maj: { integerValue: String(Date.now()) } } });
+  if (corps.length > 1000000) throw new Error("données trop volumineuses (plus de 1 Mo)");
+  const cond = updateTime ? "currentDocument.updateTime=" + encodeURIComponent(updateTime) : "currentDocument.exists=false";
+  const r = await fetch(urlDoc(cond), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: corps, keepalive: keepalive && corps.length < 60000 });
+  if (r.status === 404 && updateTime) return null; // document disparu : on relit
+  if (r.status === 400 || r.status === 409 || r.status === 412) { const t = await r.text(); if (/FAILED_PRECONDITION|ALREADY_EXISTS|NOT_FOUND|precondition/i.test(t)) return null; throw new Error(t.slice(0, 200)); }
+  if (!r.ok) throw new Error(await messageErreur(r));
+  return (await r.json()).updateTime;
+}
+async function messageErreur(r) {
+  let t = ""; try { t = (await r.json()).error?.message || ""; } catch {}
+  if (r.status === 403) return "accès refusé par Firebase (règles de sécurité ?)" + (t ? " : " + t : "");
+  return `erreur ${r.status}${t ? " : " + t : ""}`;
+}
+
+/* Une passe : envoi direct si rien n'a changé à distance, sinon lecture + fusion + envoi. */
+function synchroniser(opts = {}) {
+  if (!syncActive()) return Promise.resolve();
+  if (syncEnCours) { syncRelancer = true; return syncEnCours; }
+  clearTimeout(syncMinuteur);
+  syncEnCours = (async () => {
+    if (!navigator.onLine) { majSyncEtat("horsligne"); return; }
+    majSyncEtat("encours");
+    try {
+      for (let essai = 0; essai < 4; essai++) {
+        if (syncMeta.sale && syncMeta.updateTime && !opts.lire) {
+          const t = await ecrireDistant(etatLocal(), syncMeta.updateTime, opts.keepalive);
+          if (t) { syncMeta.updateTime = t; syncMeta.sale = false; break; }
+        }
+        opts.lire = false;
+        const d = await lireDistant();
+        if (d && d.updateTime === syncMeta.updateTime && !syncMeta.sale) break;
+        const local = etatLocal();
+        const fusion = d ? fusionnerEtats(local, d.etat) : local;
+        appliquerEtat(fusion);
+        syncMeta.updateTime = d ? d.updateTime : "";
+        if (d && jsonStable(fusion) === jsonStable(fusionnerEtats(d.etat, {}))) { syncMeta.sale = false; break; }
+        const t = await ecrireDistant(etatLocal(), d ? d.updateTime : "", opts.keepalive);
+        if (t) { syncMeta.updateTime = t; syncMeta.sale = false; break; }
+        // quelqu'un a écrit entre-temps : on recommence
+      }
+      syncMeta.derniere = Date.now(); ecrireMeta();
+      majSyncEtat(syncMeta.sale ? "erreur" : "ok", syncMeta.sale ? "conflit répété, nouvel essai bientôt" : "");
+    } catch (e) {
+      ecrireMeta();
+      majSyncEtat(navigator.onLine ? "erreur" : "horsligne", e.message);
+    }
+  })().finally(() => {
+    syncEnCours = null;
+    if (syncRelancer) { syncRelancer = false; synchroniser(); }
+  });
+  return syncEnCours;
+}
+
+/* --- interface --- */
+function majSyncEtat(statut, message = "") {
+  syncEtat = { statut, message };
+  const ind = $("sync-indicateur");
+  if (ind) {
+    ind.hidden = !syncActive();
+    ind.dataset.etat = statut;
+    ind.textContent = { ok: "☁︎ ✓", encours: "☁︎ …", horsligne: "☁︎ ✕", erreur: "☁︎ !" }[statut] || "☁︎";
+    ind.title = { ok: "Synchronisé", encours: "Synchronisation…", horsligne: "Hors ligne : synchronisation au retour du réseau", erreur: "Erreur de synchronisation : " + message }[statut] || "";
+  }
+  afficherSync();
+}
+const formaterCode = (c) => c.match(/.{1,4}/g).join("-");
+const normaliserCode = (c) => String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/O/g, "0").replace(/I/g, "1");
+function nouveauCode() {
+  const t = crypto.getRandomValues(new Uint8Array(16));
+  return [...t].map((x) => SYNC_ALPHABET[x % 32]).join("");
+}
+
+function afficherSync() {
+  const zone = $("sync-zone");
+  if (!zone) return;
+  zone.innerHTML = "";
+  if (!SYNC_PROJET) { zone.append(el("p", { class: "discret" }, "La synchronisation n'est pas encore configurée.")); return; }
+  if (!syncMeta.code) {
+    const champ = el("input", { type: "text", id: "sync-code-saisi", placeholder: "XXXX-XXXX-XXXX-XXXX", autocomplete: "off", autocapitalize: "characters", spellcheck: "false" });
+    zone.append(
+      el("p", { class: "discret" }, "Ta progression et le QCM en cours se synchronisent tout seuls entre tes appareils (ordinateur, iPhone…). Tout continue de marcher hors ligne : la synchronisation se fait au retour du réseau."),
+      el("p", {}, el("strong", {}, "Premier appareil : ")),
+      el("div", { class: "boutons" }, el("button", { onclick: () => activerSync(nouveauCode(), true) }, "Créer mon code de synchronisation")),
+      el("p", {}, el("strong", {}, "Autres appareils : "), "entre le code affiché sur le premier appareil."),
+      el("div", { class: "boutons sync-saisie" }, champ,
+        el("button", { onclick: () => {
+          const c = normaliserCode(champ.value);
+          if (c.length !== 16) { alert("Le code doit contenir 16 caractères (par exemple ABCD-EFGH-JKLM-NPQR)."); return; }
+          activerSync(c, false);
+        } }, "Utiliser ce code")));
+    return;
+  }
+  const libelles = {
+    ok: `✓ Synchronisé${syncMeta.derniere ? " (" + new Date(syncMeta.derniere).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) + ")" : ""}`,
+    encours: "Synchronisation…", horsligne: "Hors ligne : les changements seront envoyés au retour du réseau.",
+    erreur: "⚠ Erreur : " + syncEtat.message, off: "",
+  };
+  const code = formaterCode(syncMeta.code);
+  zone.append(
+    el("p", { class: "sync-statut " + syncEtat.statut }, libelles[syncEtat.statut] || ""),
+    el("p", {}, "Code de cet appareil : ", el("code", { class: "sync-code" }, code)),
+    el("p", { class: "discret" }, "Entre ce code sur tes autres appareils (Accueil › Synchronisation). Garde-le pour toi : il donne accès à ta progression."),
+    el("div", { class: "boutons" },
+      el("button", { class: "mini", onclick: async (e) => { try { await navigator.clipboard.writeText(code); e.target.textContent = "Copié ✓"; } catch { prompt("Code de synchronisation :", code); } } }, "Copier le code"),
+      el("button", { class: "mini", onclick: () => synchroniser({ lire: true }) }, "Synchroniser maintenant"),
+      el("button", { class: "mini", onclick: () => {
+        if (!confirm("Arrêter la synchronisation sur cet appareil ? Tes données restent sur cet appareil et sur les autres.")) return;
+        syncMeta.code = ""; syncMeta.updateTime = ""; ecrireMeta(); majSyncEtat("off");
+      } }, "Déconnecter cet appareil")));
+}
+
+async function activerSync(code, nouveau) {
+  syncMeta.code = code; syncMeta.updateTime = ""; syncMeta.sale = true; ecrireMeta();
+  majSyncEtat("encours");
+  try {
+    const d = await lireDistant();
+    if (!nouveau && !d && !confirm("Aucune donnée n'existe encore pour ce code. Vérifie qu'il est bien recopié.\nL'utiliser quand même (cet appareil devient le premier) ?")) {
+      syncMeta.code = ""; ecrireMeta(); majSyncEtat("off"); return;
+    }
+  } catch (e) { /* hors ligne : on essaiera plus tard */ }
+  await synchroniser({ lire: true });
+}
+
+function initSync() {
+  const nav = document.querySelector(".nav-principale");
+  if (nav && !$("sync-indicateur")) {
+    nav.prepend(el("button", { id: "sync-indicateur", class: "onglet sync-indicateur", hidden: true, onclick: () => { afficherAccueil(); $("carte-sync")?.scrollIntoView({ behavior: "smooth" }); } }, "☁︎"));
+  }
+  majSyncEtat(syncActive() ? (navigator.onLine ? "encours" : "horsligne") : "off");
+  synchroniser({ lire: true });
+  // Reprise quand l'application revient au premier plan, quand le réseau revient, et toutes les 20 s.
+  const auPremierPlan = () => { if (document.visibilityState === "visible") synchroniser({ lire: true }); };
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") { if (syncMeta.sale) synchroniser({ keepalive: true }); }
+    else auPremierPlan();
+  });
+  window.addEventListener("focus", auPremierPlan);
+  window.addEventListener("online", () => synchroniser({ lire: true }));
+  window.addEventListener("offline", () => majSyncEtat("horsligne"));
+  setInterval(() => { if (document.visibilityState === "visible" && syncActive()) synchroniser({ lire: true }); }, 20000);
+}

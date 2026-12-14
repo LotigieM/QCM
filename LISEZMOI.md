@@ -55,3 +55,25 @@ Clavier pendant la session : `1`–`9` pour cocher, `←` / `→` pour naviguer.
 
 Les données (matières, progression, historique, signalements) sont dans le stockage local du navigateur.
 Gardez vos `.json` comme source de vérité et exportez une sauvegarde de temps en temps.
+
+## Synchronisation entre appareils
+
+Accueil › « Synchronisation entre appareils » : sur le premier appareil, « Créer mon code de synchronisation » ;
+sur les autres, entrer ce code (16 caractères). La progression, l'historique, les signalements, les réglages,
+les QCM importés à la main et le QCM en cours se synchronisent alors tout seuls (au lancement, au retour au
+premier plan, toutes les 20 s et après chaque réponse). Tout reste utilisable hors ligne.
+
+Stockage : un document Firebase Firestore `qcm-sync/<code>` (projet défini par `SYNC_PROJET` dans app.js).
+Règles de sécurité Firestore à utiliser :
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /qcm-sync/{code} {
+      allow get, create, update: if code.size() >= 16;
+      allow list, delete: if false;
+    }
+  }
+}
+```

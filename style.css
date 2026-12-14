@@ -372,3 +372,14 @@ pre.code code { background: none; padding: 0; font-size: inherit; white-space: p
 .schema img, img.schema-img { cursor: zoom-in; }
 .loupe { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.82); overflow: auto; display: flex; align-items: flex-start; justify-content: flex-start; padding: calc(12px + env(safe-area-inset-top)) 12px 12px; cursor: zoom-out; -webkit-overflow-scrolling: touch; }
 .loupe img { background: #fff; border-radius: 8px; padding: 8px; max-width: none; height: auto; margin: auto; }
+
+/* ---------- synchronisation ---------- */
+.sync-indicateur { font-size: .85em; }
+.sync-indicateur[data-etat="ok"] { color: var(--vert); }
+.sync-indicateur[data-etat="erreur"] { color: var(--rouge); }
+.sync-indicateur[data-etat="horsligne"] { color: var(--discret); }
+.sync-code { font-size: 1.15em; letter-spacing: .06em; padding: 2px 6px; user-select: all; -webkit-user-select: all; }
+.sync-statut.ok { color: var(--vert); }
+.sync-statut.erreur { color: var(--rouge); }
+.sync-statut.horsligne, .sync-statut.encours { color: var(--discret); }
+.sync-saisie input { font-family: ui-monospace, Menlo, monospace; text-transform: uppercase; letter-spacing: .05em; min-width: 0; flex: 1 1 12em; max-width: 16em; }
